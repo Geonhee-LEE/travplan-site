@@ -14,10 +14,11 @@ import { ROBOTS } from "./robots.js";
 import { LAYERS } from "./render2d.js";
 import { PRESETS } from "./presets.js";
 import { GEO, EXAG } from "./view.js";
+import { FLEET_PREDICT } from "./fleet.js";
 
-// 코어 버전 키: 코어 모듈 14개(chassis·control·core·mpot·perception·planner·plannerd·plannerd_weights·policy·policy_weights·robots·sim·terrain·travmap .js)를 이름순으로 이은
+// 코어 버전 키: 코어 모듈 15개(chassis·control·core·fleet·mpot·perception·planner·plannerd·plannerd_weights·policy·policy_weights·robots·sim·terrain·travmap .js)를 이름순으로 이은
 // 내용의 sha256 앞 8자. scripts/check_playground.sh가 다시 계산해 다르면 실패한다. 코어를 고치면 이 값도 바꾼다.
-export const CORE_VERSION = "2448eaec";
+export const CORE_VERSION = "74002994";
 
 // 공유 링크의 바탕. claude.ai 게시본이나 iframe 안에서는 location.href가 틀 주소일 수 있어 이 주소로 링크를 만든다.
 export const PUBLIC_BASE = "https://geonhee-lee.github.io/travplan-site/playground/";
@@ -66,6 +67,12 @@ const OPT_KEYS = [
   ["wt", ...at(["mppi", "w", "trav"]), num(0, 20, 0.5)],
   ["wr", ...at(["mppi", "w", "risk"]), num(0, 10, 0.5)],
   ["wa", ...at(["mppi", "w", "attitude"]), num(0, 60, 1)],
+  // 다른 로봇(TP-0179): 대수, 예측(등속·계획 공유), 우선순위, 측방 규칙
+  ["nr", ...at(["fleetN"]), num(0, 4, 1)],
+  ["rp", ...at(["fleetPredict"]), one(Object.keys(FLEET_PREDICT))],
+  ["pri", ...at(["fleetPriority"]), num(0, 2, 1)],   // 0 없음, 1 자기 로봇이 맨 앞, 2 자기 로봇이 맨 뒤
+  ["lat", ...at(["fleetSide"]), flag],
+  ["rg", ...at(["fleetGrow"]), flag],   // 다른 로봇의 반경도 보행자처럼 키운다
 ];
 const VIEW_KEYS = ["v", "layer", "geo", "ex"];   // 결과를 바꾸지 않는 키(보기, 층, 그릴 높이, 높이 과장)
 // 결과를 바꾸는 키. 이것이 기본과 다르면 시연은 '수정됨'이고 주소에 cv를 붙인다.

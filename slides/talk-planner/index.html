@@ -267,11 +267,11 @@ section.t.divider h2 { font-size:80px; }
 <div class="stack">
 <div class="card or"><h3>4 · 위험 인지·로컬 내비</h3><p>B.9 · Feasibility-Guided, DreamFlow</p></div>
 <div class="card bl"><h3>5 · 자율주행 자동차</h3><p>B.12.1, B.13 · PDM-Closed, 규칙의 자리</p></div>
-<div class="card gr"><h3>6 · 최근 연구 비교 (B.17)</h3><p>공통점, 차이점, 시도 순서 · 2026-11–12 새 연구</p></div>
+<div class="card gr"><h3>6 · 최근 연구 비교 (B.17)</h3><p>공통점, 차이점, 시도 순서 · 새 연구 · 멀티로봇(B.19)과 도로 주행 Planner</p></div>
 <div class="card gr"><h3>7 · travplan 작업 기록 (B.15)</h3><p>폴백, RL 후학습, 레벨 스윕</p></div>
 </div>
 </div>
-<aside>앞의 다섯 절은 "어떻게 계획하나"라는 방법이고, 자율주행 절은 "누가 무엇을 내놨나"라는 현황입니다. 다리·바퀴 로봇 계보 탭은 분량이 커서 이번 발표에서는 자율주행과의 공통 결론만 짚습니다. 6절의 비교와 7절의 작업 기록이 이 발표의 결론부입니다. 6절 끝에는 2026년 10월 말부터 12월 초까지 나온 새 연구 여덟 건을 따로 모았습니다.</aside>
+<aside>앞의 다섯 절은 "어떻게 계획하나"라는 방법이고, 자율주행 절은 "누가 무엇을 내놨나"라는 현황입니다. 다리·바퀴 로봇 계보 탭은 분량이 커서 이번 발표에서는 자율주행과의 공통 결론만 짚습니다. 6절의 비교와 7절의 작업 기록이 이 발표의 결론부입니다. 6절 끝에는 2026년 10월 말부터 12월 초까지 나온 새 연구 여덟 건을 따로 모았고, 이어서 멀티로봇 연구 네 편과 Playground에서 잰 멀티로봇 결과, 도로 주행 Planner 세 편을 덧붙였습니다.</aside>
 </section>
 <section id="role" class="t">
 <div class="head"><p class="kicker">B.1 · Planner의 계약</p><h2>Planner는 경로나 4초 궤적만 내고, 제어는 Controller가 맡는다</h2></div>
@@ -974,6 +974,163 @@ section.t.divider h2 { font-size:80px; }
 <p class="take"><b>travplan:</b> 넷 모두 치명 실패가 하나라도 늘면 채택하지 않는다. 지금 우선순위(L1 인식, 보행자)는 그대로다.</p>
 <aside>새 연구에서 Planner 쪽으로 가져올 것을 네 줄로 모았습니다. 수락 gate와 두 가지 학습 손실은 Planner D를 다시 열 때의 후보이고, 진입 gate는 TP-0151을 다시 열 때의 후보입니다. 어느 것도 아직 돌리지 않았고, 판정은 다른 변경과 같은 규칙을 따릅니다. 혼돈 조건에서는 seed 10개와 오프셋 세 개의 짝 비교로 보고, 치명 실패가 하나라도 늘면 채택하지 않습니다. VLA 쪽 네 건은 구조 판단을 확인해 주는 근거이고, 새로 시도할 것은 없습니다.</aside>
 </section>
+<section id="sec-multi" class="t dark divider">
+<p class="kicker">6b · 멀티로봇과 도로 주행 Planner · 2026-10–12 · B.19 · B.13.4</p>
+<h2>로봇이 여럿이면 충돌과 교착이 생기고,<br>계획 공유는 도달을 올리지만 여유를 줄인다</h2>
+<p class="lead">멀티로봇 연구 넷, Playground 실측(TP-0179), 도로 주행 Planner 셋</p>
+<aside>이번 장부터는 arXiv, GitHub, HuggingFace에서 찾은 2026년 10월부터 12월 초까지의 연구 가운데, 로봇 여러 대가 같은 길을 쓰는 문제와 도로 자율주행 Planner를 다룹니다. 멀티로봇 연구 네 편을 본 뒤, 그 생각을 Playground에 직접 넣어 잰 결과를 보여드립니다. 결론부터 말씀드리면, 서로의 계획을 공유하면 로봇끼리의 충돌이 거의 사라지고 팀 전체의 도달도 올랐습니다. 대신 로봇끼리 더 가깝게 스쳐 지나갑니다. 공유한 계획 위에 보행자처럼 불확실성 반경을 덧씌우면 여유는 커지지만 교착이 늘었고, 그때만 우선순위가 도움이 됐습니다. 마지막으로 도로 주행 Planner 세 편에서 Planner D에 가져올 것을 정리합니다.</aside>
+</section>
+<section id="mr-two" class="t">
+<div class="head"><p class="kicker">B.19 · 멀티로봇 내비게이션</p><h2>로봇이 여럿이면 실패가 둘 더 생기고, 연구는 이를 네 층에서 다룬다</h2></div>
+<div class="cols">
+<div class="stack">
+<div class="card or"><span class="tag or">실패 1 · 충돌</span><p>상대의 움직임을 잘못 예측한다. 둘이 동시에 비키면서 상대가 비키는 것을 모른다</p></div>
+<div class="card bl"><span class="tag bl">실패 2 · 교착</span><p>둘 다 상대가 먼저 비키기를 기다리다 멈춘다. 충돌은 없지만 도착도 없다</p></div>
+</div>
+<table>
+<tr><th>층</th><th>연구</th><th>바꾸는 것</th></tr>
+<tr><td>로컬 회피 규칙</td><td>LRCA [39]</td><td>두 로봇이 같은 쪽으로 비킨다</td></tr>
+<tr><td>전역 조정 + MPPI</td><td>통로 조정 [40]</td><td>통로의 순서·시각을 페널티로 조정하고 실행은 MPPI에 맡긴다</td></tr>
+<tr><td>예측 공유</td><td>CoopUQ [41]</td><td>로봇들의 관측을 합쳐 미래 occupancy를 예측한다</td></tr>
+<tr><td>실행 보장</td><td>OpenRing [42]</td><td>고리 모양 교착을 닫는 이동만 막는다</td></tr>
+</table>
+</div>
+<p class="take"><b>travplan:</b> 배달로봇 한 대를 다루지만 보도에서는 다른 로봇과 마주친다. Playground에 다른 로봇을 넣어 회피 규칙과 예측 공유를 재 보았다(TP-0179).</p>
+<aside>로봇이 한 대일 때 없던 실패가 두 가지 생깁니다. 하나는 충돌입니다. 두 로봇이 동시에 비키면서 서로 상대가 곧게 온다고 예측하면, 비키는 방향이 겹쳐 부딪힙니다. 다른 하나는 교착입니다. 둘 다 상대가 먼저 비키기를 기다리다 멈춥니다. 연구는 이 둘을 네 층에서 다룹니다. 비키는 규칙, 전역 조정, 예측 공유, 그리고 Planner와 무관하게 교착을 막는 실행 가드입니다. travplan은 배달로봇 한 대를 다루지만, 보도에서는 다른 배달로봇과 마주칠 수 있습니다. 그래서 앞의 두 층을 Playground에 넣어 직접 재 보았습니다.</aside>
+</section>
+<section id="mr-lrca" class="t">
+<div class="head"><p class="kicker">B.19 · LRCA</p><h2>두 로봇이 같은 쪽으로 비키면 ORCA의 교착이 사라진다</h2></div>
+<figure><img src="../../assets/thumbs/a5b0e6657ee0.webp" style="height:240px"><figcaption>LRCA (Fig. 4): 교착이 생기기 쉬운 다섯 장면에서 ORCA와 LRCA의 궤적 — 출처 [39]</figcaption></figure>
+<div class="cols">
+<table>
+<tr><th>교차 장면 성공률</th><th>4대</th><th>50대</th></tr>
+<tr><td>ORCA</td><td>100 %</td><td class="bad">70.30 %</td></tr>
+<tr><td>LRCA</td><td>100 %</td><td class="good">95.30 %</td></tr>
+<tr><td>LRCA 평균 속도</td><td>0.80 m/s</td><td>0.58 m/s</td></tr>
+</table>
+<div class="card or"><span class="tag or">원리</span><p>ORCA는 최소 수정이 상대 속도와 나란하면 둘이 똑같이 감속해 멈춘다(KKT로 보임). LRCA는 둘 다 상대 속도의 시계 방향으로, 또는 둘 다 반시계 방향으로만 비킨다</p></div>
+</div>
+<p class="take"><b>travplan:</b> MPPI에서도 공유한 계획에 반경을 덧씌우면 같은 모양의 교착이 생겼다. 측방 규칙을 가중 4의 cost로 옮기니 효과는 잡음 안이었다.</p>
+<div class="foot" data-foot><p>[39] Lateral Reciprocal Collision Avoidance, arXiv:2611.39744, 2026-11 (Beihang University) · 시뮬(Python-RVO2)뿐, 로봇 반경 0.1–0.15 m, 최대 1 m/s</p></div>
+<aside>LRCA는 ORCA의 교착을 겨냥합니다. ORCA는 상대 속도를 velocity obstacle 경계로 옮기는 최소 수정을 두 로봇이 반씩 나누는데, 이 수정이 상대 속도와 나란하면 두 로봇이 똑같이 감속해 결국 멈춥니다. 저자는 이것을 KKT 조건으로 보였습니다. LRCA는 두 로봇이 모두 상대 속도의 같은 쪽으로만 비키게 합니다. 사람이 오른쪽으로 비키자고 맞추는 것과 같은 합의입니다. 교차 장면에서 ORCA는 50대일 때 성공률이 70 %까지 떨어졌고 LRCA는 95 %를 지켰습니다. 다만 시뮬레이션뿐입니다. travplan의 MPPI에서도, 로봇들이 공유한 계획 위에 보행자처럼 불확실성 반경을 덧씌우자 두 로봇이 서로 피하다 멈추는 같은 모양의 교착이 생겼습니다. 같은 쪽으로 비키는 규칙을 가중 4의 MPPI cost로 옮겨 재 보았는데, 자기 로봇에는 효과가 잡음 바닥 안이었고 팀에는 오히려 해로웠습니다. LRCA는 이것을 cost가 아니라 허용 속도의 제약으로 겁니다.</aside>
+</section>
+<section id="mr-passage" class="t">
+<div class="head"><p class="kicker">B.19 · 통로 조정 + 적응 MPPI</p><h2>통로의 순서는 전역에서 부드럽게 정하고, 충돌 회피는 MPPI에 맡긴다</h2></div>
+<div class="cols">
+<figure><img src="../../assets/thumbs/3971c5613900.webp" style="height:300px"><figcaption>통로 조정 (Fig. 1): 전역 계획기가 통로 선택과 통과 시각을 조정하고 시간을 아는 MPPI가 충돌을 피한다 — 출처 [40]</figcaption></figure>
+<div class="stack">
+<table>
+<tr><th>결과</th><th>값</th></tr>
+<tr><td>1,200 사례(5–30대) 성공률</td><td class="good">rooms 98.7 %, 나머지 100 %</td></tr>
+<tr><td>rooms 30대, 가장 가까운 경쟁 방법</td><td>makespan 1.3배, flowtime 1.6배(이 방법 대비)</td></tr>
+<tr><td>통로 14대 makespan(스텝)</td><td>시각만 569.1 · 거리만 201.4 · 적응 190.8</td></tr>
+<tr><td>실물</td><td>차동 구동 8대, 두 환경 17회 모두 충돌 없음</td></tr>
+</table>
+<div class="card bl"><span class="tag bl">구조가 travplan과 같다</span><p>전역 계획 위에 MPPI(샘플 1,500, horizon 15). 다른 점은 전역 층이 다른 로봇을 안다는 것이다</p></div>
+</div>
+</div>
+<p class="take"><b>travplan:</b> Guidance는 다른 로봇을 모른다. Playground에서도 목표에 선 로봇을 지나는 경로가 나 막힌 경우가 있었다. 통로 단위 페널티가 처방이다.</p>
+<div class="foot" data-foot><p>[40] Passage-Focused Soft Coordination for Hierarchical Multi-Robot Navigation in Bottleneck Environments, arXiv:2611.18877, 2026-11 (Peking University 등), RA-L 투고</p></div>
+<aside>이 연구는 travplan과 구조가 거의 같습니다. 전역 계획 위에 MPPI가 있고, 충돌 회피를 MPPI가 맡습니다. 다른 점은 전역 계획이 다른 로봇을 안다는 것입니다. 우선순위 순서로 로봇마다 경로를 정하고, 앞 로봇이 쓴 통로와 시각을 기록해 뒤 로봇의 계획에 페널티로 넣습니다. 금지가 아니라 페널티라서 실행이 어긋나도 버팁니다. 로컬 MPPI는 일정이 맞으면 시각을, 많이 어긋나면 이동 거리를 따라갑니다. 좁은 통로 실험에서 시각만 따르면 makespan이 세 배 가까이 길어졌습니다. travplan의 Guidance는 다른 로봇을 모릅니다. Playground에서도 Guidance가 목표에 서 있는 다른 로봇을 지나는 경로를 내서 MPPI가 그 로봇을 돌아가지 못한 경우가 있었습니다. 로봇 여러 대를 한 보도에 둔다면 통로 단위 페널티를 Guidance 비용에 넣는 것이 첫 단계입니다.</aside>
+</section>
+<section id="mr-coopuq" class="t">
+<div class="head"><p class="kicker">B.19 · CoopUQ</p><h2>다른 로봇이 먼저 본 사람을 공유하면 가림 뒤의 충돌이 준다</h2></div>
+<figure><img src="../../assets/thumbs/20d1c914b4d8.webp" style="height:250px"><figcaption>CoopUQ (Fig. 1): 단일 로봇은 장애물 뒤 사람을 놓치고, 공유한 정보로는 미리 예측한다 — 출처 [41]</figcaption></figure>
+<div class="cols">
+<table>
+<tr><th>Unity 시뮬 3대</th><th>협력 없음</th><th>CoopUQ</th></tr>
+<tr><td>성공률</td><td>0.75</td><td class="good">0.90</td></tr>
+<tr><td>사람 충돌률</td><td>0.10</td><td class="good">0.03</td></tr>
+<tr><td>실물 2대, 48회 성공률</td><td>0.58(SCOPE)</td><td class="good">0.94</td></tr>
+</table>
+<div class="card or"><span class="tag or">방법</span><p>occupancy 격자 이력을 로봇끼리 섞어 미래 occupancy와 불확실도를 예측하고, 그곳을 비용 제약 MAPPO로 피한다. 3대로 학습해 5·10대에 그대로 쓴다</p></div>
+</div>
+<p class="take"><b>travplan:</b> 이득은 가림에서 나왔다. L1 인식이 보행자를 늦게 보는 자리와 같다. 옮긴다면 다른 로봇이 본 TravMap을 belief에 넣는 지도 공유가 먼저다.</p>
+<div class="foot" data-foot><p>[41] CoopUQ, arXiv:2610.26852, 2026-10, CoRL 2026 (Georgia Tech·UC Riverside·University of Michigan) · 실물 ROSMASTER X3, UWB 위치 · 코드·영상은 프로젝트 페이지</p></div>
+<aside>CoopUQ는 로봇 여러 대가 서로의 관측 특징을 섞어 미래 occupancy 격자와 그 불확실도를 예측합니다. 정책은 occupancy가 높거나 불확실한 곳을 비용 제약으로 피하는 MAPPO입니다. 시뮬에서 협력 없는 같은 방식에 견줘 성공률이 0.75에서 0.90으로, 사람 충돌률이 0.10에서 0.03으로 바뀌었습니다. 실물 두 대로 48회를 돌려 0.94였습니다. 그림처럼 이득은 가림에서 나옵니다. 벽 모퉁이 뒤 사람을 다른 로봇이 먼저 보고 알려 주는 것입니다. travplan의 L1 인식이 보행자를 늦게 보는 문제와 같은 자리입니다. Playground의 계획 공유는 이것의 단순판입니다. 관측이 아니라 다른 로봇 자신의 계획을 나눕니다. 실제로 옮긴다면 학습 없이 되는 지도 공유가 먼저입니다.</aside>
+</section>
+<section id="mr-openring" class="t">
+<div class="head"><p class="kicker">B.19 · OpenRing</p><h2>계획을 잘 짜는 층과 교착을 막는 층을 나누면, 어떤 Planner도 교착하지 않는다</h2></div>
+<div class="cols">
+<figure><img src="../../assets/thumbs/26031969a171.webp" style="height:250px"><figcaption>OpenRing (Fig. 1a): 선착순 규칙, 가득 찬 구간이 고리를 이뤄 분홍 AGV가 멈춘다 — 출처 [42]</figcaption></figure>
+<figure><img src="../../assets/thumbs/78f82c9949dd.webp" style="height:250px"><figcaption>OpenRing (Fig. 1b): 같은 도착, OpenRing에서는 계속 움직인다 — 출처 [42]</figcaption></figure>
+</div>
+<table>
+<tr><th>순서를 묶은 PBS·PIBT·LaCAM, 여덟 바닥 126회</th><th>교착</th></tr>
+<tr><td>단독</td><td class="bad">80회</td></tr>
+<tr><td>OpenRing 안</td><td class="good">0회(격자 1,108대, Isaac Sim AGV에서도 0)</td></tr>
+</table>
+<p class="take"><b>travplan:</b> Planner는 경로만 내고 안전은 MPPI와 폴백이 맡는 분리와 같다. 다만 다른 로봇의 층은 아직 없고, 일방통행 가정은 양방향 보도에 맞지 않는다.</p>
+<div class="foot" data-foot><p>[42] OpenRing: Deadlock-Free Execution of Any Planner on AGV Floors with One-Way Lanes, arXiv:2611.27127, 2026-11 (University of Osaka·Beihang University·UPHF) · 대가: 구간 처리량 ≤ B/T_s · 코드는 출판 뒤 공개 예정</p></div>
+<aside>OpenRing은 창고 AGV 바닥 이야기입니다. Planner는 경로와 순서를 제안만 하고, 지역 가드가 가득 찬 구간들이 고리를 이루게 하는 이동만 막습니다. 그래서 Planner가 늦거나 꺼져도 교착이 생기지 않고, 이 보장의 증명에는 Planner가 들어가지 않습니다. 기존 MAPF Planner 셋을 단독으로 쓰면 126회 중 80회 교착했고, OpenRing 안에서는 한 번도 교착하지 않았습니다. 대가는 구간 하나의 처리량 상한입니다. travplan과 직접 맞는 것은 층의 분리입니다. Planner의 질은 처리량만 바꾸고 안전은 아래 층이 맡는다는 생각은 travplan의 Planner와 MPPI 관계와 같습니다. 다만 travplan에는 다른 로봇의 층이 아직 없고, 일방통행 구간이라는 가정은 양방향 보도에 맞지 않습니다.</aside>
+</section>
+<section id="mr-playground" class="t">
+<div class="head"><p class="kicker">B.15.8 · Playground 멀티로봇 (TP-0179)</p><h2>계획 공유는 도달을 올리고 여유를 줄인다, 교착은 반경을 키우면 는다</h2></div>
+<div class="cols">
+<figure><img src="../../assets/figs/tp0179_fleet.webp" style="height:330px"><figcaption>TP-0179: 열 조합의 자기 로봇 결과(조합마다 480회)와 같은 교착 장면의 궤적 셋</figcaption></figure>
+<table>
+<tr><th>480회</th><th>자기 도달</th><th>충돌</th><th>시간 초과</th><th>팀 도달</th><th>여유 &lt; 0.2 m</th></tr>
+<tr><td>등속 예측</td><td>422</td><td class="bad">52</td><td>6</td><td>361</td><td>265</td></tr>
+<tr><td>계획 공유</td><td class="good">474</td><td class="good">1</td><td>5</td><td class="good">408</td><td class="bad">201</td></tr>
+<tr><td>공유 · 반경 키움</td><td>411</td><td>8</td><td class="bad">61(교착 44)</td><td>347</td><td class="good">60</td></tr>
+<tr><td>+ 우선 · 키움</td><td>453</td><td>13</td><td>14</td><td>390</td><td>69</td></tr>
+</table>
+</div>
+<p class="take"><b>travplan:</b> 도달은 계획 공유가 잡음 바닥 밖으로 낫고(팀 12 : 59), 여유는 반경을 키운 쪽이 크다. 그 사이의 고정 여유가 다음 시도다.</p>
+<div class="foot" data-foot><p>Playground JS 시뮬, 다른 로봇 1–4대 × 4 지형 × seed 0–9 × 난수 3판, 레벨 0, L0 원형 시야 · 판정 scripts/paired_success.py(2층) · Python 벤치마크에는 아직 없다 · 재현 scripts/playground_fleet_batch.mjs</p></div>
+<aside>Playground에 다른 로봇을 1대에서 4대까지 넣고, 상대를 예측하는 방법과 규칙을 바꿔 가며 조합마다 480번 돌렸습니다. 같은 장면을 난수만 바꿔 세 번 돌려서, 한 조합 안에서 결과가 뒤집히는 수를 잡음 바닥으로 썼습니다. 서로의 계획을 공유하면 충돌이 52번에서 1번으로 줄고, 자기 로봇과 팀 전체의 도달이 모두 잡음 바닥 밖으로 올랐습니다. 대신 여유가 작습니다. 480번 중 201번은 로봇끼리 0.2 m 안쪽으로 스쳐 지나갔습니다. 공유한 계획 위에 보행자처럼 불확실성 반경을 덧씌우면 여유는 커지지만 교착이 크게 늘었습니다. 반경을 그대로 둔 경우에도 교착이 480번 중 5번 있었습니다. 그러면 4초 끝에서 피할 반경이 1.3 m가 되어, 마주 오던 두 로봇이 서로 피하다 멈춥니다. 우선순위는 그 경우에만 교착을 풀었고, 반경을 그대로 둔 계획 공유에는 더할 것이 없었습니다. 도달과 여유를 함께 보려면, 키우지 않는 고정 여유를 두는 판이 다음 시도입니다. 측방 규칙은 자기 로봇에는 잡음 안이고, 계획 공유와 함께 쓰면 팀 도달을 낮췄습니다. 이 수치는 브라우저 시뮬의 것이고 Python 벤치마크에는 아직 다른 로봇이 없습니다.</aside>
+</section>
+<section id="av-drivetto" class="t">
+<div class="head"><p class="kicker">B.13.4 · DriveTTO</p><h2>후보를 늘리는 것보다, 지금 계획을 언제 바꿀지가 결과를 정한다</h2></div>
+<figure><img src="../../assets/thumbs/468fc9d9ff58.webp" style="height:230px"><figcaption>DriveTTO (Fig. 2): 끝점 탐색, 제안·제어 두 갈래와 융합을 고정 scorer 둘이 지금 계획과 견준다 — 출처 [43]</figcaption></figure>
+<div class="cols">
+<div class="stack">
+<div class="card or"><span class="tag or">교체 규칙</span><p>얼린 scorer 둘이 모두 "지금 계획보다 낫다"고 할 때만 바꾼다. 아니면 지금 계획을 둔다</p></div>
+<div class="card bl"><span class="tag bl">진단</span><p>후보 풀을 넓히면 최고 점수는 오르지만 scorer 하나로 고른 결과는 나빠졌다. 끝점 요청 5 cm 차이로 PDMS가 100에서 0</p></div>
+</div>
+<table>
+<tr><th>Navtest</th><th>값</th></tr>
+<tr><td>원래 Planner 0점 사례 회복</td><td class="good">51.35 %</td></tr>
+<tr><td>0점 비율(새 실패 포함)</td><td>1.63 → 1.13 %</td></tr>
+<tr><td>인코딩 + 탐색 시간(중앙값)</td><td class="bad">1.31 s</td></tr>
+</table>
+</div>
+<p class="take"><b>travplan:</b> Planner D는 후보 17개를 점수 하나로 바로 고른다. 탐색은 두고, "기준 둘이 모두 나을 때만 바꾼다"는 규칙만 시험할 만하다.</p>
+<div class="foot" data-foot><p>[43] DriveTTO, arXiv:2611.29205, 2026-11 (Nanjing University·Peking University·EABOT) · 코드 Rtwotwo/DriveTTO(Apache-2.0) · 구성 선택에 평가 장면을 썼다고 저자가 적음</p></div>
+<aside>DriveTTO는 학습된 주행 Planner를 고정해 둔 채, 추론 때 후보 주변을 더 찾아보는 방법입니다. 흥미로운 것은 저자의 진단입니다. 후보를 많이 늘리면 후보 중 최고 점수는 오르는데, scorer 하나로 고른 결과는 오히려 나빠졌습니다. 한 장면에서는 끝점을 옆으로 5 cm 바꾸자 점수가 100에서 0이 되었습니다. 그래서 바꾸는 규칙을 엄격하게 둡니다. 서로 다른 scorer 둘이 모두 지금보다 낫다고 할 때만 계획을 바꿉니다. Navtest에서 원래 0점이던 사례의 절반 정도를 되돌렸습니다. 다만 탐색에 1.3초가 걸려 travplan의 계획 주기 1초에 맞지 않습니다. 가져올 것은 탐색이 아니라 교체 규칙입니다. Planner D는 지금 후보 17개를 점수 하나로 바로 고르므로, 경로 점수와 치명 비율이 모두 나을 때만 바꾸는 규칙은 학습 없이 시험할 수 있습니다. 아직 시도하지 않았습니다.</aside>
+</section>
+<section id="av-pacr-mlp" class="t">
+<div class="head"><p class="kicker">B.13.4 · PACR · DriveMLP</p><h2>실행 못 할 구간에만 페널티를 걸고, 전문가 거리로 폐루프 학습한다</h2></div>
+<div class="cols">
+<div class="stack">
+<figure><img src="../../assets/thumbs/3d89602e4a26.webp" style="height:230px"><figcaption>PACR (Fig. 1): 같은 회전 궤적이 다른 차량·노면에서는 한계를 넘는다 — 출처 [44]</figcaption></figure>
+<div class="card or"><span class="tag or">PACR · 학습 손실</span><p>가속·저크·조향 요구를 한계로 나눈 비율 ρ가 1을 넘는 구간에만 페널티. 물리 위반 최대 −56 %, NAVSIM-v2 EPDMS +1.5–2.4, 추론 비용 없음</p></div>
+</div>
+<div class="stack">
+<figure><img src="../../assets/thumbs/9c7477c47428.webp" style="height:120px"><figcaption>DriveMLP (Fig. 2): 다른 차량은 로그대로 재생하는 비반응 시뮬 — 출처 [45]</figcaption></figure>
+<div class="card bl"><span class="tag bl">DriveMLP · 학습 절차</span><p>약 2.3M MLP를 전문가 궤적과의 거리 보상으로 폐루프 PPO. nuPlan Val14 Reactive 86.51(Flow Planner +3.2), 추론 15배 넘게 빠름</p></div>
+<div class="card gy"><p>같은 구조로 BC·AIRL·BC-RL과 비교: 이득의 큰 부분이 모델이 아니라 학습 절차에서 왔다(Highway-Env·nuPlan)</p></div>
+</div>
+</div>
+<p class="take"><b>travplan:</b> Planner D는 rollout에서 가속을 이미 한계로 자른다. PACR의 자리는 plant 지연·미끄럼이고, DriveMLP는 RL 후학습 보상을 Guidance와의 폐루프 거리로 바꾸는 시도다.</p>
+<div class="foot" data-foot><p>[44] PACR, arXiv:2612.03194, 2026-12 (University of Macau·Afari Intelligent Drive) · [45] DriveMLP, arXiv:2610.29676, 2026-10, CoRL 2026 (Mercedes-Benz AG R&amp;D·Tübingen·KIT·TUM·Freiburg) · 코드 alessandro-canevaro/DriveMLP</p></div>
+<aside>나머지 두 편은 모델이 아니라 학습을 고쳤습니다. PACR은 Planner가 낸 궤적의 가속과 조향 요구를 차량과 노면의 한계로 나눈 비율을 만들고, 그 비율이 1을 넘는 구간에만 페널티를 겁니다. 한계 안의 움직임은 건드리지 않아 보수적이 되지 않습니다. 물리 위반이 최대 56 % 줄었습니다. 다만 travplan의 Planner D는 후보를 swerve 모델로 rollout하면서 가속을 이미 한계로 자르므로, 평면 가속 한계는 넘지 않습니다. PACR과 같은 자리는 rollout 모델에 없는 plant의 지연과 미끄럼입니다. 옮긴다면 plant가 실제로 낸 움직임과 계획의 차이를 먼저 재야 합니다. DriveMLP는 작은 MLP를 전문가 궤적과의 거리 보상으로 폐루프 학습해 nuPlan에서 최고 IL Planner를 넘었습니다. 저자는 같은 구조로 학습 방식만 바꿔 비교해, 이득의 큰 부분이 학습 절차에서 왔다고 보고합니다. Planner D의 RL 후학습은 후보를 개루프로 채점했습니다. 보상을 Guidance 경로와의 폐루프 거리로 바꾸는 것이 다음 시도 후보입니다. 둘 다 아직 시도하지 않았습니다.</aside>
+</section>
+<section id="mr-take" class="t">
+<div class="head"><p class="kicker">B.19 · B.13.4 · 가져올 것</p><h2>멀티로봇은 계획 공유, Planner D는 교체 규칙과 학습 신호가 먼저다</h2></div>
+<table>
+<tr><th>아이디어</th><th>출처</th><th>travplan 자리</th><th>상태</th></tr>
+<tr><td>계획 공유 + 키우지 않는 고정 여유</td><td>Playground 실측</td><td>Playground <code>rp</code>·<code>rg</code></td><td>공유는 잼(팀 361 → 408, 여유 작음), 고정 여유는 다음</td></tr>
+<tr><td>우선순위(앞 순위 계획만 믿는다)</td><td>통로 조정 [40], Coupled CBF</td><td>Playground <code>pri</code></td><td>반경을 키웠을 때만 효과</td></tr>
+<tr><td>통로 단위 페널티(다른 로봇을 아는 Guidance)</td><td>통로 조정 [40]</td><td>Guidance 비용</td><td>시도하지 않음</td></tr>
+<tr><td>지도 공유(다른 로봇이 본 TravMap)</td><td>CoopUQ [41]</td><td>belief 융합</td><td>시도하지 않음</td></tr>
+<tr><td>기준 둘이 모두 나을 때만 바꾼다</td><td>DriveTTO [43]</td><td>Planner D <code>keep_previous</code></td><td>시도하지 않음</td></tr>
+<tr><td>plant가 따라가지 못하는 구간에 페널티</td><td>PACR [44]</td><td>Planner D 학습 손실</td><td>먼저 plant와 계획의 차이를 잰다</td></tr>
+<tr><td>폐루프 전문가 거리 보상</td><td>DriveMLP [45]</td><td>RL 후학습 보상</td><td>시도하지 않음</td></tr>
+</table>
+<p class="take"><b>travplan:</b> 측방 규칙(LRCA식)은 기본값으로 두지 않는다. 멀티로봇을 Python 벤치마크로 옮기는 일은 따로 한다.</p>
+<aside>가져올 것을 정리했습니다. 멀티로봇 쪽에서 실제로 잰 결론은 계획 공유입니다. 다른 로봇의 계획을 받아 그 위치로 피하면 팀 전체의 도달이 올랐습니다. 다만 반경을 그대로 두면 로봇끼리 가깝게 스치므로, 시간에 따라 커지지 않는 고정 여유를 두는 판을 다음에 재야 합니다. 우선순위는 반경을 씌웠을 때 생긴 교착만 풀었습니다. 그 다음은 Guidance가 다른 로봇을 알게 하는 통로 페널티와, 다른 로봇이 본 지도를 받는 지도 공유입니다. Planner D 쪽은 세 가지입니다. 기준 둘이 모두 나을 때만 계획을 바꾸는 규칙, plant가 따라가지 못하는 구간에 거는 페널티, 그리고 폐루프 거리 보상입니다. 측방 규칙은 기본값으로 두지 않습니다. 이 결과는 모두 브라우저 시뮬의 것이라, 멀티로봇을 Python 벤치마크로 옮기는 일은 따로 해야 합니다.</aside>
+</section>
 <section id="sec-log" class="t dark divider">
 <p class="kicker">7 · travplan 작업 기록 · B.15</p>
 <h2>Planner D는 레벨 0에서 기준선과 같고,<br>좁은 경사로는 학습만으로 넘지 못했다</h2>
@@ -1136,7 +1293,7 @@ section.t.divider h2 { font-size:80px; }
 <aside>세 줄로 정리하면 이렇습니다. 첫째, 2025–2026 연구는 후보 생성과 선택을 나누는 쪽으로 모였고 travplan 구조도 같습니다. 둘째, Planner D는 레벨 0에서 기준선과 같고 폴백과 RL을 더하면 레벨 3 경사로도 넘지만, 학습만으로는 26/30에서 멈췄습니다. 셋째, 다시 열 때의 첫 시도는 Q critic이며, 지금은 L1 인식과 보행자가 먼저입니다.</aside>
 </section>
 <section id="refs1" class="t">
-<div class="head"><p class="kicker">참고문헌 1/3</p><h2>학습 로컬 Planner와 생성형 궤적</h2></div>
+<div class="head"><p class="kicker">참고문헌 1/4</p><h2>학습 로컬 Planner와 생성형 궤적</h2></div>
 <div class="cols">
 <div class="stack">
 <p class="small">[1] Smac Planner, arXiv:2401.13078 · Nav2, arXiv:2003.00368</p>
@@ -1163,7 +1320,7 @@ section.t.divider h2 { font-size:80px; }
 <aside>번호는 각 장 각주의 번호와 같습니다. 학회 표기는 리서치 문서에 적힌 대로이고, 프리프린트는 연월만 적었습니다. 코드와 라이선스는 리서치 문서 머리말의 공개 코드 표에 있습니다.</aside>
 </section>
 <section id="refs2" class="t">
-<div class="head"><p class="kicker">참고문헌 2/3</p><h2>VLA, 위험 인지 계획, 자율주행</h2></div>
+<div class="head"><p class="kicker">참고문헌 2/4</p><h2>VLA, 위험 인지 계획, 자율주행</h2></div>
 <div class="cols">
 <div class="stack">
 <p class="small">[17] VAMOS, arXiv:2510.20818, 2025</p>
@@ -1188,7 +1345,7 @@ section.t.divider h2 { font-size:80px; }
 <aside>travplan 결과의 원본은 Planner 문서 작업 기록 탭 B.15와 STATE.md입니다. 그림은 scripts/make_evidence_figures.py와 scripts/make_doc_figures.py가 만든 저장소 그림이고, 논문 그림은 문서에 걸린 원본의 썸네일입니다.</aside>
 </section>
 <section id="refs3" class="t">
-<div class="head"><p class="kicker">참고문헌 3/3</p><h2>새 연구 (2026-10 말–12 초)</h2></div>
+<div class="head"><p class="kicker">참고문헌 3/4</p><h2>새 연구 (2026-10 말–12 초)</h2></div>
 <div class="cols">
 <div class="stack">
 <p class="small">[31] Do VLA Foundation Models Generalize to Mobile Robot Navigation?, arXiv:2611.38808, 2026-11</p>
@@ -1205,6 +1362,25 @@ section.t.divider h2 { font-size:80px; }
 </div>
 <p class="small muted">본문과 수치: docs/research-planner.md B.3, B.4b, B.6, B.6b, B.9, B.17 · 참고문헌 표 D.4–D.5b</p>
 <aside>새 연구 여덟 건의 출처입니다. 모두 프리프린트이거나 회사 발표라 학회 표기가 없습니다. 수치는 원문의 본문과 표에서 대조해 리서치 문서에 적은 것만 썼습니다. 발표 둘은 회사 자체 시험의 수치입니다.</aside>
+</section>
+<section id="refs4" class="t">
+<div class="head"><p class="kicker">참고문헌 4/4</p><h2>멀티로봇과 도로 주행 Planner (2026-10–12)</h2></div>
+<div class="cols">
+<div class="stack">
+<p class="small">[39] Lateral Reciprocal Collision Avoidance (LRCA), arXiv:2611.39744, 2026-11</p>
+<p class="small">[40] Passage-Focused Soft Coordination for Hierarchical Multi-Robot Navigation, arXiv:2611.18877, 2026-11</p>
+<p class="small">[41] CoopUQ, arXiv:2610.26852, 2026-10, CoRL 2026</p>
+<p class="small">[42] OpenRing, arXiv:2611.27127, 2026-11</p>
+</div>
+<div class="stack">
+<p class="small">[43] DriveTTO, arXiv:2611.29205, 2026-11 · GitHub Rtwotwo/DriveTTO</p>
+<p class="small">[44] PACR, arXiv:2612.03194, 2026-12 · HuggingFace Papers</p>
+<p class="small">[45] DriveMLP, arXiv:2610.29676, 2026-10, CoRL 2026 · GitHub alessandro-canevaro/DriveMLP</p>
+<p class="small">표에만: Coupled CBF(2611.16218), FSC-PPO(2612.05478), SEER(2611.30310), Map-Distribution MoE(2610.25991), CrashDojo(2611.35682), ActWorld-JEPA(GitHub)</p>
+</div>
+</div>
+<p class="small muted">본문과 수치: docs/research-planner.md B.13.4, B.19, B.15.8 · 참고문헌 표 D.5b, D.5e</p>
+<aside>이번에 더한 일곱 편의 출처입니다. arXiv에서 찾고, GitHub 저장소와 HuggingFace Papers에서 공개 여부와 관심을 확인했습니다. 표에만 넣은 여섯 편은 초록이나 저장소 설명 기준이라 본문에서 다루지 않았습니다. 수치는 원문의 본문과 표에서 대조한 것만 썼습니다.</aside>
 </section>
 </div></div>
 <div id="notes"><b>발표자 노트</b><div id="notes-body"></div></div>

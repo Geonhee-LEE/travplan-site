@@ -6,7 +6,7 @@
 // repo 저장소 결과, pair 비교 상대(주소 해시, 덮어쓰기 가능. 없으면 null),
 // set defaultOptions() 덮어쓰기, layer 처음 고를 층, peds 시연 지형의 경로에 놓을 보행자 수.
 // expect.fail은 sim.js의 failCode다(lethal, tipover, collision, timeout). 결과가 expect와 다르면 화면 배너에 쓴다.
-export const GROUPS = { perception: "가림·인식", robot: "로봇·자세", terrain: "지형·차체", stack: "스택·보행자" };
+export const GROUPS = { perception: "가림·인식", robot: "로봇·자세", terrain: "지형·차체", stack: "스택·보행자", fleet: "멀티로봇" };
 
 export const PRESETS = [
   { id: "TP-0031-low", tp: "TP-0031", label: "가림, 센서 0.3 m", group: "perception",
@@ -133,4 +133,34 @@ export const PRESETS = [
     watch: "경로 위 보행자 3명. 분홍 점이 4 s 예측이고, MPPI가 이것을 비용으로 피한다.",
     expect: { status: "reached", text: "도달 17.3 s" }, repo: "보행자 2명 조건 40/40, 충돌 0", pair: null,
     set: { scenario: "bumps_potholes", level: 0, seed: 1, perception: "range" }, peds: 3 },
+  // 멀티로봇(TP-0179): 다른 로봇은 Python 벤치마크에 없는 Playground 기능이라 repo는 이 페이지의 배치 결과다(리서치 B.15.8).
+  // 배치: 다른 로봇 1–4대 × 4 지형 × seed 0–9 × 난수 3판(조합마다 480회). 기본은 다른 로봇의 반경을 키우지 않는다(rg=0).
+  { id: "TP-0179", tp: "TP-0179", label: "다른 로봇 2대, 등속 예측", group: "fleet",
+    watch: "1대째(파랑)는 마주 오고 2대째(보라)는 경로를 가로지른다. 등속 예측은 상대가 지금 속도로 곧게 간다고 본다. 두 로봇이 서로를 등속으로만 예측하며 움직이다(해석) 마주 오는 로봇과 닿는다.",
+    expect: { status: "failed", fail: "collision", text: "8.8 s 로봇 1과 충돌" }, repo: "이 페이지 배치: 등속 예측의 로봇 충돌 실패 52/480, 자기 로봇 도달 422/480", pair: "TP-0179-share",
+    set: { scenario: "bumps_potholes", level: 0, seed: 2, perception: "range", fleetN: 2 } },
+  { id: "TP-0179-share", tp: "TP-0179", label: "같은 장면, 계획 공유", group: "fleet",
+    watch: "각 로봇이 직전 주기(0.1 s 전)의 MPPI 계획 4 s를 받아 그 위치로 상대를 예측한다. 상대가 어디로 갈지 알아 지나간다(최소 여유 0.04 m로 아슬아슬하다). 로봇 색 실선이 공유되는 계획이다.",
+    expect: { status: "reached", text: "도달 15.5 s(다른 로봇 둘도 도달)" }, repo: "계획 공유: 자기 로봇 도달 474/480, 팀 도달 361 → 408/480(잡음 바닥 밖). 대신 0.2 m 미만으로 스침 201/480", pair: "TP-0179",
+    set: { scenario: "bumps_potholes", level: 0, seed: 2, perception: "range", fleetN: 2, fleetPredict: "share" } },
+  { id: "TP-0179-side", tp: "TP-0179", label: "같은 장면, 등속 + 측방 규칙", group: "fleet",
+    watch: "예측은 등속 그대로 두고, 모든 로봇이 상대 속도 기준 오른쪽으로 비키는 MPPI 항(LRCA식)을 켰다. 이 장면에서는 지나간다. 배치 전체에서는 자기 로봇에 잡음 바닥 안이었다.",
+    expect: { status: "reached", text: "도달 14.8 s, 로봇 간 최소 여유 0.60 m" }, repo: "측방 규칙: 자기 로봇 짝 비교 35 : 51(잡음 바닥 30.7 안)", pair: "TP-0179",
+    set: { scenario: "bumps_potholes", level: 0, seed: 2, perception: "range", fleetN: 2, fleetSide: true } },
+  { id: "TP-0179-stall", tp: "TP-0179", label: "반경을 키운 계획 공유의 교착", group: "fleet",
+    watch: "마주 오는 로봇 1대, 계획 공유에 '로봇 반경도 키우기'를 켰다. 공유한 계획에도 보행자처럼 반경을 덧씌워, 지도 위쪽 좁은 평지에서 둘 다 1.6–1.8 m 떨어져 멈춘다.",
+    expect: { status: "failed", fail: "timeout", text: "60 s 시간 초과(상대도 시간 초과)" }, repo: "반경을 키운 계획 공유: 시간 초과 61/480(그중 교착 44). 키우지 않으면 교착 5/480", pair: "TP-0179-nogrow",
+    set: { scenario: "slope_crossfall", level: 0, seed: 4, perception: "range", fleetN: 1, fleetPredict: "share", fleetGrow: true } },
+  { id: "TP-0179-nogrow", tp: "TP-0179", label: "같은 장면, 반경 그대로", group: "fleet",
+    watch: "같은 장면에서 '로봇 반경도 키우기'만 껐다(기본값). 공유한 계획 위치에서 두 반경 합만 피하므로 엇갈려 지나간다.",
+    expect: { status: "reached", text: "도달 16.7 s(로봇 1도 도달)" }, repo: "계획 공유의 자기 로봇 도달: 반경을 키우면 411, 그대로면 474/480(짝 2 : 65). 최소 여유 중앙값은 0.45 → 0.24 m", pair: "TP-0179-stall",
+    set: { scenario: "slope_crossfall", level: 0, seed: 4, perception: "range", fleetN: 1, fleetPredict: "share" } },
+  { id: "TP-0179-priority", tp: "TP-0179", label: "반경을 키우고 우선순위(자기 먼저)", group: "fleet",
+    watch: "반경을 키운 교착 장면에 우선순위를 켰다(자기 로봇이 앞 순위). 로봇 1은 자기 로봇의 계획을 믿고 계속 가고, 자기 로봇은 로봇 1을 등속으로 보아 잠깐 비켜 선다. 둘이 엇갈려 지나간다.",
+    expect: { status: "reached", text: "도달 23.7 s(로봇 1도 도달)" }, repo: "반경을 키운 계획 공유에서 우선순위: 자기 로봇 도달 411 → 453/480(짝 21 : 63). 키우지 않으면 효과 없음", pair: "TP-0179-stall",
+    set: { scenario: "slope_crossfall", level: 0, seed: 4, perception: "range", fleetN: 1, fleetPredict: "share", fleetGrow: true, fleetPriority: 1 } },
+  { id: "TP-0179-priority2", tp: "TP-0179", label: "반경을 키우고 우선순위(자기 나중)", group: "fleet",
+    watch: "같은 장면에서 순서만 뒤집었다. 이번에는 자기 로봇이 로봇 1의 계획을 믿고, 로봇 1은 자기 로봇을 등속으로 본다. 어느 쪽이 앞 순위든 대칭이 깨져 엇갈려 지나간다.",
+    expect: { status: "reached", text: "도달 19.9 s(로봇 1도 도달)" }, repo: "반경을 키운 계획 공유에서 우선순위(자기 나중): 자기 로봇 도달 438/480(짝 29 : 56)", pair: "TP-0179-priority",
+    set: { scenario: "slope_crossfall", level: 0, seed: 4, perception: "range", fleetN: 1, fleetPredict: "share", fleetGrow: true, fleetPriority: 2 } },
 ];

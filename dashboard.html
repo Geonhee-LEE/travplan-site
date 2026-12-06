@@ -205,9 +205,9 @@ footer { max-width: 1000px; margin: 0 auto; padding: 0 16px 40px; color: var(--m
   nav.subtabs button { min-height: 32px; }
 }
 </style>
-<header data-generated="2026-12-06 12:18 KST">
+<header data-generated="2026-12-07 00:29 KST">
   <h1>travplan 대시보드</h1>
-  <div class="meta" data-site-meta><a href="index.html">← travplan 홈</a> · 갱신 2026-12-06 12:18 KST</div>
+  <div class="meta" data-site-meta><a href="index.html">← travplan 홈</a> · 갱신 2026-12-07 00:29 KST</div>
 </header>
 <nav class="tabs" role="tablist" aria-label="대시보드 탭"><button role="tab" id="tabbtn-state" aria-controls="tab-state" aria-selected="true" tabindex="0" data-tab="state" class="active">진행 현황</button><button role="tab" id="tabbtn-todo" aria-controls="tab-todo" aria-selected="false" tabindex="-1" data-tab="todo">TODO</button><button role="tab" id="tabbtn-prd" aria-controls="tab-prd" aria-selected="false" tabindex="-1" data-tab="prd">PRD</button><button role="tab" id="tabbtn-arch" aria-controls="tab-arch" aria-selected="false" tabindex="-1" data-tab="arch">아키텍처 · 기능 설명</button><button role="tab" id="tabbtn-research" aria-controls="tab-research" aria-selected="false" tabindex="-1" data-tab="research">리서치</button><button role="tab" id="tabbtn-design" aria-controls="tab-design" aria-selected="false" tabindex="-1" data-tab="design">설계 · PoC</button><button role="tab" id="tabbtn-sim" aria-controls="tab-sim" aria-selected="false" tabindex="-1" data-tab="sim">시뮬레이션 ▶</button></nav>
 <main>
@@ -217,7 +217,7 @@ footer { max-width: 1000px; margin: 0 auto; padding: 0 16px 40px; color: var(--m
 <div class="kpi"><div class="kpi-label">진행 중·오늘</div><div class="kpi-val">0</div></div>
 <div class="kpi"><div class="kpi-label">사용자 실행 대기</div><div class="kpi-val">8</div></div>
 <div class="kpi"><div class="kpi-label">열린 PR</div><div class="kpi-val">16</div></div>
-<div class="kpi"><div class="kpi-label">최근 7일 merge</div><div class="kpi-val">1</div></div>
+<div class="kpi"><div class="kpi-label">최근 7일 merge</div><div class="kpi-val">2</div></div>
 </div>
 <div class="card md"><h2>현재 병목</h2><p><mark>스워브 plant에서 치명은 거의 사라졌지만(4/360), 레벨 3의 3분의 1이 시간 초과로 끝난다. 특히 레벨 3 경사로는 거의 지나가지 못한다.</mark></p>
 <ul>
@@ -317,7 +317,7 @@ footer { max-width: 1000px; margin: 0 auto; padding: 0 16px 40px; color: var(--m
 <td>L1 인식 루프 (실제 elevation mapping)</td>
 <td>완료, 재현됨</td>
 <td>권장 L1(칸 정렬 + 낮은 채움 + 구덩이 여유) 레벨 3(seed 10 × 오프셋 3)은 335/360(치명 6), 레벨 0은 120/120이다. 고치기 전은 267/360(치명 80). GPU 경로(<code>--device cuda</code>)는 CPU와 비트 단위로 같고 에피소드가 약 3.5배 빠르다</td>
-<td><a class="tp tp-done" href="#todo" data-tp="TP-0053" title="완료 · 기록에서 복원 · 이슈 #21(닫힘) · PR #26(merge됨)">✓ TP-0053 ◉</a>, <a class="tp tp-done" href="#todo" data-tp="TP-0098" title="완료 · 기록에서 복원 · PR #105(merge됨) · 이슈 #126(닫힘) · PR #127(merge됨)">✓ TP-0098 ◉</a>, <a class="tp tp-done" href="#todo" data-tp="TP-0146" title="완료 · 다음 병목: L1 인식 레벨 3 치명 원인 분리 — 권장 L1에서 세 스택 모두 120 중 23–33 치명(포트홀 44건 전부 0.7 m 안, 연석 27/34). 매퍼 채움·... · PR #164(merge됨) · 이슈 #165(닫힘) · PR #168(merge됨)">✓ TP-0146 ◉</a>, <a class="tp tp-done" href="#todo" data-tp="TP-0148" title="완료 · TP-0146 후속: L1 포트홀 가장자리 mixed pixel — 두 수정 뒤 남은 치명(레벨 3 25/360, 레벨 0 guidance s6)은 관측된 가장자리 칸이 테두... · 이슈 #169(닫힘) · PR #170(merge됨)">✓ TP-0148 ◉</a>, <a class="tp tp-done" href="#todo" data-tp="TP-0153" title="완료 · L1 벤치마크의 GPU 경로: run_benchmark.py --device cuda(기본 cpu)로 TravMap 생성(TP-0084의 device 옵션)과 합성 LiDAR... · 이슈 #180(닫힘) · PR #182(merge됨)">✓ TP-0153</a></td>
+<td><a class="tp tp-done" href="#todo" data-tp="TP-0053" title="완료 · 기록에서 복원 · 이슈 #21(닫힘) · PR #26(merge됨)">✓ TP-0053 ◉</a>, <a class="tp tp-done" href="#todo" data-tp="TP-0098" title="완료 · 기록에서 복원 · PR #105(merge됨) · 이슈 #126(닫힘) · PR #127(merge됨)">✓ TP-0098 ◉</a>, <a class="tp tp-done" href="#todo" data-tp="TP-0146" title="완료 · 기록에서 복원 · PR #164(merge됨) · 이슈 #165(닫힘) · PR #168(merge됨)">✓ TP-0146 ◉</a>, <a class="tp tp-done" href="#todo" data-tp="TP-0148" title="완료 · TP-0146 후속: L1 포트홀 가장자리 mixed pixel — 두 수정 뒤 남은 치명(레벨 3 25/360, 레벨 0 guidance s6)은 관측된 가장자리 칸이 테두... · 이슈 #169(닫힘) · PR #170(merge됨)">✓ TP-0148 ◉</a>, <a class="tp tp-done" href="#todo" data-tp="TP-0153" title="완료 · L1 벤치마크의 GPU 경로: run_benchmark.py --device cuda(기본 cpu)로 TravMap 생성(TP-0084의 device 옵션)과 합성 LiDAR... · 이슈 #180(닫힘) · PR #182(merge됨)">✓ TP-0153</a></td>
 </tr>
 <tr>
 <td>센서 구성 설계</td>
@@ -334,7 +334,7 @@ footer { max-width: 1000px; margin: 0 auto; padding: 0 16px 40px; color: var(--m
 </tbody>
 </table></div>
 <div class="card md"><h2>다음 작업 (Claude)</h2><p><strong>초점(2026-10-03 갱신).</strong> 2026-09-30에 지정한 traversability·elevation mapping 초점 표는 Isaac을 기다리는 <a class="tp tp-backlog" href="#todo" data-tp="TP-0040" title="백로그 · P1 인식 격차: L0 belief와 L1(RTX LiDAR → elevation mapping) TravMap의 비용 오차 분포 비교 (P1 R-F-010) · PR #141(merge됨)">TP-0040</a>만 남아 끝났다.
-지금은 아래 "병목 쪽" 표가 우선이다. 사용자 결정 1(B, 2026-10-03)대로 학습 Planner는 단독 26/30으로 두고, 다음 병목인 L1 레벨 3 치명(<a class="tp tp-done" href="#todo" data-tp="TP-0146" title="완료 · 다음 병목: L1 인식 레벨 3 치명 원인 분리 — 권장 L1에서 세 스택 모두 120 중 23–33 치명(포트홀 44건 전부 0.7 m 안, 연석 27/34). 매퍼 채움·... · PR #164(merge됨) · 이슈 #165(닫힘) · PR #168(merge됨)">✓ TP-0146 ◉</a>)으로 넘어갔다.</p>
+지금은 아래 "병목 쪽" 표가 우선이다. 사용자 결정 1(B, 2026-10-03)대로 학습 Planner는 단독 26/30으로 두고, 다음 병목인 L1 레벨 3 치명(<a class="tp tp-done" href="#todo" data-tp="TP-0146" title="완료 · 기록에서 복원 · PR #164(merge됨) · 이슈 #165(닫힘) · PR #168(merge됨)">✓ TP-0146 ◉</a>)으로 넘어갔다.</p>
 <table>
 <thead>
 <tr>
@@ -516,7 +516,7 @@ cost가 <code>max_slope_rad</code> 0.26에서 포화해 구조적으로 지배�
 </tr>
 <tr>
 <td>✅</td>
-<td><a class="tp tp-done" href="#todo" data-tp="TP-0146" title="완료 · 다음 병목: L1 인식 레벨 3 치명 원인 분리 — 권장 L1에서 세 스택 모두 120 중 23–33 치명(포트홀 44건 전부 0.7 m 안, 연석 27/34). 매퍼 채움·... · PR #164(merge됨) · 이슈 #165(닫힘) · PR #168(merge됨)">✓ TP-0146 ◉</a></td>
+<td><a class="tp tp-done" href="#todo" data-tp="TP-0146" title="완료 · 기록에서 복원 · PR #164(merge됨) · 이슈 #165(닫힘) · PR #168(merge됨)">✓ TP-0146 ◉</a></td>
 <td>L1 레벨 3 치명 80건 중 78건은 지도가 가장자리를 안쪽에 그려서. 매퍼 칸 정렬(기본) + 낮은 채움(선택)으로 치명 80 → 25. 레벨 0 L1 guidance 39/40이라 기준 하나는 못 지켰다</td>
 <td><strong>완료</strong> — 인식 A.13.17</td>
 </tr>
@@ -679,8 +679,8 @@ cost가 <code>max_slope_rad</code> 0.26에서 포화해 구조적으로 지배�
 <tr>
 <td>4</td>
 <td><a class="tp tp-backlog" href="#todo" data-tp="TP-0055" title="백로그 · TP-0053 후속: Planner D를 L1 belief로 재학습·DAgger — L1에서 planner_d+mppi 32/40(guidance 36/40), 미관측 패턴이... · PR #141(merge됨)">TP-0055</a></td>
-<td>Planner D를 L1 belief로 재학습하거나 DAgger로 미세조정한다. <a class="tp tp-done" href="#todo" data-tp="TP-0146" title="완료 · 다음 병목: L1 인식 레벨 3 치명 원인 분리 — 권장 L1에서 세 스택 모두 120 중 23–33 치명(포트홀 44건 전부 0.7 m 안, 연석 27/34). 매퍼 채움·... · PR #164(merge됨) · 이슈 #165(닫힘) · PR #168(merge됨)">✓ TP-0146 ◉</a>에서 지도 쪽 원인을 가른 뒤에 본다(L1 레벨 3에서 planner_d 89/120, guidance 94/120)</td>
-<td><a class="tp tp-done" href="#todo" data-tp="TP-0146" title="완료 · 다음 병목: L1 인식 레벨 3 치명 원인 분리 — 권장 L1에서 세 스택 모두 120 중 23–33 치명(포트홀 44건 전부 0.7 m 안, 연석 27/34). 매퍼 채움·... · PR #164(merge됨) · 이슈 #165(닫힘) · PR #168(merge됨)">✓ TP-0146 ◉</a> 뒤</td>
+<td>Planner D를 L1 belief로 재학습하거나 DAgger로 미세조정한다. <a class="tp tp-done" href="#todo" data-tp="TP-0146" title="완료 · 기록에서 복원 · PR #164(merge됨) · 이슈 #165(닫힘) · PR #168(merge됨)">✓ TP-0146 ◉</a>에서 지도 쪽 원인을 가른 뒤에 본다(L1 레벨 3에서 planner_d 89/120, guidance 94/120)</td>
+<td><a class="tp tp-done" href="#todo" data-tp="TP-0146" title="완료 · 기록에서 복원 · PR #164(merge됨) · 이슈 #165(닫힘) · PR #168(merge됨)">✓ TP-0146 ◉</a> 뒤</td>
 </tr>
 </tbody>
 </table>
@@ -784,7 +784,7 @@ cost가 <code>max_slope_rad</code> 0.26에서 포화해 구조적으로 지배�
 </table>
 <p><strong>결정 1 다시(2026-10-03, 사용자).</strong> B를 골랐다. 학습 Planner 단독의 curb_ramp L3 성적은 26/30(RL 1단계)으로 두고, 배포 스택은 폴백(30/30)이다.
 관측·지평을 넓히는 재학습(<a class="tp tp-backlog" href="#todo" data-tp="TP-0145" title="백로그 · TP-0143 뒤(사용자 결정 대기): Planner D 모델 구조 변경 재학습 — 관측 6.4 m(±3.2 m, 소목표 3 m로 자름)를 넓히고 지평 4 s를 늘려 경사로를...">TP-0145</a>)은 보류한다. 다음 병목은 L1 인식(<a class="tp tp-backlog" href="#todo" data-tp="TP-0055" title="백로그 · TP-0053 후속: Planner D를 L1 belief로 재학습·DAgger — L1에서 planner_d+mppi 32/40(guidance 36/40), 미관측 패턴이... · PR #141(merge됨)">TP-0055</a>)과 보행자 두 후보를 같은 판정 절차로 재서 정한다.</p>
-<p><strong><a class="tp tp-done" href="#todo" data-tp="TP-0146" title="완료 · 다음 병목: L1 인식 레벨 3 치명 원인 분리 — 권장 L1에서 세 스택 모두 120 중 23–33 치명(포트홀 44건 전부 0.7 m 안, 연석 27/34). 매퍼 채움·... · PR #164(merge됨) · 이슈 #165(닫힘) · PR #168(merge됨)">✓ TP-0146 ◉</a>에서 생긴 결정 두 개는 <a class="tp tp-done" href="#todo" data-tp="TP-0148" title="완료 · TP-0146 후속: L1 포트홀 가장자리 mixed pixel — 두 수정 뒤 남은 치명(레벨 3 25/360, 레벨 0 guidance s6)은 관측된 가장자리 칸이 테두... · 이슈 #169(닫힘) · PR #170(merge됨)">✓ TP-0148 ◉</a>로 해소됐다(2026-10-03).</strong> 묻던 것은 안전 원칙(결정 3)의 적용이었다.
+<p><strong><a class="tp tp-done" href="#todo" data-tp="TP-0146" title="완료 · 기록에서 복원 · PR #164(merge됨) · 이슈 #165(닫힘) · PR #168(merge됨)">✓ TP-0146 ◉</a>에서 생긴 결정 두 개는 <a class="tp tp-done" href="#todo" data-tp="TP-0148" title="완료 · TP-0146 후속: L1 포트홀 가장자리 mixed pixel — 두 수정 뒤 남은 치명(레벨 3 25/360, 레벨 0 guidance s6)은 관측된 가장자리 칸이 테두... · 이슈 #169(닫힘) · PR #170(merge됨)">✓ TP-0148 ◉</a>로 해소됐다(2026-10-03).</strong> 묻던 것은 안전 원칙(결정 3)의 적용이었다.
 A는 칸 정렬(버그 수정)이 레벨 0 guidance 치명을 0 → 2로 늘린 것, B는 낮은 채움만 넣으면 guidance 레벨 3 치명이 9 → 11로 느는 것이었다.
 낮은 채움 + 구덩이 여유를 함께 넣으면 칸 정렬 대비 모든 스택·레벨에서 치명이 줄어(guidance 레벨 0 2 → 0, 레벨 3 9 → 4) 원칙을 그대로 지킨다. 그래서 둘을 권장 L1에 넣었다.
 되돌리려면 권장 L1에서 두 플래그를 빼면 된다(builder 기본값은 끔).</p>
@@ -956,10 +956,10 @@ rollout 모델에 1차 지연(0.2 s)을 넣은 <code>mppi_plant_lag</code>(<code
 <p><strong>plant 조건의 NMPC 갈래(<a class="tp tp-done" href="#todo" data-tp="TP-0152" title="완료 · NMPC 갈래를 plant 조건에서 MPPI와 비교(사용자 결정 C로 이 PC에 acados v0.3.4 설치). 권장 L1 + 스워브 plant, 레벨 3·0, seed 0... · 이슈 #178(닫힘) · PR #179(merge됨) · PR #183(merge됨)">✓ TP-0152 ◉</a>).</strong> 권장 L1 + plant 레벨 3(seed 10 × 오프셋 3)에서 <code>mpc</code> 222/360(치명 34), <code>mpc_gp</code> 215/360(치명 32)이다.
 <code>mppi_plant_lag</code>는 239/360(치명 4)이고, 짝 비교 34 : 17(p = 0.024), 34 : 10(p = 0.0004)이다. 경사로를 빼도 같다(238 대 222·215).
 레벨 0은 116 대 109·108이다. guidance + NMPC는 결정적이라 세 오프셋이 같은 에피소드다. MPC 문서 M.3.24.</p>
-<p><strong>L1 포트홀 가장자리 mixed pixel과 구덩이 여유(<a class="tp tp-done" href="#todo" data-tp="TP-0148" title="완료 · TP-0146 후속: L1 포트홀 가장자리 mixed pixel — 두 수정 뒤 남은 치명(레벨 3 25/360, 레벨 0 guidance s6)은 관측된 가장자리 칸이 테두... · 이슈 #169(닫힘) · PR #170(merge됨)">✓ TP-0148 ◉</a>).</strong> <a class="tp tp-done" href="#todo" data-tp="TP-0146" title="완료 · 다음 병목: L1 인식 레벨 3 치명 원인 분리 — 권장 L1에서 세 스택 모두 120 중 23–33 치명(포트홀 44건 전부 0.7 m 안, 연석 27/34). 매퍼 채움·... · PR #164(merge됨) · 이슈 #165(닫힘) · PR #168(merge됨)">✓ TP-0146 ◉</a> 뒤 남은 치명은 관측된 포트홀 가장자리 칸이 테두리 높이로 읽혀서 났다(테두리 점이 경계를 넘거나 먼 벽 점이 중간 높이로 들어옴).
+<p><strong>L1 포트홀 가장자리 mixed pixel과 구덩이 여유(<a class="tp tp-done" href="#todo" data-tp="TP-0148" title="완료 · TP-0146 후속: L1 포트홀 가장자리 mixed pixel — 두 수정 뒤 남은 치명(레벨 3 25/360, 레벨 0 guidance s6)은 관측된 가장자리 칸이 테두... · 이슈 #169(닫힘) · PR #170(merge됨)">✓ TP-0148 ◉</a>).</strong> <a class="tp tp-done" href="#todo" data-tp="TP-0146" title="완료 · 기록에서 복원 · PR #164(merge됨) · 이슈 #165(닫힘) · PR #168(merge됨)">✓ TP-0146 ◉</a> 뒤 남은 치명은 관측된 포트홀 가장자리 칸이 테두리 높이로 읽혀서 났다(테두리 점이 경계를 넘거나 먼 벽 점이 중간 높이로 들어옴).
 닫힌 구덩이(회색조 닫힘 0.55 m보다 0.05 m 넘게 낮고 높이 근거가 있는 칸)에만 한 칸 여유를 준다(<code>--pit-margin 0.05</code>). 일률 여유(0.35 m)는 레벨 3 경사로를 닫았고, 낙차 가장자리 필터는 효과가 없었다.
 권장 L1에 낮은 채움과 함께 넣으면 레벨 3이 313 → 335/360(치명 25 → 6), 레벨 0이 120/120이다. 인식 문서 A.13.18.</p>
-<p><strong>L1 레벨 3 치명의 원인과 수정(<a class="tp tp-done" href="#todo" data-tp="TP-0146" title="완료 · 다음 병목: L1 인식 레벨 3 치명 원인 분리 — 권장 L1에서 세 스택 모두 120 중 23–33 치명(포트홀 44건 전부 0.7 m 안, 연석 27/34). 매퍼 채움·... · PR #164(merge됨) · 이슈 #165(닫힘) · PR #168(merge됨)">✓ TP-0146 ◉</a>).</strong> 권장 L1 레벨 3의 치명 80건을 같은 설정으로 다시 돌려 매 스텝 belief를 기록했다(80/80 재현, <code>scripts/diag_l1_lethal.py</code>).
+<p><strong>L1 레벨 3 치명의 원인과 수정(<a class="tp tp-done" href="#todo" data-tp="TP-0146" title="완료 · 기록에서 복원 · PR #164(merge됨) · 이슈 #165(닫힘) · PR #168(merge됨)">✓ TP-0146 ◉</a>).</strong> 권장 L1 레벨 3의 치명 80건을 같은 설정으로 다시 돌려 매 스텝 belief를 기록했다(80/80 재현, <code>scripts/diag_l1_lethal.py</code>).
 78건은 belief가 실패 지점을 끝까지 주행 가능이라 봤다(포트홀 44, 연석 34). 원인은 매퍼 칸의 반 칸 어긋남(칸 수 222, 짝수)과 테두리 뒤 스치는 칸의 완만한 채움이다.
 칸 정렬은 <code>ElevationMapper</code>의 기본이 됐고(홀수 칸), 낮은 채움은 <code>--shadow-low-fill</code>(선택)이다. 정렬 + 낮은 채움에서 레벨 3은 guidance 104/120(치명 11), planner_df 110/120(치명 6), planner_d 99/120(치명 8)이다.
 레벨 0 L1은 39/40, 40/40, 39/40이다. 인식 문서 A.13.17.</p>
@@ -1549,7 +1549,7 @@ LiDAR 링 사이가 비어 로봇 주변 3 m 안의 10–12%가 미관측으로 
 <td>스모크 끝, 짝 비교는 <a class="tp tp-backlog" href="#todo" data-tp="TP-0169" title="백로그 · TP-0032 후속: 지연·드리프트 치명 실패의 짝 비교 — 4 시나리오 × seed 0–9 × 오프셋 3으로 --latency 2 2 3, --pose-drift 0.05 ...">TP-0169</a>와 함께(사용자 실행)</td>
 </tr>
 </tbody>
-</table><h3>열린 PR</h3><ul class='prs'><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #309</span> 리서치 월간 2026-11: EGT, BEV-Diffusion, PlanNudge, WayTrace, ROAM, DR2-MPPI, 예측 오차로 조인 MPC, Planner·Controller 짝 대조, Failure-Boundary Profiles, 단일 보드 깊이  </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #307</span> TP-0037 사건 기반 보행자 다섯 종: 정면·가로막기에서 부딪히고, 등급화 벌점은 충돌을 줄이지만 지형 치명이 는다 <a class="tp tp-backlog" href="#todo" data-tp="TP-0037" title="백로그 · 사건 기반 보행자 5종(정면·측면 접근, 추월, 횡단, 가로막기), 로봇 상대 위치로 발동 (P2 R-F-009) · 이슈 #304(열림) · PR #307(열림)">TP-0037</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #306</span> TP-0081 L0 충실도 옵션을 하나씩 켠 표: 바퀴 지연이 가장 크고, plant 전체에서는 MPPI가 절반 속도로 묶여 가려진다 <a class="tp tp-backlog" href="#todo" data-tp="TP-0081" title="백로그 · R-F-010 마무리: L0 충실도 옵션(가림·지연·슬립·스워브 모듈)을 하나씩 켠 스택별 성공률 표를 results/에 남긴다. 구현은 TP-0031·0033·0034로 끝... · 이슈 #303(열림) · PR #306(열림)">TP-0081</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #305</span> TP-0171 plant에서는 지연을 예측해도 치명이 줄지 않는다(mppi_plant_lag_delay, 기본값 아님) <a class="tp tp-backlog" href="#todo" data-tp="TP-0171" title="백로그 · TP-0170 후속: mppi_delay를 plant(--plant)와 함께 — 지연 예측을 LagSlipSwerveModel의 지연된 twist로 넘기고(지금은 마지막 명령... · 이슈 #302(열림) · PR #305(열림)">TP-0171</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #301</span> TP-0094·0176: 정면 3 m 보행자(--headon)와 Freezing Rate(max_dwell_s), SHARE 1.0 <a class="tp tp-backlog" href="#todo" data-tp="TP-0094" title="백로그 · 정면 3m 보행자 조우 시나리오 추가 + Freezing Rate 지표(Frozone 정의: 10초 넘게 정지·진동한 비율) — 현재 게이트는 얼어붙은 로봇을 네 지표 중 셋... · 이슈 #299(열림) · PR #301(열림)">TP-0094</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #300</span> TP-0167·0172·0166·0169·0140 보행자 720 묶음(반응형·지평 τ·새 지표)과 지연·맴돌기 짝 비교 <a class="tp tp-blocked" href="#todo" data-tp="TP-0167" title="사용자 실행 대기 · TP-0036 후속: 권장 L1 + plant + 보행자 5명 720 에피소드를 --ped-react 0.5로 돌려 TP-0154(등속)와 짝 비교 — bumps L0 s1 ... · 이슈 #298(열림) · PR #300(열림)">⏸ TP-0167</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #297</span> TP-0173 반응형 보행자가 로봇 때문에 잃은 시간 ped_delay_s <a class="tp tp-backlog" href="#todo" data-tp="TP-0173" title="백로그 · TP-0091 후속: Aggregated Time의 travplan판 — ORCA 보행자(--ped-react)가 로봇 때문에 잃은 선호 속도 시간(∑(v_pref−v_alo... · 이슈 #296(열림) · PR #297(열림)">TP-0173</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #294</span> docs: WayTrace를 ETH RSL 계보(B.14.3)에 더한다  </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #292</span> 리서치 월간 2026-10: ProTrav, TravSUITE, VF-MPPI, SpatialBEV, RACER, LLA-MPPI, Flow matching + MPC, Flow matching 1스텝 연구, DRIP, I2O2I-Nav  </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #288</span> TP-0175 Watch Your Step FPM 재현 결과(작업 기록 B.15.7) <a class="tp tp-unknown" href="#todo" data-tp="TP-0175" title="TODO.md에 없는 번호 · 이슈 #287(열림) · PR #288(열림)">TP-0175</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #258</span> [auto] TP-0157 배경 0.6b·0.7b 자체 측정 재현 — n=4는 95%가 아니라 80% <a class="tp tp-done" href="#todo" data-tp="TP-0157" title="완료 · 배경 0.6b·0.7b의 자체 측정 둘에 재현 절차를 붙인다: (1) scripts/train_planner_d.py 교사 라벨의 제어 변화율 표준편차가 0.5 근처라는 것(... · PR #258(열림) · 이슈 #295(열림)">✓ TP-0157</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #253</span> [auto] TP-0091 소셜 내비 지표 정지 시간·PSC <a class="tp tp-done" href="#todo" data-tp="TP-0091" title="완료 · 기록에서 복원 · 이슈 #252(열림) · PR #253(열림)">✓ TP-0091</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #249</span> [auto] TP-0168 반응형 보행자 ORCA 지평 τ를 --ped-horizon으로 노출 <a class="tp tp-done" href="#todo" data-tp="TP-0168" title="완료 · TP-0036 후속: 반응형 보행자의 반응 지평 τ(SHARE보다 센 손잡이)를 --ped-horizon으로 노출하고 τ 0.5·2·4 s에서 충돌·도달 민감도 · 이슈 #248(열림) · PR #249(열림)">✓ TP-0168</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #247</span> [auto] TP-0170 지연을 아는 MPPI(mppi_delay) <a class="tp tp-done" href="#todo" data-tp="TP-0170" title="완료 · TP-0032 후속: 지연을 아는 Controller — 제어 지연 스텝을 MPPI rollout에 넣는다(mppi_plant_lag처럼). 지연만 켠 치명 3/12가 줄는지 · 이슈 #246(열림) · PR #247(열림)">✓ TP-0170</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #227</span> Planner B.6b TacitVLA(추론 문장을 행동에서 가린 추론 VLA) 정독  </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #224</span> Planner B.6b Pi API 베타(Physical Intelligence)와 π 계열 연표  </li></ul><h3>최근 merge된 PR</h3><ul class='prs'><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #311</span> 리서치: 최근 Planner·Controller·VLA 연구 11항목 (2026-10 말–12 초)  <span class="date">2026-12-06</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #290</span> slides: #286 후속 — 낡은 리서치 문서 덱 다섯, 뷰어 검사 네 동작, 도움말 새 탭 안내, 대시보드 갱신 시각 KST  <span class="date">2026-10-29</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #289</span> docs: 모방 문서에 동작 사전 탭(I.15–I.19) — AMP·ADD·SMP·MimicKit  <span class="date">2026-10-29</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #286</span> slides: 영상을 누른 뒤에도 ←/→·클리커 유지, 폰에서는 새 탭, 폰 막대 넘침 수정  <span class="date">2026-10-28</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #285</span> slides: 덱 17개에 논문 YouTube 영상 139곳·그림 49곳, 뷰어 재생·PPTX 링크  <span class="date">2026-10-28</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #284</span> docs: SRU 카드에 원제를 적어 도움말 검색에서 찾히게 한다  <span class="date">2026-10-28</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #283</span> docs: 깊이 기반 모델 DeFM을 인식 A.11에 더한다  <span class="date">2026-10-27</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #281</span> slides: 스터디·발표 덱 16개의 한국어를 자연스럽게 다듬고 분야 용어는 영어로  <span class="date">2026-10-27</span></li></ul><p class="note">GitHub 인덱스 갱신: 2026-12-06 12:18 KST · <code>python3 automation/gh_index.py</code></p></div>
+</table><h3>열린 PR</h3><ul class='prs'><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #309</span> 리서치 월간 2026-11: EGT, BEV-Diffusion, PlanNudge, WayTrace, ROAM, DR2-MPPI, 예측 오차로 조인 MPC, Planner·Controller 짝 대조, Failure-Boundary Profiles, 단일 보드 깊이  </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #307</span> TP-0037 사건 기반 보행자 다섯 종: 정면·가로막기에서 부딪히고, 등급화 벌점은 충돌을 줄이지만 지형 치명이 는다 <a class="tp tp-backlog" href="#todo" data-tp="TP-0037" title="백로그 · 사건 기반 보행자 5종(정면·측면 접근, 추월, 횡단, 가로막기), 로봇 상대 위치로 발동 (P2 R-F-009) · 이슈 #304(열림) · PR #307(열림)">TP-0037</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #306</span> TP-0081 L0 충실도 옵션을 하나씩 켠 표: 바퀴 지연이 가장 크고, plant 전체에서는 MPPI가 절반 속도로 묶여 가려진다 <a class="tp tp-backlog" href="#todo" data-tp="TP-0081" title="백로그 · R-F-010 마무리: L0 충실도 옵션(가림·지연·슬립·스워브 모듈)을 하나씩 켠 스택별 성공률 표를 results/에 남긴다. 구현은 TP-0031·0033·0034로 끝... · 이슈 #303(열림) · PR #306(열림)">TP-0081</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #305</span> TP-0171 plant에서는 지연을 예측해도 치명이 줄지 않는다(mppi_plant_lag_delay, 기본값 아님) <a class="tp tp-backlog" href="#todo" data-tp="TP-0171" title="백로그 · TP-0170 후속: mppi_delay를 plant(--plant)와 함께 — 지연 예측을 LagSlipSwerveModel의 지연된 twist로 넘기고(지금은 마지막 명령... · 이슈 #302(열림) · PR #305(열림)">TP-0171</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #301</span> TP-0094·0176: 정면 3 m 보행자(--headon)와 Freezing Rate(max_dwell_s), SHARE 1.0 <a class="tp tp-backlog" href="#todo" data-tp="TP-0094" title="백로그 · 정면 3m 보행자 조우 시나리오 추가 + Freezing Rate 지표(Frozone 정의: 10초 넘게 정지·진동한 비율) — 현재 게이트는 얼어붙은 로봇을 네 지표 중 셋... · 이슈 #299(열림) · PR #301(열림)">TP-0094</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #300</span> TP-0167·0172·0166·0169·0140 보행자 720 묶음(반응형·지평 τ·새 지표)과 지연·맴돌기 짝 비교 <a class="tp tp-blocked" href="#todo" data-tp="TP-0167" title="사용자 실행 대기 · TP-0036 후속: 권장 L1 + plant + 보행자 5명 720 에피소드를 --ped-react 0.5로 돌려 TP-0154(등속)와 짝 비교 — bumps L0 s1 ... · 이슈 #298(열림) · PR #300(열림)">⏸ TP-0167</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #297</span> TP-0173 반응형 보행자가 로봇 때문에 잃은 시간 ped_delay_s <a class="tp tp-backlog" href="#todo" data-tp="TP-0173" title="백로그 · TP-0091 후속: Aggregated Time의 travplan판 — ORCA 보행자(--ped-react)가 로봇 때문에 잃은 선호 속도 시간(∑(v_pref−v_alo... · 이슈 #296(열림) · PR #297(열림)">TP-0173</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #294</span> docs: WayTrace를 ETH RSL 계보(B.14.3)에 더한다  </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #292</span> 리서치 월간 2026-10: ProTrav, TravSUITE, VF-MPPI, SpatialBEV, RACER, LLA-MPPI, Flow matching + MPC, Flow matching 1스텝 연구, DRIP, I2O2I-Nav  </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #288</span> TP-0175 Watch Your Step FPM 재현 결과(작업 기록 B.15.7) <a class="tp tp-unknown" href="#todo" data-tp="TP-0175" title="TODO.md에 없는 번호 · 이슈 #287(열림) · PR #288(열림)">TP-0175</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #258</span> [auto] TP-0157 배경 0.6b·0.7b 자체 측정 재현 — n=4는 95%가 아니라 80% <a class="tp tp-done" href="#todo" data-tp="TP-0157" title="완료 · 배경 0.6b·0.7b의 자체 측정 둘에 재현 절차를 붙인다: (1) scripts/train_planner_d.py 교사 라벨의 제어 변화율 표준편차가 0.5 근처라는 것(... · PR #258(열림) · 이슈 #295(열림)">✓ TP-0157</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #253</span> [auto] TP-0091 소셜 내비 지표 정지 시간·PSC <a class="tp tp-done" href="#todo" data-tp="TP-0091" title="완료 · 기록에서 복원 · 이슈 #252(열림) · PR #253(열림)">✓ TP-0091</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #249</span> [auto] TP-0168 반응형 보행자 ORCA 지평 τ를 --ped-horizon으로 노출 <a class="tp tp-done" href="#todo" data-tp="TP-0168" title="완료 · TP-0036 후속: 반응형 보행자의 반응 지평 τ(SHARE보다 센 손잡이)를 --ped-horizon으로 노출하고 τ 0.5·2·4 s에서 충돌·도달 민감도 · 이슈 #248(열림) · PR #249(열림)">✓ TP-0168</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #247</span> [auto] TP-0170 지연을 아는 MPPI(mppi_delay) <a class="tp tp-done" href="#todo" data-tp="TP-0170" title="완료 · TP-0032 후속: 지연을 아는 Controller — 제어 지연 스텝을 MPPI rollout에 넣는다(mppi_plant_lag처럼). 지연만 켠 치명 3/12가 줄는지 · 이슈 #246(열림) · PR #247(열림)">✓ TP-0170</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #227</span> Planner B.6b TacitVLA(추론 문장을 행동에서 가린 추론 VLA) 정독  </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #224</span> Planner B.6b Pi API 베타(Physical Intelligence)와 π 계열 연표  </li></ul><h3>최근 merge된 PR</h3><ul class='prs'><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #313</span> TP-0179 리서치·slides·Playground: 자율주행 Planner·물체 회피·멀티로봇(arXiv·GitHub·HF, 2026-10–12) <a class="tp tp-done" href="#todo" data-tp="TP-0179" title="완료 · Playground 멀티로봇: 다른 로봇 1–4대가 각자 Guidance+MPPI로 움직이고, 등속 예측·계획 공유와 측방 규칙(LRCA식 같은 쪽 비키기)을 비교한다(리서치... · 이슈 #312(닫힘) · PR #313(merge됨)">✓ TP-0179 ◉</a> <span class="date">2026-12-06</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #311</span> 리서치: 최근 Planner·Controller·VLA 연구 11항목 (2026-10 말–12 초)  <span class="date">2026-12-06</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #290</span> slides: #286 후속 — 낡은 리서치 문서 덱 다섯, 뷰어 검사 네 동작, 도움말 새 탭 안내, 대시보드 갱신 시각 KST  <span class="date">2026-10-29</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #289</span> docs: 모방 문서에 동작 사전 탭(I.15–I.19) — AMP·ADD·SMP·MimicKit  <span class="date">2026-10-29</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #286</span> slides: 영상을 누른 뒤에도 ←/→·클리커 유지, 폰에서는 새 탭, 폰 막대 넘침 수정  <span class="date">2026-10-28</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #285</span> slides: 덱 17개에 논문 YouTube 영상 139곳·그림 49곳, 뷰어 재생·PPTX 링크  <span class="date">2026-10-28</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #284</span> docs: SRU 카드에 원제를 적어 도움말 검색에서 찾히게 한다  <span class="date">2026-10-28</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #283</span> docs: 깊이 기반 모델 DeFM을 인식 A.11에 더한다  <span class="date">2026-10-27</span></li></ul><p class="note">GitHub 인덱스 갱신: 2026-12-07 00:29 KST · <code>python3 automation/gh_index.py</code></p></div>
 <div class="card md"><h2>작업 환경</h2><details><summary>체크포인트, 가상환경, 그림·인덱스 재생성</summary><ul>
 <li><strong>브랜치.</strong> 두 PC 모두 main에서 이어간다.</li>
 <li><strong>체크포인트.</strong> <code>checkpoints/</code>는 git에 없다. 릴리스에서 받는다.
@@ -1645,6 +1645,7 @@ LiDAR 링 사이가 비어 로봇 주변 3 m 안의 10–12%가 미관측으로 
 </ul>
 <h3 class="status-h status-done">완료 <span class="count">20</span></h3>
 <ul class="todo-list">
+<li class="todo-item" id="todo-TP-0179"><label><input type="checkbox" disabled checked> <span class="id">TP-0179</span> <span class="badge prio">P2</span> <span class="badge phase">P2</span> <span class="badge owner owner-claude">claude</span> Playground 멀티로봇: 다른 로봇 1–4대가 각자 Guidance+MPPI로 움직이고, 등속 예측·계획 공유와 측방 규칙(LRCA식 같은 쪽 비키기)을 비교한다(리서치... · <code class="branch">research/autonomy-multirobot-2026-12</code> <span class=gh-row><span class="private-ref gh gh-closed gh-issue" title="이슈 #312 · 닫힘 · TP-0179 리서치·slides·Playground: 자율주행 Planner·물체 회피·멀티로봇 (arXiv·GitHub·HF, 2026-10–12)">● #312</span><span class="private-ref gh gh-merged gh-pr" title="PR #313 · merge됨 · TP-0179 리서치·slides·Playground: 자율주행 Planner·물체 회피·멀티로봇(arXiv·GitHub·HF, 2026-10–12)">⇄ #313</span></span><a class="sim" href="playground/index.html#TP-0179" target="_blank" rel="noopener" title="Playground에서 이 설정으로 달려 보기">▶ 시뮬레이션 · 다른 로봇 2대, 등속 예측</a><a class="sim" href="playground/index.html#TP-0179-share" target="_blank" rel="noopener" title="Playground에서 이 설정으로 달려 보기">▶ 시뮬레이션 · 같은 장면, 계획 공유</a><a class="sim" href="playground/index.html#TP-0179-side" target="_blank" rel="noopener" title="Playground에서 이 설정으로 달려 보기">▶ 시뮬레이션 · 같은 장면, 등속 + 측방 규칙</a><a class="sim" href="playground/index.html#TP-0179-stall" target="_blank" rel="noopener" title="Playground에서 이 설정으로 달려 보기">▶ 시뮬레이션 · 반경을 키운 계획 공유의 교착</a><a class="sim" href="playground/index.html#TP-0179-nogrow" target="_blank" rel="noopener" title="Playground에서 이 설정으로 달려 보기">▶ 시뮬레이션 · 같은 장면, 반경 그대로</a><a class="sim" href="playground/index.html#TP-0179-priority" target="_blank" rel="noopener" title="Playground에서 이 설정으로 달려 보기">▶ 시뮬레이션 · 반경을 키우고 우선순위(자기 먼저)</a><a class="sim" href="playground/index.html#TP-0179-priority2" target="_blank" rel="noopener" title="Playground에서 이 설정으로 달려 보기">▶ 시뮬레이션 · 반경을 키우고 우선순위(자기 나중)</a></label><div class="ev-row"><figure class="ev"><a class="thumb" href="assets/figs/tp0179_fleet.webp" title="원본 보기"><img alt="Playground 멀티로봇: 다른 로봇 1–4대 × 4 지형 × seed 0–9 × 난수 3판(조합마다 480회). 계획 공유는 자기 로봇 도달 422 → 474, 팀 도달 361 → 408(잡음 바닥 밖)이지만 로봇 간 여유가 작다(0.2 m 미만 201/480). 공유한 계획에 보행자처럼 반경을 덧씌우면 교착이 늘고(5 → 44), 그때만 우선순위가 푼다" src="assets/figs/tp0179_fleet.webp" loading="lazy"></a><figcaption>Playground 멀티로봇: 다른 로봇 1–4대 × 4 지형 × seed 0–9 × 난수 3판(조합마다 480회). 계획 공유는 자기 로봇 도달 422 → 474, 팀 도달 361 → 408(잡음 바닥 밖)이지만 로봇 간 여유가 작다(0.2 m 미만 201/480). 공유한 계획에 보행자처럼 반경을 덧씌우면 교착이 늘고(5 → 44), 그때만 우선순위가 푼다 · <span class="private-ref" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">결과 폴더</span></figcaption></figure></div></li>
 <li class="todo-item" id="todo-TP-0170"><label><input type="checkbox" disabled checked> <span class="id">TP-0170</span> <span class="badge prio">P3</span> <span class="badge phase">P2</span> <span class="badge owner owner-claude">claude</span> <a class="tp tp-done" href="#todo" data-tp="TP-0032" title="완료 · 기록에서 복원 · 이슈 #233(닫힘) · PR #234(merge됨)">✓ TP-0032</a> 후속: 지연을 아는 Controller — 제어 지연 스텝을 MPPI rollout에 넣는다(mppi_plant_lag처럼). 지연만 켠 치명 3/12가 줄는지 · <code class="branch">p2/tp0170-latency-aware-mppi</code> <span class=gh-row><span class="private-ref gh gh-open gh-issue" title="이슈 #246 · 열림 · TP-0170 지연을 아는 MPPI rollout (mppi_delay)">● #246</span><span class="private-ref gh gh-open gh-pr" title="PR #247 · 열림 · [auto] TP-0170 지연을 아는 MPPI(mppi_delay)">⇄ #247</span></span></label></li>
 <li class="todo-item" id="todo-TP-0168"><label><input type="checkbox" disabled checked> <span class="id">TP-0168</span> <span class="badge prio">P3</span> <span class="badge phase">P2</span> <span class="badge owner owner-claude">claude</span> <a class="tp tp-done" href="#todo" data-tp="TP-0036" title="완료 · 기록에서 복원 · 이슈 #231(닫힘) · PR #232(merge됨)">✓ TP-0036</a> 후속: 반응형 보행자의 반응 지평 τ(SHARE보다 센 손잡이)를 --ped-horizon으로 노출하고 τ 0.5·2·4 s에서 충돌·도달 민감도 <span class=gh-row><span class="private-ref gh gh-open gh-issue" title="이슈 #248 · 열림 · TP-0168 반응형 보행자 지평 τ를 --ped-horizon으로 노출">● #248</span><span class="private-ref gh gh-open gh-pr" title="PR #249 · 열림 · [auto] TP-0168 반응형 보행자 ORCA 지평 τ를 --ped-horizon으로 노출">⇄ #249</span></span></label></li>
 <li class="todo-item" id="todo-TP-0165"><label><input type="checkbox" disabled checked> <span class="id">TP-0165</span> <span class="badge prio">P2</span> <span class="badge phase">P2</span> <span class="badge owner owner-claude">claude</span> <a class="tp tp-done" href="#todo" data-tp="TP-0164" title="완료 · TP-0162 후속: 조향 한계 plant에서 정면 보행자 비키기 — MPPI에 yaw 우선(몸 먼저 돌리기) 표본 prior를 선택 옵션으로 넣고 bumps L0 s1 Co... · 이슈 #215(닫힘) · PR #216(merge됨)">✓ TP-0164</a> 후속: mppi_plant_yaw(정면 보행자에 몸 먼저 돌리기 표본, PR #216)를 <a class="tp tp-done" href="#todo" data-tp="TP-0154" title="완료 · 다음 병목 측정 3: 보행자 5명을 권장 L1 + 스워브 plant에 얹는다(mppi_plant_lag, --device cuda). 레벨 0·3 × seed 0–9 × 오프... · 이슈 #181(닫힘) · PR #184(merge됨) · 이슈 #222(닫힘)">✓ TP-0154 ◉</a>의 720 에피소드(권장 L1 + plant + 보행자 5... · <code class="branch">p2/tp0161-0165-ped-verdict</code> <span class="badge usertest">UserTest</span> <span class=gh-row><span class="private-ref gh gh-closed gh-issue" title="이슈 #222 · 닫힘 · TP-0165: mppi_plant_yaw를 TP-0154의 720 에피소드로 짝 비교">● #222</span><span class="private-ref gh gh-merged gh-pr" title="PR #223 · merge됨 · TP-0161·0165: 보행자 Controller 두 옵션 720 에피소드 판정">⇄ #223</span></span></label></li>
@@ -1662,9 +1663,8 @@ LiDAR 링 사이가 비어 로봇 주변 3 m 안의 10–12%가 미관측으로 
 <li class="todo-item" id="todo-TP-0151"><label><input type="checkbox" disabled checked> <span class="id">TP-0151</span> <span class="badge prio">P1</span> <span class="badge phase">P2</span> <span class="badge owner owner-claude">claude</span> 다음 병목: plant 레벨 3의 진행성 — mppi_plant_lag로 치명은 4/360이 됐지만 시간 초과가 117/360(curb_ramp 86/90, random_mi... · <code class="branch">p2/tp0151-plant-liveness</code> <span class=gh-row><span class="private-ref gh gh-closed gh-issue" title="이슈 #175 · 닫힘 · TP-0151: plant 레벨 3 경사로 진행성 — 다섯 시도 실패, 시뮬 plant의 명령 한계 겹침 결정 대기">● #175</span><span class="private-ref gh gh-merged gh-pr" title="PR #176 · merge됨 · TP-0151: plant 레벨 3 경사로는 다섯 시도로도 열리지 않았다 — 시뮬 plant의 명령 한계 겹침을 묻고 멈춘다">⇄ #176</span><span class="private-ref gh gh-merged gh-pr" title="PR #177 · merge됨 · TP-0151 추가: 명령 한계 기준을 바꿔도 plant 결과는 같다 — 결정 A를 닫는다">⇄ #177</span></span></label></li>
 <li class="todo-item" id="todo-TP-0150"><label><input type="checkbox" disabled checked> <span class="id">TP-0150</span> <span class="badge prio">P1</span> <span class="badge phase">P2</span> <span class="badge owner owner-claude">claude</span> 다음 병목: 레벨 3에서 plant를 아는 Controller — 권장 L1 + 스워브 plant에서 레벨 3이 335 → 221/360(치명 6 → 55). MPPI rol... · <code class="branch">p2/tp0150-plant-aware-mppi</code> <span class=gh-row><span class="private-ref gh gh-closed gh-issue" title="이슈 #173 · 닫힘 · TP-0150: 레벨 3에서 plant를 아는 Controller — MPPI rollout에 지연·미끄럼">● #173</span><span class="private-ref gh gh-merged gh-pr" title="PR #174 · merge됨 · TP-0150: MPPI rollout에 스워브 plant의 지연을 넣는다 — plant 레벨 3 치명 55 → 4, 도달 221 → 239/360">⇄ #174</span></span></label><div class="ev-row"><figure class="ev"><a class="thumb" href="assets/figs/tp0150_plant_mppi.webp" title="원본 보기"><img alt="tp0150 plant mppi" src="assets/figs/tp0150_plant_mppi.webp" loading="lazy"></a><figcaption>tp0150 plant mppi</figcaption></figure></div></li>
 <li class="todo-item" id="todo-TP-0149"><label><input type="checkbox" disabled checked> <span class="id">TP-0149</span> <span class="badge prio">P1</span> <span class="badge phase">P2</span> <span class="badge owner owner-claude">claude</span> 다음 병목 측정 2: 권장 L1(정렬 + 낮은 채움 + 구덩이 여유)이 레벨 3에서 335/360(치명 6)으로 거의 포화. 아직 같이 재지 않은 현실 요소를 얹어 잰다 — ... · <code class="branch">p2/tp0149-next-bottleneck2</code> <span class=gh-row><span class="private-ref gh gh-closed gh-issue" title="이슈 #171 · 닫힘 · TP-0149: 다음 병목 측정 2 — 권장 L1에 스워브 plant를 얹으면 레벨 3이 335 → 221/360">● #171</span><span class="private-ref gh gh-merged gh-pr" title="PR #172 · merge됨 · TP-0149: 다음 병목 측정 2 — 권장 L1에 스워브 plant를 얹으면 레벨 3이 335 → 221/360">⇄ #172</span></span></label><div class="ev-row"><figure class="ev"><a class="thumb" href="assets/figs/tp0149_plant.webp" title="원본 보기"><img alt="tp0149 plant" src="assets/figs/tp0149_plant.webp" loading="lazy"></a><figcaption>tp0149 plant</figcaption></figure></div></li>
-<li class="todo-item" id="todo-TP-0148"><label><input type="checkbox" disabled checked> <span class="id">TP-0148</span> <span class="badge prio">P1</span> <span class="badge phase">P2</span> <span class="badge owner owner-claude">claude</span> <a class="tp tp-done" href="#todo" data-tp="TP-0146" title="완료 · 다음 병목: L1 인식 레벨 3 치명 원인 분리 — 권장 L1에서 세 스택 모두 120 중 23–33 치명(포트홀 44건 전부 0.7 m 안, 연석 27/34). 매퍼 채움·... · PR #164(merge됨) · 이슈 #165(닫힘) · PR #168(merge됨)">✓ TP-0146 ◉</a> 후속: L1 포트홀 가장자리 mixed pixel — 두 수정 뒤 남은 치명(레벨 3 25/360, 레벨 0 guidance s6)은 관측된 가장자리 칸이 테두... · <code class="branch">p2/tp0148-edge-pixels</code> <span class=gh-row><span class="private-ref gh gh-closed gh-issue" title="이슈 #169 · 닫힘 · TP-0148: L1 포트홀 가장자리 mixed pixel — 닫힌 구덩이에만 한 칸 여유">● #169</span><span class="private-ref gh gh-merged gh-pr" title="PR #170 · merge됨 · TP-0148: 포트홀 가장자리 mixed pixel — 닫힌 구덩이에만 한 칸 여유, 권장 L1 레벨 3 치명 80 → 6">⇄ #170</span></span></label><div class="ev-row"><figure class="ev"><a class="thumb" href="assets/figs/tp0148_pit_margin.webp" title="원본 보기"><img alt="tp0148 pit margin" src="assets/figs/tp0148_pit_margin.webp" loading="lazy"></a><figcaption>tp0148 pit margin</figcaption></figure></div></li>
+<li class="todo-item" id="todo-TP-0148"><label><input type="checkbox" disabled checked> <span class="id">TP-0148</span> <span class="badge prio">P1</span> <span class="badge phase">P2</span> <span class="badge owner owner-claude">claude</span> <a class="tp tp-done" href="#todo" data-tp="TP-0146" title="완료 · 기록에서 복원 · PR #164(merge됨) · 이슈 #165(닫힘) · PR #168(merge됨)">✓ TP-0146 ◉</a> 후속: L1 포트홀 가장자리 mixed pixel — 두 수정 뒤 남은 치명(레벨 3 25/360, 레벨 0 guidance s6)은 관측된 가장자리 칸이 테두... · <code class="branch">p2/tp0148-edge-pixels</code> <span class=gh-row><span class="private-ref gh gh-closed gh-issue" title="이슈 #169 · 닫힘 · TP-0148: L1 포트홀 가장자리 mixed pixel — 닫힌 구덩이에만 한 칸 여유">● #169</span><span class="private-ref gh gh-merged gh-pr" title="PR #170 · merge됨 · TP-0148: 포트홀 가장자리 mixed pixel — 닫힌 구덩이에만 한 칸 여유, 권장 L1 레벨 3 치명 80 → 6">⇄ #170</span></span></label><div class="ev-row"><figure class="ev"><a class="thumb" href="assets/figs/tp0148_pit_margin.webp" title="원본 보기"><img alt="tp0148 pit margin" src="assets/figs/tp0148_pit_margin.webp" loading="lazy"></a><figcaption>tp0148 pit margin</figcaption></figure></div></li>
 <li class="todo-item" id="todo-TP-0147"><label><input type="checkbox" disabled checked> <span class="id">TP-0147</span> <span class="badge prio">P2</span> <span class="badge phase">P2</span> <span class="badge owner owner-claude">claude</span> 보행자: 5명 레벨 3에서 random_mix L3 s9가 모든 오프셋에서 충돌(guidance·planner_df 3건씩), 레벨 0은 포화지만 최소 여유 0.11–0.14... · <code class="branch">p2/tp0147-ped-spawn</code> <span class=gh-row><span class="private-ref gh gh-closed gh-issue" title="이슈 #166 · 닫힘 · TP-0147: 보행자 레벨 3 충돌은 출발점에 겹쳐 생성된 보행자 하나 — 생성 수정과 최소 여유 정리">● #166</span><span class="private-ref gh gh-merged gh-pr" title="PR #167 · merge됨 · TP-0147: 보행자 레벨 3 &#x27;충돌&#x27;은 출발점에 겹쳐 생성된 보행자 하나 — 생성기 수정, 충돌 0">⇄ #167</span></span></label></li>
-<li class="todo-item" id="todo-TP-0146"><label><input type="checkbox" disabled checked> <span class="id">TP-0146</span> <span class="badge prio">P1</span> <span class="badge phase">P2</span> <span class="badge owner owner-claude">claude</span> 다음 병목: L1 인식 레벨 3 치명 원인 분리 — 권장 L1에서 세 스택 모두 120 중 23–33 치명(포트홀 44건 전부 0.7 m 안, 연석 27/34). 매퍼 채움·... · <code class="branch">p2/tp0146-l1-lethal</code> <span class=gh-row><span class="private-ref gh gh-merged gh-pr" title="PR #164 · merge됨 · 다음 병목 측정(결정 1B): L1 레벨 3은 세 스택 모두 4분의 1이 치명 — TP-0146·0147">⇄ #164</span><span class="private-ref gh gh-closed gh-issue" title="이슈 #165 · 닫힘 · TP-0146: L1 레벨 3 치명 원인 분리 — 포트홀·연석 가장자리">● #165</span><span class="private-ref gh gh-merged gh-pr" title="PR #168 · merge됨 · TP-0146: L1 레벨 3 치명의 원인 — 매퍼 반 칸 어긋남(수정)과 테두리 뒤 채움(선택), 치명 80 → 25">⇄ #168</span></span></label><div class="ev-row"><figure class="ev"><a class="thumb" href="assets/figs/tp0146_l1_edges.webp" title="원본 보기"><img alt="tp0146 l1 edges" src="assets/figs/tp0146_l1_edges.webp" loading="lazy"></a><figcaption>tp0146 l1 edges</figcaption></figure></div></li>
 </ul></div>
   </section>
   <section class="tab" id="tab-prd" role="tabpanel" aria-labelledby="tabbtn-prd" data-math="3">
@@ -3275,7 +3275,7 @@ Jetson <strong>AGX Orin</strong>급을 쓴다. Orin Nano는 여유가 빠듯한 
 그 분야의 마일스톤부터 최신(SOTA)까지의 계보다. 그 밖에 <span class="private-ref" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">센서 배치</span>, <span class="private-ref" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">강화학습</span>, <span class="private-ref" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">MPC 구축</span> 문서가 있다.</p></div>
   </section>
   <section class="tab" id="tab-research" role="tabpanel" aria-labelledby="tabbtn-research">
-    <p class="note">▶ 챕터 발표 덱: <a href="slides/talk-perception/">인식</a> (49장, <a href="slides/talk-perception/talk-perception.pptx" download>PPTX</a>) · <a href="slides/talk-planner/">Planner</a> (61장, <a href="slides/talk-planner/talk-planner.pptx" download>PPTX</a>) · <a href="slides/talk-controller/">Controller·안전</a> (58장, <a href="slides/talk-controller/talk-controller.pptx" download>PPTX</a>) · <a href="slides/talk-mpc/">MPC 구축</a> (41장, <a href="slides/talk-mpc/talk-mpc.pptx" download>PPTX</a>) · <a href="slides/talk-rl/">강화학습</a> (48장, <a href="slides/talk-rl/talk-rl.pptx" download>PPTX</a>) · <a href="slides/talk-simulation/">시뮬레이션</a> (44장, <a href="slides/talk-simulation/talk-simulation.pptx" download>PPTX</a>) · <a href="slides/talk-legged/">휴머노이드·4족 보행 내비게이션</a> (47장, <a href="slides/talk-legged/talk-legged.pptx" download>PPTX</a>)</p>
+    <p class="note">▶ 챕터 발표 덱: <a href="slides/talk-perception/">인식</a> (49장, <a href="slides/talk-perception/talk-perception.pptx" download>PPTX</a>) · <a href="slides/talk-planner/">Planner</a> (72장, <a href="slides/talk-planner/talk-planner.pptx" download>PPTX</a>) · <a href="slides/talk-controller/">Controller·안전</a> (65장, <a href="slides/talk-controller/talk-controller.pptx" download>PPTX</a>) · <a href="slides/talk-mpc/">MPC 구축</a> (41장, <a href="slides/talk-mpc/talk-mpc.pptx" download>PPTX</a>) · <a href="slides/talk-rl/">강화학습</a> (48장, <a href="slides/talk-rl/talk-rl.pptx" download>PPTX</a>) · <a href="slides/talk-simulation/">시뮬레이션</a> (44장, <a href="slides/talk-simulation/talk-simulation.pptx" download>PPTX</a>) · <a href="slides/talk-legged/">휴머노이드·4족 보행 내비게이션</a> (47장, <a href="slides/talk-legged/talk-legged.pptx" download>PPTX</a>)</p>
 <p class="note">▶ 스터디 슬라이드: <a href="slides/study-controller/">로봇 제어 기초 — PID에서 MPPI와 안전 필터까지</a> (54장, <a href="slides/study-controller/study-controller.pptx" download>PPTX</a>) · <a href="slides/study-legged/">다리 로봇 내비게이션 기초 — 층과 경계, 지형 보행, 전신 제어</a> (46장, <a href="slides/study-legged/study-legged.pptx" download>PPTX</a>) · <a href="slides/study-mpc/">비선형 MPC 구축 기초 — 문제 세우기, 실시간 풀이, 모델 오차</a> (46장, <a href="slides/study-mpc/study-mpc.pptx" download>PPTX</a>) · <a href="slides/study-overview/">travplan 리서치 스터디 — 보도 로봇을 움직이는 수식들</a> (25장, <a href="slides/study-overview/study-overview.pptx" download>PPTX</a>) · <a href="slides/study-papers/">travplan 논문 스터디 — 챕터별 (편마다 세 장)</a> (152장, <a href="slides/study-papers/study-papers.pptx" download>PPTX</a>) · <a href="slides/study-perception/">로봇 인식 기초 — 지형 지도에서 사람 추적까지</a> (47장, <a href="slides/study-perception/study-perception.pptx" download>PPTX</a>) · <a href="slides/study-planner/">경로 계획 기초 — 탐색에서 생성형 Planner까지</a> (55장, <a href="slides/study-planner/study-planner.pptx" download>PPTX</a>) · <a href="slides/study-rl/">강화학습 기초 — 그림과 장단점으로 보는 핵심 개념</a> (65장, <a href="slides/study-rl/study-rl.pptx" download>PPTX</a>) · <a href="slides/study-roadmap/">로봇 공부 로드맵 — 일곱 개념 덱을 어떤 순서로 볼까</a> (12장, <a href="slides/study-roadmap/study-roadmap.pptx" download>PPTX</a>) · <a href="slides/study-simulation/">로봇 시뮬레이션 기초 — 물리 엔진에서 sim-to-real까지</a> (39장, <a href="slides/study-simulation/study-simulation.pptx" download>PPTX</a>) · <a href="slides/">전체 슬라이드 목록(챕터 발표 덱·리서치 문서 덱 포함)</a></p>
 <nav class="subtabs docs" role="tablist" data-group="research-d"><button role="tab" id="subbtn-research-d-0" aria-controls="sub-research-d-0" aria-selected="true" tabindex="0" data-sub="research-d-0" class="active">개요</button><button role="tab" id="subbtn-research-d-1" aria-controls="sub-research-d-1" aria-selected="false" tabindex="-1" data-sub="research-d-1">인식</button><button role="tab" id="subbtn-research-d-2" aria-controls="sub-research-d-2" aria-selected="false" tabindex="-1" data-sub="research-d-2">센서 배치</button><button role="tab" id="subbtn-research-d-3" aria-controls="sub-research-d-3" aria-selected="false" tabindex="-1" data-sub="research-d-3">Planner</button><button role="tab" id="subbtn-research-d-4" aria-controls="sub-research-d-4" aria-selected="false" tabindex="-1" data-sub="research-d-4">Controller · 안전</button><button role="tab" id="subbtn-research-d-5" aria-controls="sub-research-d-5" aria-selected="false" tabindex="-1" data-sub="research-d-5">보행 갤러리</button><button role="tab" id="subbtn-research-d-6" aria-controls="sub-research-d-6" aria-selected="false" tabindex="-1" data-sub="research-d-6">시뮬레이션</button><button role="tab" id="subbtn-research-d-7" aria-controls="sub-research-d-7" aria-selected="false" tabindex="-1" data-sub="research-d-7">배경 · 수식</button><button role="tab" id="subbtn-research-d-8" aria-controls="sub-research-d-8" aria-selected="false" tabindex="-1" data-sub="research-d-8">딥러닝</button><button role="tab" id="subbtn-research-d-9" aria-controls="sub-research-d-9" aria-selected="false" tabindex="-1" data-sub="research-d-9">모방</button><button role="tab" id="subbtn-research-d-10" aria-controls="sub-research-d-10" aria-selected="false" tabindex="-1" data-sub="research-d-10">강화학습</button><button role="tab" id="subbtn-research-d-11" aria-controls="sub-research-d-11" aria-selected="false" tabindex="-1" data-sub="research-d-11">참고문헌</button><button role="tab" id="subbtn-research-d-12" aria-controls="sub-research-d-12" aria-selected="false" tabindex="-1" data-sub="research-d-12">MPC 구축</button></nav><div class="docpanel subpanel active" id="sub-research-d-0" role="tabpanel" aria-labelledby="subbtn-research-d-0"><p class="note">▶ 이 문서를 슬라이드로: <a href="slides/research-overview/">슬라이드 보기</a> (38장) · <a href="slides/research-overview/research-overview.pptx" download>PPTX 내려받기</a>(글자·표 편집 가능)</p>
 <nav class="subtabs" role="tablist" data-group="research-d0"><button role="tab" id="subbtn-research-d0-0" aria-controls="sub-research-d0-0" aria-selected="true" tabindex="0" data-sub="research-d0-0" class="active">개요</button><button role="tab" id="subbtn-research-d0-1" aria-controls="sub-research-d0-1" aria-selected="false" tabindex="-1" data-sub="research-d0-1">학회 수확 (IROS 2026)</button></nav><div class="card md subpanel active" id="sub-research-d0-0" role="tabpanel" aria-labelledby="subbtn-research-d0-0"><!-- doc: 개요 | 0 -->
@@ -14858,8 +14858,8 @@ $v t + v^2 / (2a) + m \le d_{\text{det}}$에서 $t$ = 0.3 s로 두면, 음의 �
 <p><strong>시간 동기화.</strong> 센서 여섯 개(LiDAR 1, 카메라 5)와 IMU를 PTP나 하드웨어 트리거로 맞춘다. 1 m/s로 움직일 때 50 ms 어긋나면 5 cm가 틀리고,
 회전 중이면 먼 곳일수록 더 틀린다. 스테레오 두 대는 반드시 같은 트리거로 찍는다.</p>
 <p><strong>travplan 시뮬과의 차이.</strong> 운동학 시뮬은 모든 층이 10 Hz(dt 0.1 s)로 같은 순간에 돌고 지연이 없다. 지연·위치 잡음 무작위화(TP-0032)를
-켜면 위 지연 예산을 시뮬에서 시험할 수 있다.</p></div></div><div class="docpanel subpanel" id="sub-research-d-3" role="tabpanel" aria-labelledby="subbtn-research-d-3"><p class="note">▶ 이 문서를 슬라이드로: <a href="slides/research-planner/">슬라이드 보기</a> (574장) · <a href="slides/research-planner/research-planner.pptx" download>PPTX 내려받기</a>(글자·표 편집 가능) · 발표 덱: <a href="slides/talk-legged/">travplan 챕터 발표 — 휴머노이드·4족 보행 내비게이션</a> (47장, <a href="slides/talk-legged/talk-legged.pptx" download>PPTX</a>) · 발표 덱: <a href="slides/talk-planner/">travplan 챕터 발표 — Planner</a> (61장, <a href="slides/talk-planner/talk-planner.pptx" download>PPTX</a>)</p>
-<nav class="subtabs" role="tablist" data-group="research-d3"><button role="tab" id="subbtn-research-d3-0" aria-controls="sub-research-d3-0" aria-selected="true" tabindex="0" data-sub="research-d3-0" class="active">개요</button><button role="tab" id="subbtn-research-d3-1" aria-controls="sub-research-d3-1" aria-selected="false" tabindex="-1" data-sub="research-d3-1">travplan과 고전 기준선</button><button role="tab" id="subbtn-research-d3-2" aria-controls="sub-research-d3-2" aria-selected="false" tabindex="-1" data-sub="research-d3-2">학습 로컬 Planner</button><button role="tab" id="subbtn-research-d3-3" aria-controls="sub-research-d3-3" aria-selected="false" tabindex="-1" data-sub="research-d3-3">생성형 궤적</button><button role="tab" id="subbtn-research-d3-4" aria-controls="sub-research-d3-4" aria-selected="false" tabindex="-1" data-sub="research-d3-4">Foundation·VLA·언어</button><button role="tab" id="subbtn-research-d3-5" aria-controls="sub-research-d3-5" aria-selected="false" tabindex="-1" data-sub="research-d3-5">위험 인지·로컬 내비</button><button role="tab" id="subbtn-research-d3-6" aria-controls="sub-research-d3-6" aria-selected="false" tabindex="-1" data-sub="research-d3-6">자율주행 자동차</button><button role="tab" id="subbtn-research-d3-7" aria-controls="sub-research-d3-7" aria-selected="false" tabindex="-1" data-sub="research-d3-7">로봇별 공개 스택</button><button role="tab" id="subbtn-research-d3-8" aria-controls="sub-research-d3-8" aria-selected="false" tabindex="-1" data-sub="research-d3-8">ETH RSL 계보</button><button role="tab" id="subbtn-research-d3-9" aria-controls="sub-research-d3-9" aria-selected="false" tabindex="-1" data-sub="research-d3-9">NVIDIA·DeepMind·취리히·RAI</button><button role="tab" id="subbtn-research-d3-10" aria-controls="sub-research-d3-10" aria-selected="false" tabindex="-1" data-sub="research-d3-10">다른 연구실·휴머노이드 주행</button><button role="tab" id="subbtn-research-d3-11" aria-controls="sub-research-d3-11" aria-selected="false" tabindex="-1" data-sub="research-d3-11">분야별 지형</button><button role="tab" id="subbtn-research-d3-12" aria-controls="sub-research-d3-12" aria-selected="false" tabindex="-1" data-sub="research-d3-12">최근 연구 비교</button><button role="tab" id="subbtn-research-d3-13" aria-controls="sub-research-d3-13" aria-selected="false" tabindex="-1" data-sub="research-d3-13">작업 기록</button></nav><div class="card md subpanel active" id="sub-research-d3-0" role="tabpanel" aria-labelledby="subbtn-research-d3-0"><!-- doc: Planner | 2 -->
+켜면 위 지연 예산을 시뮬에서 시험할 수 있다.</p></div></div><div class="docpanel subpanel" id="sub-research-d-3" role="tabpanel" aria-labelledby="subbtn-research-d-3"><p class="note">▶ 이 문서를 슬라이드로: <a href="slides/research-planner/">슬라이드 보기</a> (596장) · <a href="slides/research-planner/research-planner.pptx" download>PPTX 내려받기</a>(글자·표 편집 가능) · 발표 덱: <a href="slides/talk-legged/">travplan 챕터 발표 — 휴머노이드·4족 보행 내비게이션</a> (47장, <a href="slides/talk-legged/talk-legged.pptx" download>PPTX</a>) · 발표 덱: <a href="slides/talk-planner/">travplan 챕터 발표 — Planner</a> (72장, <a href="slides/talk-planner/talk-planner.pptx" download>PPTX</a>)</p>
+<nav class="subtabs" role="tablist" data-group="research-d3"><button role="tab" id="subbtn-research-d3-0" aria-controls="sub-research-d3-0" aria-selected="true" tabindex="0" data-sub="research-d3-0" class="active">개요</button><button role="tab" id="subbtn-research-d3-1" aria-controls="sub-research-d3-1" aria-selected="false" tabindex="-1" data-sub="research-d3-1">travplan과 고전 기준선</button><button role="tab" id="subbtn-research-d3-2" aria-controls="sub-research-d3-2" aria-selected="false" tabindex="-1" data-sub="research-d3-2">학습 로컬 Planner</button><button role="tab" id="subbtn-research-d3-3" aria-controls="sub-research-d3-3" aria-selected="false" tabindex="-1" data-sub="research-d3-3">생성형 궤적</button><button role="tab" id="subbtn-research-d3-4" aria-controls="sub-research-d3-4" aria-selected="false" tabindex="-1" data-sub="research-d3-4">Foundation·VLA·언어</button><button role="tab" id="subbtn-research-d3-5" aria-controls="sub-research-d3-5" aria-selected="false" tabindex="-1" data-sub="research-d3-5">위험 인지·로컬 내비</button><button role="tab" id="subbtn-research-d3-6" aria-controls="sub-research-d3-6" aria-selected="false" tabindex="-1" data-sub="research-d3-6">자율주행 자동차</button><button role="tab" id="subbtn-research-d3-7" aria-controls="sub-research-d3-7" aria-selected="false" tabindex="-1" data-sub="research-d3-7">로봇별 공개 스택</button><button role="tab" id="subbtn-research-d3-8" aria-controls="sub-research-d3-8" aria-selected="false" tabindex="-1" data-sub="research-d3-8">ETH RSL 계보</button><button role="tab" id="subbtn-research-d3-9" aria-controls="sub-research-d3-9" aria-selected="false" tabindex="-1" data-sub="research-d3-9">NVIDIA·DeepMind·취리히·RAI</button><button role="tab" id="subbtn-research-d3-10" aria-controls="sub-research-d3-10" aria-selected="false" tabindex="-1" data-sub="research-d3-10">다른 연구실·휴머노이드 주행</button><button role="tab" id="subbtn-research-d3-11" aria-controls="sub-research-d3-11" aria-selected="false" tabindex="-1" data-sub="research-d3-11">분야별 지형</button><button role="tab" id="subbtn-research-d3-12" aria-controls="sub-research-d3-12" aria-selected="false" tabindex="-1" data-sub="research-d3-12">멀티로봇</button><button role="tab" id="subbtn-research-d3-13" aria-controls="sub-research-d3-13" aria-selected="false" tabindex="-1" data-sub="research-d3-13">최근 연구 비교</button><button role="tab" id="subbtn-research-d3-14" aria-controls="sub-research-d3-14" aria-selected="false" tabindex="-1" data-sub="research-d3-14">작업 기록</button></nav><div class="card md subpanel active" id="sub-research-d3-0" role="tabpanel" aria-labelledby="subbtn-research-d3-0"><!-- doc: Planner | 2 -->
 <h1>Planner — 경로·궤적을 만드는 쪽 (§B)</h1>
 <p><strong>Planner는 로봇 상태, TravMap, 목표를 받아 경로나 시간 인덱스 궤적을 낸다.</strong> 제어 명령은 내지 않는다.
 탭은 <strong>네 묶음</strong>이다. <mark>방법(어떻게 계획하나) 다섯, 현황(누가 무엇을 내놨나) 다섯, 종합 둘, 작업 기록 하나다.</mark></p>
@@ -18304,7 +18304,91 @@ nuPlan 폐루프 평가 설계다(B.12.1).</p>
 <li><strong>평가는 폐루프로 한다.</strong> travplan 벤치마크는 이미 폐루프다. 여기에 NAVSIM v2처럼 "조금 어긋난 시작 상태"에서의 회복력을 더하면 좋다.</li>
 <li><strong>데이터를 키울 때는 모델도 키운다.</strong> 시연 3만 2,768개로 학습한 Planner D는 작다. 스케일링 법칙은 데이터와 모델을 함께 키우라고 한다.</li>
 <li><strong>추론 VLA는 당장 필요하지 않다.</strong> NoRD의 결과처럼 추론 없이도 성능이 나고, travplan의 계산 예산(Orin, 리서치 H.4)에는 무겁다.</li>
-</ol></div><div class="card md subpanel" id="sub-research-d3-7" role="tabpanel" aria-labelledby="subbtn-research-d3-7" data-math="81"><p><strong>읽는 법.</strong> 네 로봇을 층별로 비교한 표는 B.12 머리말에 있다. 자동차(B.12.1)는 「자율주행 자동차」 탭에 있다.
+</ol>
+<h4>B.13.4 2026-10–12의 새 연구: 후보를 바꾸는 규칙, 실행 가능성, 학습 절차</h4>
+<p>도로 자율주행 Planner의 새 연구 셋은 모두 모델 구조가 아닌 곳을 고쳤다. 추론 때 지금 계획을 바꿀지 정하는 규칙(DriveTTO), 학습 손실에 넣는 실행 가능성(PACR), 학습 절차(DriveMLP)다.
+<mark>셋 모두 travplan의 Planner D에 대응하는 자리가 있다. 바꿀지 정하는 규칙은 이전 계획 유지와 argmin 선택에, 실행 가능성은 plant의 지연·미끄럼에, 학습 절차는 RL 후학습의 보상에 대응한다.</mark></p>
+<table>
+<thead>
+<tr>
+<th>연구 (연·발표)</th>
+<th>고친 곳</th>
+<th>핵심 결과</th>
+<th>코드</th>
+<th>travplan의 자리</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DriveTTO (2026-11, 프리프린트)</td>
+<td>추론 때 탐색과 교체 규칙</td>
+<td>Navtest의 0점 사례 51.35 %를 되돌림, 0점 비율 1.63 → 1.13 %</td>
+<td><a href="https://github.com/Rtwotwo/DriveTTO">Rtwotwo/DriveTTO</a></td>
+<td>이전 계획을 바꾸는 조건</td>
+</tr>
+<tr>
+<td>PACR (2026-12, 프리프린트)</td>
+<td>학습 손실(실행 가능성)</td>
+<td>물리 위반 최대 −56 %, NAVSIM-v2 EPDMS +1.5–2.4</td>
+<td>프로젝트 페이지</td>
+<td>plant 지연·미끄럼을 아는 Planner D 학습</td>
+</tr>
+<tr>
+<td>DriveMLP (2026-10, CoRL 2026)</td>
+<td>학습 절차(폐루프 전문가 거리 보상)</td>
+<td>nuPlan Val14 Reactive 86.51, 추론 15배 넘게 빠름</td>
+<td><a href="https://github.com/alessandro-canevaro/DriveMLP">alessandro-canevaro/DriveMLP</a></td>
+<td>RL 후학습의 보상</td>
+</tr>
+<tr>
+<td>CrashDojo (2026-11, 프리프린트)</td>
+<td>평가: 사고 기록으로 상대 차를 움직이는 폐루프 검사</td>
+<td>5개 Planner, nuScenes·nuPlan 각 100장면(초록 기준)</td>
+<td><a href="https://github.com/HaoyunT/CrashDojo">HaoyunT/CrashDojo</a></td>
+<td>보행자 사건 장면 생성</td>
+</tr>
+<tr>
+<td>ActWorld-JEPA (GitHub, 2026-10)</td>
+<td>행동 조건 JEPA world model과 잠재 계획</td>
+<td>NAVSIM v1·v2, nuScenes 배포(저장소 설명 기준)</td>
+<td><a href="https://github.com/adept-thu/ActWorld-JEPA">adept-thu/ActWorld-JEPA</a></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h4>DriveTTO: 두 scorer가 모두 낫다고 할 때만 지금 계획을 바꾼다</h4>
+<p><strong>DriveTTO는 학습된 Planner를 고정한 채 추론 때 후보 주변을 탐색하고, 고정된 scorer 둘이 모두 개선이라고 할 때만 지금 계획을 바꾼다</strong>
+(<a href="https://arxiv.org/abs/2611.29205">arXiv:2611.29205</a>, 2026-11, 난징대학교·북경대학교·EABOT). 코드는 <a href="https://github.com/Rtwotwo/DriveTTO">Rtwotwo/DriveTTO</a>(Apache-2.0)에 있다.</p>
+<p><strong>동작 방식.</strong> 원래 Planner의 후보로 탐색 영역을 잡고, 완성된 경로의 점수를 보며 끝점 근처를 점점 좁혀 다시 샘플한다. 그 결과를 기준으로 후보 은행 쪽으로 섞은 것과 제어 입력을 흔든 것을 만들고, 시각마다 둘을 섞은 것도 후보에 넣는다.
+교체 규칙이 핵심이다. 다른 Planner 둘의 scorer가 모두 '지금 계획보다 낫다'고 할 때만 바꾸고, 아니면 지금 계획을 둔다.
+저자의 진단이 이 규칙의 이유다. 후보 풀을 넓히면 풀 안의 최고 점수는 오르지만, scorer 하나로 고른 결과는 오히려 나빠졌다. 한 정지 장면에서는 끝점 요청을 옆으로 5 cm 바꾸자 PDMS가 100에서 0이 되었다.
+Navtest에서 원래 Planner가 0점을 낸 사례의 평균 51.35 %를 0점 밖으로 되돌렸고, 새로 생긴 실패를 넣어도 0점 비율은 1.63 %에서 1.13 %로 줄었다. Navtest 95.54 PDMS / 92.30 EPDMS, Navhard 57.10 EPDMS다.
+대가는 시간이다. 전체 구성은 Navtest에서 인코딩과 탐색에 중앙값 1.31 s가 걸린다. 구성을 고를 때 평가 장면을 썼다고 저자가 적었다.</p>
+<p><strong>travplan에 주는 의미.</strong> Planner D의 선택은 새 샘플 16개와 이전 계획 하나를 한 점수로 비교해 argmin을 쓴다(<code>keep_previous</code>, 여유 없음). DriveTTO의 진단은 이 구조에 바로 걸린다. 후보를 늘려도 고르는 점수가 불완전하면 결과가 나빠질 수 있다.
+옮길 것은 탐색이 아니라 교체 규칙이다. B.6의 LiteNWM 수용 게이트와 같은 방향이다. '이전 계획을 바꾸려면 두 기준(예: 경로 점수와 치명 비율)이 모두 개선이라고 해야 한다'는 규칙은 학습 없이 시험할 수 있다. 시도하지 않았다.
+1.31 s는 travplan의 계획 주기(1 s)에 맞지 않으므로 탐색 부분은 가져오지 않는다.</p>
+<div class="fig-grid"><figure class="fig full wide"><a class="thumb" href="https://arxiv.org/html/2611.29205v1/fig_overview_wide.png" title="원본 보기"><img alt="DriveTTO Fig. 2" src="assets/thumbs/468fc9d9ff58.webp" loading="lazy" width="825" height="336"></a><figcaption>그림 — DriveTTO (Fig. 2): 끝점 탐색이 국소 다듬기의 시작 경로를 내고, 제안·제어 두 갈래와 그 융합을 고정 scorer 둘이 지금 계획과 견준다. 출처: <a href="https://arxiv.org/abs/2611.29205">arXiv:2611.29205</a></figcaption></figure>
+</div><h4>PACR: 실행할 수 없는 구간에만 학습 벌점을 건다</h4>
+<p><strong>PACR은 E2E 주행 Planner가 낸 궤적의 가속·저크·조향 요구를 차량·노면 한계로 나눈 비율 ρ로 바꾸고, ρ &gt; 1인 구간에만 학습 벌점을 건다. 학습에만 쓰므로 추론 비용이 없다</strong>
+(<a href="https://arxiv.org/abs/2612.03194">arXiv:2612.03194</a>, 2026-12, 마카오대학교·Afari Intelligent Drive). <a href="https://lensfa-lzd.github.io/PACR/">프로젝트 페이지</a>가 있다. 코드 공개는 확인하지 못했다.</p>
+<p><strong>동작 방식.</strong> 웨이포인트를 3차 스플라인으로 잇고 미분해 가속, 저크, 조향각, 조향 속도의 요구를 만든다. 차량 한계와 노면 마찰로 정한 공급 경계로 나누면 채널마다 비율 ρ가 되고, 경계는 모두 ρ = 1이다.
+ρ ≤ 1인 구간은 건드리지 않는다. 모든 요구를 줄이는 비선택 정규화보다 덜 보수적인 이유다.
+Bench2Drive를 차량 넷(Micro, Passenger, Performance, Van)과 노면 다섯으로 늘린 880 폐루프 에피소드에서 물리 위반 비율(PVR)을 최대 56 % 줄였고, Van·맑음에서 Driving Score가 8.1 오르고 성공률이 2.3배가 됐다. 기준 Planner(DiffAD)는 Van과 저마찰 노면에서 PVR이 약 99 %였다.
+NAVSIM-v2 navhard에서 MeanFuser는 EPDMS 39.79 → 41.26, PVR 23.9 → 18.1 %, DrivoR는 EPDMS 46.91 → 49.30, PVR 43.9 → 35.3 %였다.</p>
+<p><strong>travplan에 주는 의미.</strong> 평면 가속 한계는 travplan에서 이미 지켜진다. Planner D는 후보를 swerve 모델로 rollout하면서 가속을 한계(1.0, 0.8, 2.0)로 자르므로(<code>SwerveModel.rollout</code>의 <code>clamp_accel</code>), 그 ρ는 1을 넘지 않는다.
+PACR과 같은 자리는 rollout 모델에 없는 것이다. plant의 지연과 미끄럼이 그렇다. plant 레벨 3의 치명이 MPPI가 지연을 몰라 늘어난 것처럼(TP-0149·0150), Planner D의 궤적도 plant가 따라가지 못하는 구간을 담을 수 있다.
+옮긴다면 ρ를 '평면 한계 대비 가속'이 아니라 'plant가 실제로 낸 움직임과 계획의 차이'로 정의해야 한다. 그 차이를 먼저 재는 것이 첫 단계다. 재지 않았다.</p>
+<div class="fig-grid"><figure class="fig full"><a class="thumb" href="https://arxiv.org/html/2612.03194v1/figures/teaser.png" title="원본 보기"><img alt="PACR Fig. 1" src="assets/thumbs/3d89602e4a26.webp" loading="lazy" width="1000" height="734"></a><figcaption>그림 — PACR (Fig. 1): 같은 회전 궤적을 승용차는 따라가지만 다른 차량·노면에서는 한계를 넘는다. PACR은 한계를 넘는 구간에만 벌점을 건다. 출처: <a href="https://arxiv.org/abs/2612.03194">arXiv:2612.03194</a></figcaption></figure>
+</div><h4>DriveMLP: 모델보다 학습 절차가 성적을 냈다</h4>
+<p><strong>DriveMLP는 약 230만 파라미터 MLP를, 로그 전문가 궤적과의 거리를 보상으로 쓰는 RL(EGRL)로 폐루프 학습해 nuPlan Val14 Reactive 86.51점을 냈다. 이전 최고 IL Planner(Flow Planner)보다 3.2점 높고 추론은 15배 넘게 빠르다</strong>
+(<a href="https://arxiv.org/abs/2610.29676">arXiv:2610.29676</a>, 2026-10, Mercedes-Benz AG R&amp;D·튀빙겐대학교·KIT·뮌헨공과대학교(TUM)·프라이부르크대학교, CoRL 2026). 코드는 <a href="https://github.com/alessandro-canevaro/DriveMLP">alessandro-canevaro/DriveMLP</a>다.</p>
+<p><strong>동작 방식.</strong> 다른 차량은 로그를 그대로 재생하는 비반응 시뮬에서 ego만 정책으로 굴린다. 보상은 ego와 로그 전문가 궤적의 거리로 만든 지수형 보상이고, nuPlan에서는 PPO로 최적화한다. 규칙 기반 보상도, 적대적 보상 학습도 쓰지 않는다.
+같은 MLP 구조로 BC, AIRL, BC-RL과 견준 통제 실험에서, 이득의 큰 부분이 모델이 아니라 학습 절차에서 왔다. Highway-Env에서 AIRL은 수렴에 세 배의 학습 스텝이 들었다.
+한계는 둘이다. 성적이 전문가 시연의 질에 묶이고, 비반응이라도 ego의 동역학 모델이 있는 시뮬이 필요하다.</p>
+<p><strong>travplan에 주는 의미.</strong> Planner D는 Guidance 경로를 모방해 배운 뒤 RL 후학습(TP-0066)과 DAgger(TP-0143)를 거쳤다. TP-0066은 한 계획 시점의 후보 16개를 4초 개루프로 GT 지도에서 채점했다(진행, cost, 치명, 부드러움).
+EGRL의 보상은 'Guidance 경로와의 거리'로 바로 옮겨지고, travplan의 운동학 시뮬이 비반응 시뮬 역할을 한다. 다른 점은 폐루프다. 정책을 굴린 결과가 경로에서 얼마나 벗어나는지가 보상이 된다.
+B.15.5의 결론(보상이 몇 초짜리 재탐색을 보지 못한다)과 맞물리는 시도다. 시도하지 않았다.</p>
+<div class="fig-grid"><figure class="fig full wide"><a class="thumb" href="https://arxiv.org/html/2610.29676v1/NR_sim_wl.png" title="원본 보기"><img alt="DriveMLP Fig. 2" src="assets/thumbs/9c7477c47428.webp" loading="lazy" width="1000" height="227"></a><figcaption>그림 — DriveMLP (Fig. 2): 비반응 시뮬. 청록은 로그의 전문가 궤적, 회색은 로그대로 움직이는 다른 차량이다. 출처: <a href="https://arxiv.org/abs/2610.29676">arXiv:2610.29676</a></figcaption></figure></div></div><div class="card md subpanel" id="sub-research-d3-7" role="tabpanel" aria-labelledby="subbtn-research-d3-7" data-math="81"><p><strong>읽는 법.</strong> 네 로봇을 층별로 비교한 표는 B.12 머리말에 있다. 자동차(B.12.1)는 「자율주행 자동차」 탭에 있다.
 사족(B.12.2), 휴머노이드(B.12.3), 바퀴 로봇(B.12.4)은 첫머리마다 공개 스택 표가 있다. 스워브 보도 로봇인 travplan과 가장 가까운 것은 B.12.4이고, travplan이 가져올 것은 B.12.5 표(10행)에 모았다.</p>
 <h3>B.12 로봇별 오픈소스 Planner: 자율주행 자동차, 사족보행, 휴머노이드, 바퀴 로봇</h3>
 <p><strong>네 종류 로봇의 오픈소스 Planner는 모두 "전역 경로, 로컬 계획, 추종 제어"의 세 층이다.</strong> 로봇마다 다른 것은 로컬 계획이 무엇을 지키느냐다.
@@ -29005,7 +29089,147 @@ Figure·BD·NVIDIA·Waymo·Amazon·EACON의 수치는 회사 발표이고, 2026�
 <p>L3. J. Lu, B. Tian, "Some Modifications to Our End-to-End UAV Planner", arXiv:2608.15741, 2026. <a href="https://arxiv.org/abs/2608.15741">arXiv</a></p>
 </li>
 </ul>
-</details></div><div class="card md subpanel" id="sub-research-d3-12" role="tabpanel" aria-labelledby="subbtn-research-d3-12"><p><strong>읽는 법.</strong> 2025–2026의 학습 로컬 Planner·생성형 궤적·위험 인지 계획 열여섯 편을 한 표로 비교하고, 그 아래에 공통점, 차이점, travplan에 주는 의미를 둔다.
+</details></div><div class="card md subpanel" id="sub-research-d3-12" role="tabpanel" aria-labelledby="subbtn-research-d3-12"><p><strong>읽는 법.</strong> 로봇 여러 대가 같은 길을 쓸 때의 계획·회피 연구(2026-10–12)를 모은다. 앞의 표가 층별 요약이고, 아래에 한 편씩 세 단락으로 적는다.
+우리가 Playground에 다른 로봇을 넣어 잰 것은 작업 기록 B.15.8에 있다.</p>
+<h3>B.19 멀티로봇 내비게이션: 교착, 계획 공유, 병목 조정</h3>
+<p>로봇이 여럿이면 한 대일 때 없던 실패가 둘 생긴다. 서로의 움직임을 잘못 예측해 부딪히는 것과, 서로 비키려다 둘 다 멈추는 교착이다.
+2026-10–12의 연구는 이 둘을 네 층에서 다룬다. 로컬 회피의 규칙(LRCA), 예측의 공유(CoopUQ), 병목의 전역 조정(통로 조정), 실행 보장(OpenRing)이다.
+<mark>Playground에 다른 로봇을 넣어 재 보니, 계획 공유가 충돌을 거의 없애고 팀 도달을 올렸다(361 → 408/480). 대신 로봇 간 여유가 작아졌다. 교착은 공유한 계획에 보행자처럼 반경을 덧씌울 때 주로 생겼고(5 → 44/480), 그때만 우선순위가 도움이 됐다(TP-0179).</mark>
+측방 규칙(LRCA를 MPPI 비용 항으로 옮긴 것)은 자기 로봇에는 잡음 바닥 안이었고, 계획 공유와 함께 쓰면 팀 도달을 낮췄다.</p>
+<table>
+<thead>
+<tr>
+<th>연구 (연·발표)</th>
+<th>층</th>
+<th>무엇을 바꾸나</th>
+<th>실험</th>
+<th>코드</th>
+<th>travplan에 옮길 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LRCA (2026-11, 프리프린트)</td>
+<td>로컬 회피</td>
+<td>ORCA의 최소 수정 대신 상대 속도의 한쪽으로만 속도를 바꾼다. 두 로봇이 같은 쪽을 고르면 교착이 없다</td>
+<td>시뮬(RVO2), 4–50대</td>
+<td>미확인</td>
+<td>측방 규칙 항(Playground <code>lat</code>, 잡음 바닥 안)</td>
+</tr>
+<tr>
+<td>통로 조정 + 적응 MPPI (2026-11, RA-L 투고)</td>
+<td>전역 조정 + 로컬 MPPI</td>
+<td>통로마다 사용 기록과 시공간 충돌 벌점을 두는 우선순위 계획. MPPI는 시각·거리 참조를 바꿔 가며 따라간다</td>
+<td>시뮬 1,200 사례(5–30대), 실물 8대 17회</td>
+<td>미확인</td>
+<td>통로 단위 조정, 우선순위</td>
+</tr>
+<tr>
+<td>CoopUQ (2026-10, CoRL 2026)</td>
+<td>예측 공유</td>
+<td>로봇들의 특징을 섞어 미래 점유 격자와 불확실도를 예측하고, 그곳을 비용 제약으로 피하는 MARL</td>
+<td>Unity 시뮬 3대(5·10대로 확장), 실물 2대 48회</td>
+<td>프로젝트 페이지(코드 있다고 적음)</td>
+<td>관측·예측 공유</td>
+</tr>
+<tr>
+<td>OpenRing (2026-11, 프리프린트)</td>
+<td>실행 보장</td>
+<td>Planner가 무엇을 제안하든, 가득 찬 구간이 고리를 닫는 이동만 막는 지역 가드</td>
+<td>격자(1,108대까지), Isaac Sim AGV</td>
+<td>출판 뒤 공개 예정</td>
+<td>플릿 운영 층</td>
+</tr>
+<tr>
+<td>Coupled CBF (2026-11, 프리프린트)</td>
+<td>로컬 회피</td>
+<td>누가 비킬지를 양보 행렬로 정하는 결합 CBF-QP와 교착 없음 조건</td>
+<td>시뮬 2대(통로 교차)</td>
+<td>미확인</td>
+<td>우선순위의 연속판</td>
+</tr>
+<tr>
+<td>FSC-PPO (2026-12, 프리프린트)</td>
+<td>학습 회피</td>
+<td>ORCA 가능 속도 집합 안에서만 샘플하는 MARL(초록 기준)</td>
+<td>시뮬</td>
+<td>미확인</td>
+<td>—</td>
+</tr>
+<tr>
+<td>SEER (2026-11, NeurIPS 2026)</td>
+<td>표현 공유</td>
+<td>여러 로봇의 관측을 공유 잠재 world model로 묶어 각 VLN 에이전트에 토큰으로 넣는다(초록 기준)</td>
+<td>VLN 시뮬</td>
+<td>미확인</td>
+<td>지도 공유</td>
+</tr>
+<tr>
+<td>Map-Distribution MoE (2026-10, 프리프린트)</td>
+<td>MAPF 학습</td>
+<td>지도 분포별 전문가 정책을 라우터로 섞는다. 같은 크기의 단일 모델이 여전히 낫다(초록 기준)</td>
+<td>격자 MAPF</td>
+<td>미확인</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h4>LRCA: 두 로봇이 같은 쪽으로 비키면 교착이 없다</h4>
+<p><strong>LRCA는 ORCA가 두 로봇을 똑같이 감속시켜 멈추게 만드는 교착을, 두 로봇이 상대 속도의 같은 쪽으로만 비키게 해서 없앤다</strong>
+(<a href="https://arxiv.org/abs/2611.39744">arXiv:2611.39744</a>, 2026-11, Beihang University). 시뮬레이션뿐이고 Python-RVO2 위에 구현했다. 코드 공개는 확인하지 못했다.</p>
+<p><strong>동작 방식.</strong> ORCA는 상대 속도를 velocity obstacle의 가장 가까운 경계로 옮기는 최소 수정을 두 로봇이 반씩 나눈다. 저자는 KKT 조건으로, 이 수정이 상대 속도와 나란하면 두 로봇이 똑같이 감속해 상대 속도 0에서 멈춘다는 것을 보였다.
+LRCA는 두 로봇의 수정량 차이가 상대 속도와 나란하지 않게 막는다. 두 로봇이 모두 상대 속도의 시계 방향으로, 또는 모두 반시계 방향으로만 비킨다.
+쪽은 통신 없이 정한다. 두 로봇이 고른 쪽이 같으면 그대로 쓰고, 다르면 각도에 비례한 확률로 다시 고른다. 사람이 '오른쪽으로 비킨다'로 맞추는 것과 같은 합의다.
+교차 시나리오(원 위의 로봇이 지름을 따라 가로지름)에서 ORCA의 성공률은 4대 100 %에서 50대 70.30 %로 떨어졌다. LRCA는 8대까지 100 %, 10대 99.60 %, 50대 95.30 %였고, 평균 속도는 4대 0.80 m/s, 50대 0.58 m/s다. 로봇 반경은 0.1–0.15 m, 최대 속도는 1 m/s다.</p>
+<p><strong>travplan에 주는 의미.</strong> MPPI에서도 같은 모양의 교착이 생길 수 있다. Playground에서 공유한 계획에 보행자처럼 반경을 덧씌우자, 마주 오던 두 로봇이 서로 피해 속도를 줄이다 1.6–1.8 m 떨어져 멈췄다(B.15.8). 반경을 그대로 두면 이 교착은 거의 없었다.
+'같은 쪽으로 비킨다'는 합의를 상대 속도 기준 오른쪽으로 비키는 MPPI 비용 항(가중 4)으로 옮겨 재 보았다. 자기 로봇의 도달 차이는 잡음 바닥 안이었고, 계획 공유와 함께 쓰면 팀 도달을 낮췄다. LRCA는 이를 cost가 아니라 허용 속도 집합의 제약으로 건다. MPPI에 옮긴다면 그쪽(샘플을 그 쪽 반평면으로 제한)이 먼저다. 시도하지 않았다.
+옮길 때의 한계도 있다. 합의는 모두가 같은 규칙을 쓸 때만 성립한다. 보도에서 마주치는 사람과 다른 회사의 로봇은 이 규칙을 공유하지 않는다.</p>
+<div class="fig-grid"><figure class="fig full wide"><a class="thumb" href="https://arxiv.org/html/2611.39744v1/deadlock.png" title="원본 보기"><img alt="LRCA Fig. 4" src="assets/thumbs/a5b0e6657ee0.webp" loading="lazy" width="764" height="308"></a><figcaption>그림 — LRCA (Fig. 4): 교착이 생기기 쉬운 다섯 장면에서 ORCA와 LRCA의 궤적. 출처: <a href="https://arxiv.org/abs/2611.39744">arXiv:2611.39744</a></figcaption></figure>
+<figure class="fig full"><a class="thumb" href="https://arxiv.org/html/2611.39744v1/sy.png" title="원본 보기"><img alt="LRCA Fig. 1" src="assets/thumbs/d9c183228804.webp" loading="lazy" width="883" height="659"></a><figcaption>그림 — LRCA (Fig. 1): 로봇 50대, 왼쪽이 ORCA, 오른쪽이 LRCA. LRCA는 앞뒤 감속만이 아니라 옆 가속을 쓴다. 출처: <a href="https://arxiv.org/abs/2611.39744">arXiv:2611.39744</a></figcaption></figure>
+</div><h4>통로를 기준으로 조정하고 MPPI로 실행한다</h4>
+<p><strong>병목 통로를 지나는 순서와 시각을 전역에서 '부드럽게' 조정하고, 충돌 회피는 로컬 MPPI에 맡긴다. 전역 일정을 엄격히 지키게 하지 않아 실행 오차에 강하다</strong>
+(<a href="https://arxiv.org/abs/2611.18877">arXiv:2611.18877</a>, 2026-11, 북경대학교 등, RA-L 투고). 코드 공개는 확인하지 못했다.</p>
+<p><strong>동작 방식.</strong> 지도를 통로 영역과 무작위 볼록 영역의 그래프(GCS)로 나누고, 로봇마다 우선순위 순서로 경로를 짠다. 앞 로봇이 쓴 통로와 방향을 기록해 두고, 뒤 로봇의 경로 선택과 시공간 계획에 그 사용량과 시간 충돌을 벌점으로 넣는다. 금지가 아니라 벌점이라서 '부드러운' 조정이다.
+로컬 Controller는 MPPI(샘플 1,500, horizon 15스텝)다. MPPI-ORCA처럼 ORCA 제약으로 첫 스텝의 샘플 분포를 바꾸고, 충돌·여유·일관된 비켜 지나감·매끄러움 항을 쓴다. 참조는 일정이 맞으면 시각 기준으로, 많이 어긋나면 이동 거리 기준으로 따라간다.
+4개 환경 1,200 사례(5–30대)에서 성공률은 rooms 98.7 %, 나머지 세 환경 100 %였다. rooms 30대에서 가장 가까운 경쟁 방법의 makespan과 flowtime은 이 방법의 약 1.3배, 1.6배였다. 차동 구동 로봇 8대의 실물 실험은 두 환경(Random, Room)과 자리 바꾸기 배치에서 17회를 모두 충돌 없이 마쳤다.
+좁은 통로를 14대가 지나는 실험(500회)에서 makespan은 시각만 따르는 MPPI 569.1스텝, 거리만 따르는 MPPI 201.4스텝, 둘을 바꾸는 적응형 190.8스텝이었다.</p>
+<p><strong>travplan에 주는 의미.</strong> 이 연구의 구조는 travplan과 같다. 전역 계획 위에 MPPI가 있고, 충돌 회피는 MPPI가 맡는다. 다른 점은 전역 층이 다른 로봇을 안다는 것이다.
+travplan의 Guidance는 다른 로봇을 모른다. Playground의 첫 배치(목표 간격 1.0 m, 반경 키움)에서는 Guidance가 목표에 선 다른 로봇을 지나는 경로를 내고, MPPI가 그 로봇을 돌아가지 못한 시간 초과가 있었다.
+로봇 여러 대를 한 보도에 둔다면, 통로(경사로, 좁은 보도) 단위의 사용 기록을 Guidance 비용에 벌점으로 넣는 것이 첫 단계다.
+Playground의 '우선순위'는 이 논문의 우선순위 계획보다 약하다. 앞 순위 로봇도 뒤 순위를 등속으로 보고 피하고, 전역 경로는 서로를 모른다. 이 약한 판은 반경을 키워 생긴 교착은 풀었지만, 반경을 그대로 둔 계획 공유에는 더할 것이 없었다.</p>
+<div class="fig-grid"><figure class="fig full"><a class="thumb" href="https://arxiv.org/html/2611.18877v1/figs/framework.png" title="원본 보기"><img alt="Passage-Focused Coordination Fig. 1" src="assets/thumbs/3971c5613900.webp" loading="lazy" width="1000" height="648"></a><figcaption>그림 — 통로 조정 (Fig. 1): 전역 계획기가 통로 선택과 통과 시각을 부드럽게 조정하고, 시간을 아는 MPPI가 충돌을 피한다. 출처: <a href="https://arxiv.org/abs/2611.18877">arXiv:2611.18877</a></figcaption></figure>
+<figure class="fig full wide"><a class="thumb" href="https://arxiv.org/html/2611.18877v1/figs/hardware_exp1.png" title="원본 보기"><img alt="Passage-Focused Coordination Fig. 8" src="assets/thumbs/939dfbfca90e.webp" loading="lazy" width="1000" height="154"></a><figcaption>그림 — 통로 조정 (Fig. 8): 차동 구동 로봇 8대의 실물 실험 세 장면(Random, Random-Swap, Room). 출처: <a href="https://arxiv.org/abs/2611.18877">arXiv:2611.18877</a></figcaption></figure>
+</div><h4>CoopUQ: 로봇들이 본 것을 합쳐 미래 점유와 그 불확실도를 예측한다</h4>
+<p><strong>로봇 여러 대가 서로의 관측 특징을 섞어 미래 점유 격자와 불확실도를 예측하고, 점유되거나 불확실한 곳을 비용 제약으로 피하는 다중 로봇 소셜 내비다</strong>
+(<a href="https://arxiv.org/abs/2610.26852">arXiv:2610.26852</a>, 2026-10, Georgia Institute of Technology·UC Riverside·University of Michigan, CoRL 2026). 코드와 영상은 <a href="https://coopuq.github.io/">프로젝트 페이지</a>에 있다고 적었다.</p>
+<p><strong>동작 방식.</strong> 로봇마다 2D LiDAR로 만든 점유 격자(0.1 m 칸, 64 × 64) 이력 5장을 넣고, 로봇들 사이에서 시공간 특징을 섞어 미래 격자와 불확실도 지도를 낸다.
+정책은 Lagrangian 비용 제약이 있는 MAPPO다. 비용은 로봇 둘레 5칸 안에서 점유 예측이 0.5를 넘거나 불확실도가 높은 칸을 지나는 것에 매긴다.
+Unity 시뮬(로봇 3대, 보행자 7–10명)에서 협력 없는 제약 MARL에 견줘 성공률이 0.75에서 0.90으로, 사람 충돌률이 0.10에서 0.03으로 바뀌었다. 3대로 학습한 정책을 5·10대에 그대로 썼다.
+실물은 ROSMASTER X3 두 대(UWB 위치, 노트북 GPU 추론)로 네 환경 48회를 돌려 평균 성공률 0.94였다. 단일 로봇 예측(SCOPE)은 0.58이다. 실패는 사람이 많은 좁은 복도에서 주로 났다.</p>
+<p><strong>travplan에 주는 의미.</strong> 이득은 가림에서 나왔다. 벽 모퉁이 뒤의 사람을 다른 로봇이 먼저 보고, 자기 로봇이 미리 비켰다(Fig. 1, Fig. 4). travplan의 L1 인식이 보행자를 늦게 보는 문제와 같은 자리다.
+Playground의 '계획 공유'는 이것의 단순판이다. 공유하는 것이 관측이 아니라 다른 로봇 자신의 계획이고, 보행자 예측은 공유하지 않는다.
+옮긴다면 지도 공유가 먼저다. 다른 배달로봇이 본 TravMap 칸을 내 belief에 넣는 것은 학습 없이 된다. 불확실도에 비용을 거는 것은 travplan의 sigma 채널과 위험 CVaR 항이 이미 하는 일이다.</p>
+<div class="fig-grid"><figure class="fig full wide"><a class="thumb" href="https://arxiv.org/html/2610.26852v1/motivation.png" title="원본 보기"><img alt="CoopUQ Fig. 1" src="assets/thumbs/20d1c914b4d8.webp" loading="lazy" width="1000" height="474"></a><figcaption>그림 — CoopUQ (Fig. 1): 단일 로봇은 장애물 뒤에서 오는 사람을 놓치고, CoopUQ는 공유한 정보로 그 사람을 미리 예측한다. 출처: <a href="https://arxiv.org/abs/2610.26852">arXiv:2610.26852</a></figcaption></figure>
+<figure class="fig full"><a class="thumb" href="https://arxiv.org/html/2610.26852v1/real_world_environments.png" title="원본 보기"><img alt="CoopUQ Fig. 5" src="assets/thumbs/c8094195a32b.webp" loading="lazy" width="1000" height="809"></a><figcaption>그림 — CoopUQ (Fig. 5): 실물 실험의 네 환경. 보행자 1–3명, 모두 48회. 출처: <a href="https://arxiv.org/abs/2610.26852">arXiv:2610.26852</a></figcaption></figure>
+</div><h4>OpenRing: 어떤 Planner를 써도 고리 모양 교착이 닫히지 않게 막는다</h4>
+<p><strong>일방통행 구간이 있는 AGV 바닥에서, Planner가 무엇을 제안하든 '가득 찬 구간들이 고리를 이루는' 이동만 거부하는 지역 가드를 두어 교착을 막는다</strong>
+(<a href="https://arxiv.org/abs/2611.27127">arXiv:2611.27127</a>, 2026-11, 오사카대학교·Beihang University·UPHF). 코드는 출판 뒤 공개한다고 적었다.</p>
+<p><strong>동작 방식.</strong> Planner는 경로와 순서를 제안하기만 한다. 가드는 이동과 경로 변경 가운데 고리를 닫을 수 있는 것만 막고, 순서는 정해진 시간 동안만 묶는다. 그래서 Planner가 늦거나 꺼져도 고리가 닫히지 않는다. 이 보장의 증명은 Planner를 쓰지 않는다.
+저자는 보장에 대가가 있다고 밝혔다. 정지가 아무 때나 생길 수 있을 때 교차 구간에 차를 세워 두지 않는 규칙은, 자리 B개짜리 구간 하나의 처리량이 B/T_s(T_s는 통과 시간)를 넘지 못한다.
+순서를 묶은 채 단독으로 쓴 PBS, PIBT, LaCAM은 여덟 바닥 126회 중 80회 교착했다. OpenRing 안에서는 126회 모두 교착하지 않았다. 격자에서는 최대 1,108대, Isaac Sim의 상용 차동 구동 AGV 물리 시뮬에서도 교착과 겹침이 없었다.</p>
+<p><strong>travplan에 주는 의미.</strong> 이 연구는 '계획을 잘 짜는 것'과 '계속 굴러가게 하는 것'을 다른 층으로 나눴다. Planner의 질은 처리량만 바꾸고, 교착 없음은 가드가 맡는다.
+travplan의 구조(Planner는 경로만 내고, 안전은 MPPI의 치명 항과 폴백이 맡는다)와 같은 분리다. 다만 travplan에는 아직 다른 로봇의 층이 없다.
+배달로봇 여러 대를 한 구역에 두는 단계가 오면, 좁은 보도와 경사로를 자리 수가 정해진 구간으로 보고 그 위에 이런 가드를 두는 것이 먼저다. 일방통행 구간이라는 가정은 양방향인 보도에 그대로 맞지 않는다.</p>
+<div class="fig-grid"><figure class="fig"><a class="thumb" href="https://arxiv.org/html/2611.27127v1/figs/teaser_fcfs_crop.jpg" title="원본 보기"><img alt="OpenRing Fig. 1a" src="assets/thumbs/26031969a171.webp" loading="lazy" width="954" height="793"></a><figcaption>그림 — OpenRing (Fig. 1a): 같은 도착, 선착순 규칙. 가득 찬 구간이 고리를 이뤄 분홍 AGV가 다시 움직이지 못한다. 출처: <a href="https://arxiv.org/abs/2611.27127">arXiv:2611.27127</a></figcaption></figure>
+<figure class="fig"><a class="thumb" href="https://arxiv.org/html/2611.27127v1/figs/teaser_or_crop.jpg" title="원본 보기"><img alt="OpenRing Fig. 1b" src="assets/thumbs/78f82c9949dd.webp" loading="lazy" width="954" height="793"></a><figcaption>그림 — OpenRing (Fig. 1b): 같은 도착, OpenRing. AGV가 계속 움직인다. 출처: <a href="https://arxiv.org/abs/2611.27127">arXiv:2611.27127</a></figcaption></figure>
+</div><h4>travplan에 주는 것</h4>
+<ul>
+<li><strong>지금 볼 수 있는 것.</strong> Playground '다른 로봇' 카드(TP-0179)에서 대수, 예측(등속, 계획 공유), 우선순위(자기 로봇 먼저·나중), 측방 규칙, 로봇 반경 키우기를 고른다. 시연은 '멀티로봇' 묶음의 일곱 개다.</li>
+<li><strong>먼저 할 것은 계획 공유다.</strong> 다른 로봇의 계획을 받아 그 위치로 피하면 충돌이 거의 사라지고 팀 도달이 오른다. 다만 반경을 그대로 두면 0.2 m 아래로 스치는 일이 잦다(201/480). 보행자용 불확실성 반경을 덧씌우면 여유는 커지지만 교착이 는다. 그 사이의 고정 여유가 다음 시도다.</li>
+<li><strong>우선순위는 계획을 믿지 못할 때의 처방이다.</strong> 반경을 키운 경우에만 교착을 풀었다. 누가 양보할지를 상황에 따라 바꾸는 쪽(Coupled CBF의 양보 행렬, 통로 단위 순서)은 그다음 질문이다.</li>
+<li><strong>Guidance가 다른 로봇을 알아야 한다.</strong> 첫 배치(목표 간격 1.0 m, 반경 키움)에서는 목표에 선 로봇을 지나는 경로를 내 막힌 경우가 있었다. 지금 기본 설정에서는 나오지 않았지만, 통로 단위 벌점(통로 조정)이 그 처방이다.</li>
+<li><strong>Python 벤치마크에는 아직 없다.</strong> 멀티로봇은 Playground에만 있다. 수치는 브라우저 JS 시뮬의 것이고, 저장소 벤치마크로 옮기는 일은 따로 해야 한다.</li>
+</ul></div><div class="card md subpanel" id="sub-research-d3-13" role="tabpanel" aria-labelledby="subbtn-research-d3-13"><p><strong>읽는 법.</strong> 2025–2026의 학습 로컬 Planner·생성형 궤적·위험 인지 계획과 도로 주행 Planner 스물다섯 편을 한 표로 비교하고, 그 아래에 공통점, 차이점, travplan에 주는 의미를 둔다.
 사족·휴머노이드 쪽에서 가져올 순서는 B.16.7에, 분야 단위 비교는 B.18에 있다.</p>
 <h2>B.17 최근 연구 비교 (2025–2026)</h2>
 <p>2025–2026의 학습 로컬 Planner는 거의 모두 "사전학습한 생성 Planner가 후보 여럿을 내고, 다른 무엇이 고르거나 다듬는다"로 수렴했다.
@@ -29225,6 +29449,33 @@ NavDP에서 출발한 X-NavDP는 RL 후학습으로 시뮬 성공률을 23점 �
 <td>확인하지 못했다</td>
 <td>B.3</td>
 </tr>
+<tr>
+<td>DriveTTO (2026-11, 프리프린트)</td>
+<td>원래 Planner의 입력(카메라 등)</td>
+<td>얼린 Planner의 후보 주변을 끝점 탐색하고, scorer 둘이 모두 낫다고 할 때만 지금 계획을 바꾼다</td>
+<td>학습 없음(추론 때 탐색)</td>
+<td>NAVSIM Navtest·Navhard, HUGSIM</td>
+<td><a href="https://github.com/Rtwotwo/DriveTTO">Rtwotwo/DriveTTO</a></td>
+<td>B.13.4</td>
+</tr>
+<tr>
+<td>PACR (2026-12, 프리프린트)</td>
+<td>E2E 주행 Planner의 궤적</td>
+<td>가속·저크·조향 요구를 한계로 나눈 비율 ρ가 1을 넘는 구간에만 벌점</td>
+<td>학습 손실 정규화(추론 비용 없음)</td>
+<td>Bench2Drive-PACR 880 에피소드, NAVSIM-v2</td>
+<td>확인하지 못했다</td>
+<td>B.13.4</td>
+</tr>
+<tr>
+<td>DriveMLP (2026-10, CoRL 2026)</td>
+<td>벡터 지도·주변 에이전트·경로(집합 인코더)</td>
+<td>약 230만 파라미터 MLP</td>
+<td>비반응 시뮬 폐루프 PPO, 전문가 궤적 거리 보상</td>
+<td>nuPlan Val14 Reactive 86.51</td>
+<td><a href="https://github.com/alessandro-canevaro/DriveMLP">alessandro-canevaro/DriveMLP</a></td>
+<td>B.13.4</td>
+</tr>
 </tbody>
 </table>
 <p><strong>공통점.</strong></p>
@@ -29267,7 +29518,7 @@ TravMap을 명시적 표현으로 두는 것이 치명 셀 검사, Guidance 폴�
    TP 후보: "(TP-0151 재개 시) plant + <code>mppi_plant_lag</code>의 명령 속도별 추종 오차로 8방향 실행 가능성 지도를 배워 Guidance 간선 비용에 넣는다".</li>
 <li><strong>경로 잡음 증강(UrbanVLA HTL, B.9 Path-conditioned RL).</strong> Planner D 학습 때 route subgoal에 잡음과 재표집을 넣는다. 실물의 소비자 지도 경로를 대비하는 일이라 Isaac 폐루프(P1) 전에 한다.
    TP 후보: "Planner D route 조건에 경로 잡음·재표집 증강을 넣고 어긋난 경로 시나리오로 잰다".</li>
-</ol></div><div class="card md subpanel" id="sub-research-d3-13" role="tabpanel" aria-labelledby="subbtn-research-d3-13" data-math="17"><h2>B.15 작업 기록</h2>
+</ol></div><div class="card md subpanel" id="sub-research-d3-14" role="tabpanel" aria-labelledby="subbtn-research-d3-14" data-math="17"><h2>B.15 작업 기록</h2>
 <p>연구 절(B.1–B.14, B.16–B.18)은 "남이 무엇을 했나"이고, 이 탭은 travplan이 고치고 잰 결과다(CLAUDE.md의 분리 규칙).</p>
 <p><strong>읽는 법.</strong> 판정 절차(잡음 바닥, 짝 비교)는 B.15.2에 처음 나온다. RL 후학습 1단계(B.15.3)를 넘으려던 학습 시도 넷은 B.15.5와 B.15.6이다.</p>
 <h3>B.15.1 Planner D를 브라우저에서, 같은 망의 diffusion 샘플러 (TP-0137)</h3>
@@ -29905,7 +30156,178 @@ MPPI가 시간 참조 대신 경로 참조로 따라가도 seed 0–2의 성공 
 </table>
 <p><strong>해석.</strong> 학습 데이터(재탐색 상태의 전문가 이름표)와 표본 수가 병목이 아니다. 남은 가설은 모델의 구조다.
 관측은 로봇 중심 6.4 m × 6.4 m(±3.2 m)이고 소목표는 3 m로 잘리며, 계획 지평은 4 s다. 실패한 주행은 경사로 끝에서 0.5–4 m 지나 있어 경사로가 관측 가장자리나 밖에 있다.
-관측을 넓히거나 지평을 늘리면 처음부터 다시 학습해야 한다(시연 수집 + 학습 + DAgger). 비평가 재시도 규칙에 따라 두 번째 실패에서 멈추고 사용자에게 다음 방향을 묻는다.</p></div></div><div class="docpanel subpanel" id="sub-research-d-4" role="tabpanel" aria-labelledby="subbtn-research-d-4"><p class="note">▶ 이 문서를 슬라이드로: <a href="slides/research-controller/">슬라이드 보기</a> (192장) · <a href="slides/research-controller/research-controller.pptx" download>PPTX 내려받기</a>(글자·표 편집 가능) · 발표 덱: <a href="slides/talk-controller/">travplan 챕터 발표 — Controller·안전</a> (58장, <a href="slides/talk-controller/talk-controller.pptx" download>PPTX</a>) · 발표 덱: <a href="slides/talk-legged/">travplan 챕터 발표 — 휴머노이드·4족 보행 내비게이션</a> (47장, <a href="slides/talk-legged/talk-legged.pptx" download>PPTX</a>)</p>
+관측을 넓히거나 지평을 늘리면 처음부터 다시 학습해야 한다(시연 수집 + 학습 + DAgger). 비평가 재시도 규칙에 따라 두 번째 실패에서 멈추고 사용자에게 다음 방향을 묻는다.</p>
+<h3>B.15.8 Playground 멀티로봇: 계획 공유는 도달을 올리고 여유를 줄인다. 교착은 반경을 키울 때 주로 생긴다 (TP-0179)</h3>
+<p><strong>한 줄로.</strong> <mark>다른 로봇의 계획을 공유하면 자기 로봇의 도달이 422에서 474/480으로, 팀 전체의 도달이 361에서 408/480으로 올랐다(둘 다 잡음 바닥 밖). 대신 로봇 간 여유가 줄었다(0.2 m 미만 201/480). 공유한 계획에 보행자처럼 반경을 덧씌우면 여유는 커지지만 교착이 늘고(교착 5 → 44), 그때만 우선순위가 그 교착을 풀었다.</mark>
+조건은 다른 로봇 1–4대 × 4 지형 × seed 0–9(160 에피소드) × 난수 오프셋 3판이다. 리서치 쪽 배경은 B.19에 있다. 이 결과는 브라우저 JS 시뮬의 것이고, Python 벤치마크에는 아직 다른 로봇이 없다.</p>
+<p><a class="thumb" href="assets/figs/tp0179_fleet.webp" title="원본 보기"><img alt="TP-0179" src="assets/figs/tp0179_fleet.webp" loading="lazy" width="1000" height="646"></a></p>
+<p><em>그림 — TP-0179 (Fig. 1): 위는 열 조합에서 자기 로봇의 결과(조합마다 480 에피소드)이고, 검은 막대가 팀 도달 수다. 위 여섯은 다른 로봇의 반경을 그대로 두었고(기본), 아래 넷은 보행자처럼 키웠다. 아래 셋은 slope_crossfall seed 4에서 마주 오는 로봇 1대와의 궤적이다. 반경을 키운 계획 공유는 둘 다 멈추고, 반경을 그대로 두거나 우선순위를 켜면 엇갈려 지나간다. 출처: results/tp0179(scripts/playground_fleet_batch.mjs)</em></p>
+<h4>무엇을 만들었나</h4>
+<ul>
+<li><strong>다른 로봇(<code>docs/playground/js/fleet.js</code>, 새 코어 모듈).</strong> n대(1–4)가 각자 GT 지도 위 Guidance 경로를 MPPI로 따라간다. MPPI 샘플 수는 자기 로봇의 K와 128 가운데 작은 값이다.
+  배치는 난수 없이 자기 로봇의 GT 경로로 정한다. 1대째는 경로 0.96 지점에서 0.04 지점으로 마주 온다. 2·3대째는 경로 0.5·0.3 지점 근처를 가로지르고, 자기 로봇이 그곳에 닿을 즈음 만나도록 늦게 출발한다. 출발·목표는 자기 로봇의 경로에서 1.4 m 넘게 떨어진 곳에 둔다. 4대째는 옆줄(왼쪽 0.7 m)로 마주 온다.
+  가로지를 곳이 없는 지형에서는 그 자리를 다른 옆줄 마주 오기나 다른 곳의 가로지르기로 채운다. 출발점끼리는 1.0 m, 목표끼리(자기 로봇의 목표 포함)는 2.2 m 넘게 떨어진다. 이 배치에서 빠진 로봇은 없다.</li>
+<li><strong>예측.</strong> 등속(보행자와 같다) 또는 계획 공유(직전 주기의 MPPI 공칭 궤적, 0.1 s 늦음)다. 모든 로봇이 같은 시각의 상태와 직전 주기의 계획으로 판단하므로, 계산 순서가 결과를 바꾸지 않는다.</li>
+<li><strong>로봇 반경 키우기(<code>rg</code>, 기본 끔).</strong> 켜면 다른 로봇도 보행자처럼 앞을 보는 1 s마다 반경을 0.15 m씩 키워 피한다(<code>DynamicObstacles.sigma_growth</code>와 같은 값). 끄면 예측·공유한 위치에서 두 반경 합(0.7 m)만 피한다.</li>
+<li><strong>우선순위(계획 공유에서만).</strong> 앞 순위 로봇의 계획만 믿고, 뒤 순위 로봇은 등속으로 본다. 다른 로봇끼리는 번호순이고, 자기 로봇은 맨 앞(<code>pri=1</code>)이나 맨 뒤(<code>pri=2</code>)다.
+  고전 우선순위 계획과 다르다. 앞 순위 로봇도 뒤 순위 로봇을 무시하지 않고, 등속으로 보고 피한다.</li>
+<li><strong>측방 규칙.</strong> <code>control.js</code>의 <code>side</code> 항이다. 상대 속도 기준 왼쪽에 상대 로봇이 두 반경 합 + 0.3 m 이상 떨어져 있도록, 모자란 비율 × 가까움(3 m에서 0)을 cost로 더한다. 가중은 4다. 두 로봇이 같은 값을 보므로 같은 쪽으로 비킨다. LRCA의 '같은 쪽 합의'를 고정 규칙으로 단순화한 것이다.</li>
+<li>충돌은 두 로봇의 중심이 0.7 m 안일 때다. 다른 로봇이 없으면 결과가 이전 코어와 비트 단위로 같다(기존 시연 31개의 기대가 그대로 통과한다).</li>
+<li>주소 키 <code>nr</code>·<code>rp</code>·<code>pri</code>·<code>lat</code>·<code>rg</code>, 패널 '다른 로봇', 2D·3D 그림, 시연 일곱 개(묶음 '멀티로봇')를 더했다. 배치 전용 <code>rngOffset</code>은 Python <code>--rng-offset</code>처럼 지형은 두고 Planner·MPPI 난수만 바꾼다(주소에는 없다).</li>
+</ul>
+<h4>어떻게 쟀나</h4>
+<ul>
+<li>레벨 0, L0 원형 시야(<code>perception=range</code>), 자기 로봇은 Guidance + MPPI다. 다른 로봇 1–4대 × 4 지형 × seed 0–9로 조합마다 160 에피소드이고, 난수 오프셋 0·1000·2000으로 세 판을 돌렸다.</li>
+<li>판정은 CLAUDE.md 2층이다. <code>scripts/paired_success.py</code>로 같은 (지형·대수, seed, 오프셋)끼리 짝을 짓고, 한쪽만 도달한 수의 차이가 잡음 바닥(같은 조합을 다른 오프셋으로 돌렸을 때 뒤집히는 에피소드 수, 두 팔 중 큰 값)보다 커야 한다.
+  차이는 세 판의 합이고 잡음 바닥은 두 판 사이의 평균이다(<code>paired_success.py</code>의 규칙). 바닥을 겨우 넘는 차이는 그렇게 적는다.</li>
+<li><strong>팀 결과.</strong> 자기 로봇이 끝나면 그 자리에 세워 두고, 다른 로봇을 각자 60 s 한계까지 계속 돌린다. 팀 도달은 자기 로봇과 다른 로봇이 모두 도달한 경우다.</li>
+<li><strong>교착.</strong> 자기 로봇이 시간 초과했을 때, 아직 끝나지 않은 다른 로봇이 2.5 m 안에 있는 경우다. <strong>목표 앞 막힘</strong>은 시간 초과한 로봇이 자기 목표 2 m 안에서 멈췄고 다른 로봇이 그 목표 1.6 m 안에 서 있는 경우다.</li>
+</ul>
+<h4>결과</h4>
+<table>
+<thead>
+<tr>
+<th>조합</th>
+<th>자기 로봇 도달(480)</th>
+<th>잡음 바닥</th>
+<th>로봇 충돌로 실패</th>
+<th>시간 초과(그중 교착)</th>
+<th>팀 도달(480)</th>
+<th>로봇 간 최소 여유 중앙값</th>
+<th>0.2 m 미만</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>등속 예측</td>
+<td>422</td>
+<td>30.7</td>
+<td>52</td>
+<td>6(5)</td>
+<td>361</td>
+<td>0.17 m</td>
+<td>265</td>
+</tr>
+<tr>
+<td>등속 + 측방 규칙</td>
+<td>438</td>
+<td>24.7</td>
+<td>37</td>
+<td>5(2)</td>
+<td>363</td>
+<td>0.28 m</td>
+<td>194</td>
+</tr>
+<tr>
+<td><strong>계획 공유</strong></td>
+<td><strong>474</strong></td>
+<td>2.0</td>
+<td>1</td>
+<td>5(5)</td>
+<td><strong>408</strong></td>
+<td>0.24 m</td>
+<td>201</td>
+</tr>
+<tr>
+<td>계획 공유 + 측방 규칙</td>
+<td>470</td>
+<td>4.0</td>
+<td>0</td>
+<td>10(0)</td>
+<td>392</td>
+<td>0.37 m</td>
+<td>116</td>
+</tr>
+<tr>
+<td>계획 공유 + 우선순위(자기 로봇 먼저)</td>
+<td>467</td>
+<td>8.0</td>
+<td>10</td>
+<td>3(2)</td>
+<td>409</td>
+<td>0.26 m</td>
+<td>190</td>
+</tr>
+<tr>
+<td>계획 공유 + 우선순위(자기 로봇 나중)</td>
+<td>465</td>
+<td>8.0</td>
+<td>10</td>
+<td>5(2)</td>
+<td>404</td>
+<td>0.25 m</td>
+<td>196</td>
+</tr>
+<tr>
+<td>등속 예측 · 반경 키움</td>
+<td>409</td>
+<td>37.3</td>
+<td>59</td>
+<td>12(6)</td>
+<td>345</td>
+<td>0.29 m</td>
+<td>158</td>
+</tr>
+<tr>
+<td>계획 공유 · 반경 키움</td>
+<td>411</td>
+<td>23.3</td>
+<td>8</td>
+<td>61(44)</td>
+<td>347</td>
+<td>0.45 m</td>
+<td>60</td>
+</tr>
+<tr>
+<td>계획 공유 + 우선순위(먼저) · 반경 키움</td>
+<td>453</td>
+<td>13.3</td>
+<td>13</td>
+<td>14(12)</td>
+<td>390</td>
+<td>0.45 m</td>
+<td>69</td>
+</tr>
+<tr>
+<td>계획 공유 + 우선순위(나중) · 반경 키움</td>
+<td>438</td>
+<td>17.3</td>
+<td>10</td>
+<td>32(6)</td>
+<td>379</td>
+<td>0.45 m</td>
+<td>64</td>
+</tr>
+</tbody>
+</table>
+<p>'로봇 간 최소 여유'는 팀이 끝날 때까지 로봇 쌍(자기 로봇 포함) 중심 거리에서 0.7 m를 뺀 값의 최솟값이다. 음수면 충돌이다.</p>
+<ul>
+<li><strong>계획 공유는 도달을 올린다(기본 설정).</strong> 등속 예측과의 짝 비교는 자기 로봇 5 : 57(차이 52, 바닥 30.7, 부호 검정 p &lt; 0.001), 팀 12 : 59(차이 47, 바닥 32.7)다. 로봇 충돌 실패가 52에서 1로 줄었고 시간 초과는 늘지 않았다(6 → 5).</li>
+<li><strong>대신 여유가 작다.</strong> 기본 계획 공유의 로봇 간 최소 여유는 중앙값 0.24 m이고, 480회 중 201회가 0.2 m 미만으로 지나간다(시연 <code>TP-0179-share</code>는 0.04 m). 반경을 키우면 중앙값 0.45 m, 0.2 m 미만 60회다. 도달과 여유를 맞바꾼 것이지, 어느 쪽이 모든 면에서 낫지는 않다.
+  보행자 여유는 0.2 m를 기준으로 보아 왔다. 그 사이에 키우지 않는 고정 여유(예: 두 반경 합 + 0.2 m)를 두는 판이 다음 시도다. 시도하지 않았다.</li>
+<li><strong>교착은 공유한 계획에 반경을 덧씌울 때 주로 생긴다.</strong> 반경을 보행자처럼 키우면 계획 공유의 시간 초과가 5에서 61로 늘고 그중 44회가 교착이다. 반경을 그대로 둔 기본 설정에서도 교착은 드물게(5/480) 있다. 넷은 bumps_potholes seed 7(3대는 세 오프셋 모두, 2대는 오프셋 0)에서 1.5–1.6 m 떨어져 멈췄고, 하나는 slope_crossfall seed 5(4대, 오프셋 2000)다. 시연 <code>TP-0179-stall</code>에서는 둘 다 상대의 계획을 피해 속도를 줄이다 1.6–1.8 m 떨어져 멈춘다. 4 s 끝의 피할 반경이 1.3 m가 되기 때문이다.
+  같은 계획 공유에서 반경을 그대로 두면 자기 로봇 2 : 65, 팀 5 : 66(둘 다 잡음 바닥 밖)으로 낫다. 공유한 계획은 그 로봇이 실제로 갈 곳이므로, 보행자 예측만큼 불확실하지 않다(해석이다).</li>
+<li><strong>우선순위는 반경을 키웠을 때만 도움이 된다.</strong> 반경을 키운 계획 공유에서 우선순위(자기 로봇 먼저)는 자기 로봇 21 : 63(차이 42, 바닥 23.3), 팀 18 : 61로 교착을 풀었다. 자기 로봇이 뒤 순위여도 29 : 56으로 올랐다.
+  반경을 그대로 두면 우선순위의 효과는 없다. 자기 로봇 13 : 6(바닥 8.0 안), 팀 11 : 12다. 자기 로봇이 뒤 순위일 때는 15 : 6(차이 −9, 바닥 8.0을 겨우 넘음, p = 0.08)으로 오히려 조금 나빠 보인다.</li>
+<li><strong>측방 규칙은 쓰지 않는다.</strong> 자기 로봇의 짝 비교는 등속 35 : 51(바닥 30.7), 계획 공유 10 : 6(4.0)으로 잡음 바닥 안이다. 계획 공유와 함께 쓰면 팀이 23 : 7(차이 −16, 바닥 7.3, p = 0.005)로 나빠진다.</li>
+<li>등속 예측의 충돌은 두 로봇이 서로를 등속으로만 예측하며 움직이다 닿는 것으로 본다(해석이다. 시연 <code>TP-0179</code>의 한 장면만 궤적으로 확인했다).</li>
+<li>목표 앞 막힘은 목표 간격을 2.2 m로 넓힌 뒤 기본 설정의 계획 공유에서 0건, 등속에서 5건이다.</li>
+</ul>
+<h4>정직하게 적어 둘 것</h4>
+<ul>
+<li>수치는 브라우저 JS 시뮬(Node 22에서 같은 코어)의 것이다. Python 시뮬과 벤치마크에는 다른 로봇이 없다.</li>
+<li>다른 로봇은 GT 지도를 알고, 자기 로봇만 L0 원형 시야다. 레벨 0만 쟀다.</li>
+<li>4대째 로봇(대부분 옆줄 마주 오기)은 모든 조합에서 22–35 % 실패한다(나머지는 4–17 %). 기본 계획 공유의 26건 중 21건이 bumps_potholes다. 검토에서 그 로봇만 혼자 두고 돌려도 bumps_potholes 10 seed 중 7번 시간 초과했다.
+  목표가 cost 0.43–0.49 칸(배치 검사 한계 0.5 바로 아래)에 놓여 닿지 못하는 목표였다. 모든 조합에서 같이 실패하므로 짝 비교의 차이는 치우치지 않지만, 팀 도달과 그 민감도를 낮춘다.</li>
+<li>로봇 반경 0.35 m는 차체 0.7 × 0.5 m를 다 감싸지 못한다(모서리까지 약 0.43 m). 대각선으로 스칠 때는 여유 약 0.16 m 아래가 실제 접촉일 수 있다.</li>
+<li>측방 규칙의 가중(4)과 범위(3 m), 반경을 키우는 속도(0.15 m/s), 다른 로봇끼리의 순서(번호순)는 조율하지 않았다.</li>
+<li>우선순위는 고전 우선순위 계획이 아니다(위 '무엇을 만들었나'). 통로 조정 논문의 우선순위 계획과 직접 견줄 수 없다.</li>
+<li>이 절의 첫 판(PR 검토 전)은 로봇이 빠진 에피소드가 겹쳐 있었고, 반경 키우기를 기본으로 써서 교착과 우선순위의 효과를 크게 보았다. 검토로 바로잡았다.</li>
+</ul>
+<h4>재현</h4>
+<pre><code class="language-bash">node scripts/playground_fleet_batch.mjs   # Node 22 이상, results/tp0179/(fleet_batch.jsonl, runs/, runs_team/, fleet_traces.json), 약 50분
+python -m scripts.make_fleet_figure       # 요약 표·짝 비교 출력, docs/assets/figs/tp0179_fleet.webp
+</code></pre></div></div><div class="docpanel subpanel" id="sub-research-d-4" role="tabpanel" aria-labelledby="subbtn-research-d-4"><p class="note">▶ 이 문서를 슬라이드로: <a href="slides/research-controller/">슬라이드 보기</a> (197장) · <a href="slides/research-controller/research-controller.pptx" download>PPTX 내려받기</a>(글자·표 편집 가능) · 발표 덱: <a href="slides/talk-controller/">travplan 챕터 발표 — Controller·안전</a> (65장, <a href="slides/talk-controller/talk-controller.pptx" download>PPTX</a>) · 발표 덱: <a href="slides/talk-legged/">travplan 챕터 발표 — 휴머노이드·4족 보행 내비게이션</a> (47장, <a href="slides/talk-legged/talk-legged.pptx" download>PPTX</a>)</p>
 <nav class="subtabs" role="tablist" data-group="research-d4"><button role="tab" id="subbtn-research-d4-0" aria-controls="sub-research-d4-0" aria-selected="true" tabindex="0" data-sub="research-d4-0" class="active">개요</button><button role="tab" id="subbtn-research-d4-1" aria-controls="sub-research-d4-1" aria-selected="false" tabindex="-1" data-sub="research-d4-1">MPPI 계열</button><button role="tab" id="subbtn-research-d4-2" aria-controls="sub-research-d4-2" aria-selected="false" tabindex="-1" data-sub="research-d4-2">학습 동역학·적응</button><button role="tab" id="subbtn-research-d4-3" aria-controls="sub-research-d4-3" aria-selected="false" tabindex="-1" data-sub="research-d4-3">안전 필터</button><button role="tab" id="subbtn-research-d4-4" aria-controls="sub-research-d4-4" aria-selected="false" tabindex="-1" data-sub="research-d4-4">하위 제어 · 4족 RL</button><button role="tab" id="subbtn-research-d4-5" aria-controls="sub-research-d4-5" aria-selected="false" tabindex="-1" data-sub="research-d4-5">최근 연구 비교</button><button role="tab" id="subbtn-research-d4-6" aria-controls="sub-research-d4-6" aria-selected="false" tabindex="-1" data-sub="research-d4-6">작업 기록</button></nav><div class="card md subpanel active" id="sub-research-d4-0" role="tabpanel" aria-labelledby="subbtn-research-d4-0"><!-- doc: Controller · 안전 | 3 -->
 <h1>Controller와 안전 필터 — Planner의 궤적을 실행하는 쪽 (§E, §C)</h1>
 <p><strong>Controller는 Planner의 경로나 궤적을 받아 추종하면서, 지형과 동적 장애물을 로컬로 피하는 body twist를 낸다.</strong> travplan은 Controller로 MPPI와
@@ -32055,7 +32477,93 @@ travplan에 옮기면 <code>lethal_share</code>나 Planner D 입력의 분포 �
 MPPI 명령은 지평 40스텝을 보고 정해지는데, CBF가 그 명령을 한 스텝 기준으로 고치면 다음 주기의 MPPI 해와 어긋난다. 필터를 붙인다면 한 스텝 개입량만이 아니라 누적 개입량도 기록해야 한다.
 MPPI의 가중 표본 비용을 $W_\theta$ 자리에 두는 것은 맞지 않는다. 그 비용은 과제 비용이라, 논문의 H-CBF-QP(과제 가치로 고른 필터, CBF 대비 −5.8 %)에 해당한다.
 논문의 이득(−49.5 %)은 개입량, 곧 명목 명령과의 차이의 누적으로 잰 cost-to-go에서 나왔다. travplan판도 개입량의 누적을 따로 재야 한다. 시도하지 않았다.</p>
-<div class="fig-grid"><figure class="fig full"><a class="thumb" href="https://arxiv.org/html/2611.21036v1/figures/simulation_results_trajectory3d.png" title="원본 보기"><img alt="Non-Myopic Safety Filtering Fig. 1" src="assets/thumbs/5eb8fd87f61c.webp" loading="lazy" width="1000" height="746"></a><figcaption>그림 — 근시가 아닌 안전 필터 (Fig. 1): 한 초기 조건에서 각 필터의 궤적과 오프라인 최적해. 출처: <a href="https://arxiv.org/abs/2611.21036">arXiv:2611.21036</a></figcaption></figure></div></div><div class="card md subpanel" id="sub-research-d4-4" role="tabpanel" aria-labelledby="subbtn-research-d4-4" data-math="58"><h2>F. 하위 제어: 4족 보행 RL</h2>
+<div class="fig-grid"><figure class="fig full"><a class="thumb" href="https://arxiv.org/html/2611.21036v1/figures/simulation_results_trajectory3d.png" title="원본 보기"><img alt="Non-Myopic Safety Filtering Fig. 1" src="assets/thumbs/5eb8fd87f61c.webp" loading="lazy" width="1000" height="746"></a><figcaption>그림 — 근시가 아닌 안전 필터 (Fig. 1): 한 초기 조건에서 각 필터의 궤적과 오프라인 최적해. 출처: <a href="https://arxiv.org/abs/2611.21036">arXiv:2611.21036</a></figcaption></figure>
+</div><h3>C.5 보행자 예측 오차를 안전 여유로 바꾼다: 보정, 도달-회피, 재계획 시점</h3>
+<p>보행자 회피의 새 연구 셋(2026-10–12)은 같은 문제를 다른 자리에서 푼다. 예측이 틀리는 만큼 여유를 얼마나, 어떤 모양으로 둘지(AECP), 예측 지평 너머까지 안전하려면 지평 끝에 무엇을 요구할지(도달-회피 가치 함수), 지금 계획을 언제 버릴지(CERT-Replan)다.
+<mark>셋 모두 여유를 예측이 맞는다는 가정이 아니라 예측이 실제로 틀린 양으로 잡는다.</mark> travplan의 MPPI는 보행자를 등속으로 예측하고, 반경을 앞을 보는 시간 1 s마다 0.15 m씩 고정으로 키운다(<code>DynamicObstacles.sigma_growth</code>). 세 연구가 바꾼 것이 이 자리다.</p>
+<table>
+<thead>
+<tr>
+<th>연구 (연·발표)</th>
+<th>바꾼 자리</th>
+<th>핵심 결과</th>
+<th>실험</th>
+<th>코드</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AECP (2026-10, 프리프린트)</td>
+<td>여유의 모양과 크기: 잔차로 보정한 타원</td>
+<td>분포 밖 성공률 +5.68–7.44 %p, 불확실 면적 −60 %</td>
+<td>CrowdNav류 시뮬, 실물 1대</td>
+<td>미확인</td>
+</tr>
+<tr>
+<td>도달-회피 CBVF (2026-12, 프리프린트)</td>
+<td>지평 끝 조건: 최악 안전 집합에 들어갈 것</td>
+<td>사람 10명 충돌률 5.4 %(CC-MPC 22.2 %)</td>
+<td>시뮬(사람 1·5·10명)</td>
+<td>미확인</td>
+</tr>
+<tr>
+<td>CERT-Replan (2026-10, 프리프린트)</td>
+<td>재계획 시점: 지평 위험 CVaR가 예산을 넘을 때</td>
+<td>비정상 통로 충돌 12 → 2 %, 실물 성공 60 → 90 %</td>
+<td>시뮬, ROSbot 2 Pro(가상 장애물)</td>
+<td>미확인</td>
+</tr>
+<tr>
+<td>SI-MPPI (GitHub, 2026-11)</td>
+<td>MCTS가 경로 갈래를, MPPI가 구간을 맡는다</td>
+<td>탐색 나무 15.4배 작음, 경로 21.8 % 짧음(저장소 설명 기준)</td>
+<td>100 m 격자 지도 4종</td>
+<td><a href="https://github.com/IhabMohamed/SI-MPPI">IhabMohamed/SI-MPPI</a>(코드 공개 예정)</td>
+</tr>
+<tr>
+<td>FloCOS (2026-11, 프리프린트)</td>
+<td>주변 차량의 앞으로의 점유를 볼록 다각형 합집합으로 예측(conditional flow matching)</td>
+<td>덮개와 면적을 함께 벌점(초록 기준)</td>
+<td>도로 주행 데이터</td>
+<td>미확인</td>
+</tr>
+</tbody>
+</table>
+<h4>AECP: 예측 오차를 원이 아니라 타원으로 보정한다</h4>
+<p><strong>AECP는 보행자 궤적 예측의 오차를 원이 아닌 타원으로 보정하고(conformal prediction), 그 영역을 지나는 위험의 꼬리(CVaR)로 RL 정책의 안전 벌점 크기를 조절한다</strong>
+(<a href="https://arxiv.org/abs/2610.07474">arXiv:2610.07474</a>, 2026-10, University of Illinois Urbana-Champaign). 코드 공개는 확인하지 못했다.</p>
+<p><strong>동작 방식.</strong> 예측기는 Gumbel Social Transformer다. 보행자마다, 예측 스텝마다 지난 예측 잔차의 방향 구조로 타원 모양을 잡고, 크기는 DtACI로 온라인 보정한다. 그래서 분포가 바뀌면 크기가 따라 바뀐다.
+정책은 PPO-Lagrangian이고, 타원과 겹치는 정도로 만든 안전 비용의 에피소드 CVaR가 Lagrange 벌점을 조절한다. 안전 비용은 1·2스텝 예측만 쓴다.
+분포 밖 세 조건(교차 흐름, 합류 흐름, 속도 변화)에서 기준 방법들보다 성공률이 5.68–7.44 %p 높고 충돌률이 5.44–6.64 %p 낮았다. 모양만 원으로 바꾼 같은 방법과 견주면 성공률이 5.36, 4.16, 0.96 %p 높았다.
+타원은 평균 불확실 면적을 0.885 m²에서 0.352 m²로 60 % 줄이면서, 교차 흐름 1스텝의 실제 포함률을 76.72 %에서 81.37 %로 올렸다. 목표 90 %에는 둘 다 못 미친다. 실물 Mecanum 로봇에는 CPU 추론으로 미세 조정 없이 올렸다.</p>
+<p><strong>travplan에 주는 의미.</strong> travplan의 보행자 여유는 고정 속도로 커지는 원이다. 방향이 없고, 실제 예측이 얼마나 틀렸는지 보지 않는다.
+AECP가 보인 것은 오차에 방향이 있다는 것이다. 걷는 방향으로 길고 옆으로 짧다. 원으로 덮으면 옆으로 넓게 막아, 좁은 보도에서 지나갈 틈을 없앤다.
+옮기는 순서는 이렇다. 먼저 반응형 보행자 장면(TP-0036)에서 등속 예측의 실제 잔차를 방향별로 기록한다. 그다음 MPPI의 원을 진행 방향 타원으로 바꾸고 크기를 conformal로 보정한다. RL 정책 부분은 가져오지 않는다. 시도하지 않았다.</p>
+<h4>도달-회피 CBVF: 지평 끝에 '그 뒤에도 안전한 곳'에 있으라고 요구한다</h4>
+<p><strong>예측 지평이 끝나기 전에 '최악의 경우에도 안전한 집합'에 들어가 있으라고 요구하는 도달-회피 가치 함수를 barrier로 쓴다. 예측을 쓰면서도 지평 너머의 충돌을 막는다</strong>
+(<a href="https://arxiv.org/abs/2612.03432">arXiv:2612.03432</a>, 2026-12, University of Maryland·Stanford University·UCLA). 시뮬레이션뿐이다. 코드 공개는 확인하지 못했다.</p>
+<p><strong>동작 방식.</strong> 확률 제약 MPC 같은 예측 기반 계획은 지평 안에서는 효율적이지만, 지평이 끝난 뒤 피할 수 없는 상태로 들어갈 수 있다. HJ 도달 가능성은 무한 지평 안전을 주지만 최악을 가정해 지나치게 조심한다.
+이 연구는 둘을 잇는다. 지평 T 안에서는 예측된 행동에 대해 충돌을 피하고, T가 끝나기 전에 최악 가정의 불안전 집합 밖으로 나가라고 요구한다. 이 가치 함수를 최소 개입 안전 필터의 barrier로 쓴다.
+사람이 여럿이고 예측이 확률적이면, 예측 행동열을 조건으로 받는 가치 함수를 학습하고 입자 샘플로 확률 제약 필터를 만든다. GPU에서 병렬로 돈다.
+사람 한 명, 예측이 정확한 경우 지평 안만 보는 BRT 정책의 충돌률은 7.9 %, 이 방법(BRAT)은 2.0 %였다. 불안전 집합은 BRT보다 1.43 %만 컸다(최악 가정은 66.2 %).
+사람 1·5·10명(예측 입자, 각 1,000회, 필터 없이는 충돌하는 시작만 고름)에서 BRAT의 충돌률은 0.2, 1.5, 5.4 %, CC-MPC는 6.8, 15.3, 22.2 %였다. BRT(0.4, 3.0, 5.5 %)와의 차이는 10명에서 거의 없다. 10명일 때 한 스텝 계산은 약 34 ms(RTX 4090)다.</p>
+<p><strong>travplan에 주는 의미.</strong> travplan의 MPPI는 지평 4 s 안의 보행자 비용만 본다. 지평 끝 상태가 그 뒤에도 안전한지 묻지 않는다. 이 논문이 고친 근시가 그대로 있다.
+옮길 수 있는 가장 작은 판은 MPPI의 끝 비용이다. 지평 끝 상태에서 보행자들이 최악으로 움직여도 닿기 전에 멈출 수 있는지(제동 거리 대 거리)를 hard 항으로 두면, 학습 없이 '지평 끝 조건'을 흉내 낸다. 시도하지 않았다.
+기준선 CC-MPC는 MPPI 2회 반복 × 64 샘플로 풀었다. travplan의 MPPI(256–768 샘플)와 크기가 다르므로, CC-MPC의 높은 충돌률을 MPPI 일반의 약점으로 읽으면 안 된다.</p>
+<div class="fig-grid"><figure class="fig full wide"><a class="thumb" href="https://arxiv.org/html/2612.03432v1/overview_figure_v5.png" title="원본 보기"><img alt="Prediction-Conditioned Reach-Avoid Fig. 1" src="assets/thumbs/20a3be803da2.webp" loading="lazy" width="1000" height="381"></a><figcaption>그림 — 도달-회피 CBVF (Fig. 1): 지평 안의 예측으로 안전을 재고 지평 끝에 최악 안전 집합을 요구하는 가치 함수(왼쪽)와, 여러 사람의 예측 입자로 만든 확률 제약 안전 필터(오른쪽). 출처: <a href="https://arxiv.org/abs/2612.03432">arXiv:2612.03432</a></figcaption></figure>
+<figure class="fig full wide"><a class="thumb" href="https://arxiv.org/html/2612.03432v1/all_events_tnr_1row.png" title="원본 보기"><img alt="Prediction-Conditioned Reach-Avoid Fig. 4" src="assets/thumbs/69acc5577fdb.webp" loading="lazy" width="1000" height="235"></a><figcaption>그림 — 도달-회피 CBVF (Fig. 4): 사람 10명 장면의 스냅샷. 검정은 사람과 지난 궤적, 회색은 예측 입자다. 출처: <a href="https://arxiv.org/abs/2612.03432">arXiv:2612.03432</a></figcaption></figure>
+</div><h4>CERT-Replan: 같은 계획을 고치지 말고 계획을 바꿀 시점을 잰다</h4>
+<p><strong>CERT-Replan은 보정한 예측 오차로 지금 MPC 계획의 지평 전체 위험(CVaR)을 재고, 예산을 넘으면 같은 계획을 고치는 대신 다른 계획 방식(속도 프로파일, 통로, homotopy)으로 바꾼다</strong>
+(<a href="https://arxiv.org/abs/2610.09302">arXiv:2610.09302</a>, 2026-10, University of Houston). <a href="https://nail-uh.github.io/corl2026.github.io/">프로젝트 페이지</a>에 영상이 있다. 코드 공개는 확인하지 못했다.</p>
+<p><strong>동작 방식.</strong> 장애물 예측의 잔차를 지평 스텝마다 온라인 conformal로 보정해 불확실 반경을 만든다. 한 스텝 안전 필터(ACI + 적응 CVaR DPCBF)가 다음 명령을 지키고, 그와 따로 지평 전체의 barrier 위반 손실을 위쪽 꼬리 CVaR로 감시한다.
+그 위험이 배정한 예산을 넘으면 지금 방식을 버리고 위험이 낮은 다른 후보 방식을 고른다. 같은 명목 계획을 매 스텝 고치는 대신, 계획 자체를 바꿀 시점을 정하는 것이 이 연구의 몫이다.
+비정상 통로(장애물 12개, 예측 오차가 가우시안에서 두꺼운 꼬리로 바뀜, 100회)에서 성공 86 %, 충돌 2 %였다. 필터만 쓴 경우(충돌 12 %)보다 충돌이 83.3 % 적다. 주기만 맞춘 주기적 재계획과 재계획 횟수(38.5 대 39.1)가 같았으므로, 이득은 횟수가 아니라 시점에서 왔다. 짝 McNemar 검정 p ≤ 0.039다.
+밀집 군중(장애물 30개)에서는 필터만 쓴 것(성공 96 %)과 거의 같은 97 %였다. 실물 ROSbot 2 Pro(장애물은 가상으로 주입, 방법마다 10회)에서는 성공 90 %, 필터만 60 %였다. Clearpath Jackal에 싣는 컴퓨터(Ryzen 9 8945HX + RTX 4000 Ada)에서 잰 계산 시간은 필터 38.6 ms, 감시 38.8 ms, 재계획 262.0 ms로 10 Hz와 3 Hz 마감을 지켰다.</p>
+<p><strong>travplan에 주는 의미.</strong> travplan에서 계획 방식을 바꾸는 자리는 Planner D의 Guidance 폴백(<code>planner_df</code>)이다. 지금 그 조건은 새 샘플의 치명 비율이 0.9 이상인 계획이 세 번 이어지는 것이고, 보행자 위험은 보지 않는다.
+CERT의 감시를 옮기면, MPPI 공칭 궤적의 보행자 위험 CVaR가 예산을 넘을 때 Planner에 다른 후보(옆 경로, 감속 프로파일)를 요청하는 트리거가 된다. 이득이 시점에서 나왔으므로, 같은 횟수의 주기 재계획과 짝 비교해야 한다(CLAUDE.md 2층). 시도하지 않았다.
+밀집 군중에서 필터만으로 거의 같았다는 결과도 함께 옮겨 온다. 사람이 많고 고를 다른 길이 없으면 재계획이 할 일이 없다.</p>
+<div class="fig-grid"><figure class="fig full wide"><a class="thumb" href="https://arxiv.org/html/2610.09302v1/figures/Framework.jpg" title="원본 보기"><img alt="CERT-Replan Fig. 1" src="assets/thumbs/03db64e3c488.webp" loading="lazy" width="1000" height="460"></a><figcaption>그림 — CERT-Replan (Fig. 1): CERT 층이 지금 계획 방식의 지평 위험을 감시하다가, 위험 인증이 깨지면 재계획을 일으킨다. 출처: <a href="https://arxiv.org/abs/2610.09302">arXiv:2610.09302</a></figcaption></figure>
+<figure class="fig full"><a class="thumb" href="https://arxiv.org/html/2610.09302v1/figures/Simulation.png" title="원본 보기"><img alt="CERT-Replan Fig. 2" src="assets/thumbs/b7b0c7e08166.webp" loading="lazy" width="1000" height="691"></a><figcaption>그림 — CERT-Replan (Fig. 2): 시뮬레이션 궤적. 밀집 군중(a)과 비정상 통로(b). 출처: <a href="https://arxiv.org/abs/2610.09302">arXiv:2610.09302</a></figcaption></figure></div></div><div class="card md subpanel" id="sub-research-d4-4" role="tabpanel" aria-labelledby="subbtn-research-d4-4" data-math="58"><h2>F. 하위 제어: 4족 보행 RL</h2>
 <p><strong>travplan은 body twist까지만 낸다.</strong> 그 아래(관절 토크·위치)는 스워브의 경우 모듈 역기구학이 모델로 풀어 주므로
 RL이 필요 없다(비동축은 닫힌 해가 없어 고정점 반복 3회로 푼다). 그런데도 이 계열을 여기 두는 이유가 셋이다.</p>
 <ol>
@@ -34437,6 +34945,36 @@ travplan이 <code>mppi_plant_lag</code>로 얻은 교훈과 같은 방향이다.
 <td>쿼드로터 단순 모델 시뮬</td>
 <td>확인하지 못했다</td>
 <td>C.4</td>
+</tr>
+<tr>
+<td>AECP (2026, 프리프린트)</td>
+<td>RL 정책의 안전 비용</td>
+<td>보행자 예측 잔차(방향 있음)</td>
+<td>타원 conformal 영역 + 에피소드 CVaR로 Lagrange 벌점 조절</td>
+<td>PPO-Lagrangian + DtACI</td>
+<td>CrowdNav류 시뮬, 실물 Mecanum 1대</td>
+<td>확인하지 못했다</td>
+<td>C.5</td>
+</tr>
+<tr>
+<td>도달-회피 CBVF (2026, 프리프린트)</td>
+<td>외부 안전 필터</td>
+<td>예측 행동열(입자)</td>
+<td>지평 끝에 최악 안전 집합을 요구하는 도달-회피 가치 함수를 barrier로</td>
+<td>학습 HJ 가치 + 확률 제약 필터</td>
+<td>시뮬, 사람 1·5·10명</td>
+<td>확인하지 못했다</td>
+<td>C.5</td>
+</tr>
+<tr>
+<td>CERT-Replan (2026, 프리프린트)</td>
+<td>재계획 트리거</td>
+<td>장애물 예측 잔차(온라인 conformal)</td>
+<td>지평 위험 CVaR가 예산을 넘으면 계획 방식을 바꾼다</td>
+<td>MPC + 한 스텝 CVaR DPCBF</td>
+<td>시뮬, ROSbot 2 Pro(가상 장애물)</td>
+<td>확인하지 못했다</td>
+<td>C.5</td>
 </tr>
 </tbody>
 </table>
@@ -48596,7 +49134,7 @@ travplan의 Planner D(flow 행동 복제 뒤 AWR 후학습)는 이 흐름의 앞
 </tr>
 </tbody>
 </table>
-<p><strong>과목 자료.</strong> 숙제는 모방학습, 정책 기울기, Q-learning과 actor-critic, 언어 모델 RL, 오프라인 RL의 다섯 개이고, 과목 홈페이지에 있다.</p></div></div><div class="docpanel subpanel" id="sub-research-d-11" role="tabpanel" aria-labelledby="subbtn-research-d-11"><p class="note">▶ 이 문서를 슬라이드로: <a href="slides/research-references/">슬라이드 보기</a> (112장) · <a href="slides/research-references/research-references.pptx" download>PPTX 내려받기</a>(글자·표 편집 가능)</p>
+<p><strong>과목 자료.</strong> 숙제는 모방학습, 정책 기울기, Q-learning과 actor-critic, 언어 모델 RL, 오프라인 RL의 다섯 개이고, 과목 홈페이지에 있다.</p></div></div><div class="docpanel subpanel" id="sub-research-d-11" role="tabpanel" aria-labelledby="subbtn-research-d-11"><p class="note">▶ 이 문서를 슬라이드로: <a href="slides/research-references/">슬라이드 보기</a> (114장) · <a href="slides/research-references/research-references.pptx" download>PPTX 내려받기</a>(글자·표 편집 가능)</p>
 <nav class="subtabs" role="tablist" data-group="research-d11"><button role="tab" id="subbtn-research-d11-0" aria-controls="sub-research-d11-0" aria-selected="true" tabindex="0" data-sub="research-d11-0" class="active">개요</button><button role="tab" id="subbtn-research-d11-1" aria-controls="sub-research-d11-1" aria-selected="false" tabindex="-1" data-sub="research-d11-1">인식</button><button role="tab" id="subbtn-research-d11-2" aria-controls="sub-research-d11-2" aria-selected="false" tabindex="-1" data-sub="research-d11-2">Planner</button><button role="tab" id="subbtn-research-d11-3" aria-controls="sub-research-d11-3" aria-selected="false" tabindex="-1" data-sub="research-d11-3">Controller·안전</button><button role="tab" id="subbtn-research-d11-4" aria-controls="sub-research-d11-4" aria-selected="false" tabindex="-1" data-sub="research-d11-4">강화학습</button><button role="tab" id="subbtn-research-d11-5" aria-controls="sub-research-d11-5" aria-selected="false" tabindex="-1" data-sub="research-d11-5">모방</button><button role="tab" id="subbtn-research-d11-6" aria-controls="sub-research-d11-6" aria-selected="false" tabindex="-1" data-sub="research-d11-6">연구 그룹</button><button role="tab" id="subbtn-research-d11-7" aria-controls="sub-research-d11-7" aria-selected="false" tabindex="-1" data-sub="research-d11-7">로코모션·데이터·산업</button></nav><div class="card md subpanel active" id="sub-research-d11-0" role="tabpanel" aria-labelledby="subbtn-research-d11-0"><!-- doc: 참고문헌 | 6 -->
 <h1>참고문헌 (§D)</h1>
 <h2>D. 참고문헌</h2>
@@ -50955,6 +51493,41 @@ arXiv가 없어 DOI로 링크했다.</p>
 <td>B.6b</td>
 <td><a href="https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/">블로그</a></td>
 </tr>
+<tr>
+<td>DriveTTO</td>
+<td>2026.11</td>
+<td>고정 Planner의 추론 시점 끝점 탐색, 두 고정 scorer가 모두 낫다고 할 때만 교체. Navtest 0점 사례 51.35 % 회복(난징대·북경대·EABOT)</td>
+<td>B.13.4, B.17</td>
+<td><a href="https://arxiv.org/abs/2611.29205">논문</a> · <a href="https://github.com/Rtwotwo/DriveTTO">코드</a></td>
+</tr>
+<tr>
+<td>PACR</td>
+<td>2026.12</td>
+<td>가속·저크·조향 요구/한계 비율 ρ &gt; 1 구간에만 학습 벌점, 물리 위반 최대 −56 %(마카오대·Afari Intelligent Drive)</td>
+<td>B.13.4, B.17</td>
+<td><a href="https://arxiv.org/abs/2612.03194">논문</a> · <a href="https://lensfa-lzd.github.io/PACR/">프로젝트</a></td>
+</tr>
+<tr>
+<td>DriveMLP</td>
+<td>2026.10 · CoRL 2026</td>
+<td>약 2.3M MLP를 전문가 거리 보상 폐루프 RL(EGRL)로 학습, nuPlan Val14 Reactive 86.51</td>
+<td>B.13.4, B.17</td>
+<td><a href="https://arxiv.org/abs/2610.29676">논문</a> · <a href="https://github.com/alessandro-canevaro/DriveMLP">코드</a></td>
+</tr>
+<tr>
+<td>CrashDojo</td>
+<td>2026.11</td>
+<td>사고 기록으로 상대 행위자·기동·시점을 정해 고정 교통 world model을 조종하는 폐루프 안전 검사</td>
+<td>B.13.4</td>
+<td><a href="https://arxiv.org/abs/2611.35682">논문</a> · <a href="https://github.com/HaoyunT/CrashDojo">코드</a></td>
+</tr>
+<tr>
+<td>ActWorld-JEPA</td>
+<td>2026.10 · GitHub</td>
+<td>행동 조건 JEPA world model과 잠재 계획, NAVSIM v1·v2·nuScenes</td>
+<td>B.13.4</td>
+<td><a href="https://github.com/adept-thu/ActWorld-JEPA">코드</a></td>
+</tr>
 </tbody>
 </table>
 <h3>D.5c Planner — 로봇별 오픈소스 스택</h3>
@@ -51666,6 +52239,77 @@ TEB, Smac, iPlanner, ViPlanner, X-Mobility, COMPASS, legged_gym, autonomy_stack_
 <td><a href="https://arxiv.org/abs/2406.14947">논문</a></td>
 </tr>
 </tbody>
+</table>
+<h3>D.5e Planner — 멀티로봇 내비게이션</h3>
+<p>B.19(교착, 계획 공유, 병목 조정)에서 다룬 연구다. 창고 MAPF 대회 자료는 D.5d와 B.18에 있다.</p>
+<table>
+<thead>
+<tr>
+<th>이름</th>
+<th>연·발표</th>
+<th>요약</th>
+<th>본문</th>
+<th>링크</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LRCA</td>
+<td>2026.11</td>
+<td>ORCA 대신 상대 속도의 같은 쪽으로만 비켜 교착 제거. 교차 50대에서 ORCA 70.30 %, LRCA 95.30 %(Beihang). 시뮬</td>
+<td>B.19</td>
+<td><a href="https://arxiv.org/abs/2611.39744">논문</a></td>
+</tr>
+<tr>
+<td>통로 조정 + 적응 MPPI</td>
+<td>2026.11 · RA-L 투고</td>
+<td>통로 사용 기록·시공간 충돌 벌점의 우선순위 계획 + 시각·거리 참조 MPPI, 1,200 사례·실물 8대(북경대 등)</td>
+<td>B.19</td>
+<td><a href="https://arxiv.org/abs/2611.18877">논문</a></td>
+</tr>
+<tr>
+<td>CoopUQ</td>
+<td>2026.10 · CoRL 2026</td>
+<td>다중 로봇 협력 점유 예측과 불확실도 + 제약 MARL, 실물 2대 48회 성공 0.94(Georgia Tech 등)</td>
+<td>B.19</td>
+<td><a href="https://arxiv.org/abs/2610.26852">논문</a> · <a href="https://coopuq.github.io/">프로젝트·코드</a></td>
+</tr>
+<tr>
+<td>OpenRing</td>
+<td>2026.11</td>
+<td>Planner와 무관하게 고리 교착을 막는 지역 가드, 126회 중 교착 80 → 0(오사카대 등)</td>
+<td>B.19</td>
+<td><a href="https://arxiv.org/abs/2611.27127">논문</a></td>
+</tr>
+<tr>
+<td>Coupled CBF 충돌 해소</td>
+<td>2026.11</td>
+<td>양보 행렬로 누가 비킬지 정하는 결합 CBF-QP, 교착 없음 조건(USC). 시뮬 2대</td>
+<td>B.19</td>
+<td><a href="https://arxiv.org/abs/2611.16218">논문</a></td>
+</tr>
+<tr>
+<td>FSC-PPO</td>
+<td>2026.12</td>
+<td>ORCA 가능 속도 집합 안에서만 샘플하는 MARL</td>
+<td>B.19</td>
+<td><a href="https://arxiv.org/abs/2612.05478">논문</a></td>
+</tr>
+<tr>
+<td>SEER</td>
+<td>2026.11 · NeurIPS 2026</td>
+<td>다중 로봇 관측의 공유 잠재 world model을 VLN 에이전트에 토큰으로 넣는다</td>
+<td>B.19</td>
+<td><a href="https://arxiv.org/abs/2611.30310">논문</a></td>
+</tr>
+<tr>
+<td>Map-Distribution MoE</td>
+<td>2026.10</td>
+<td>지도 분포별 MAPF 전문가 정책 + 라우터. 같은 크기 단일 모델이 더 낫다</td>
+<td>B.19</td>
+<td><a href="https://arxiv.org/abs/2610.25991">논문</a></td>
+</tr>
+</tbody>
 </table></div><div class="card md subpanel" id="sub-research-d11-3" role="tabpanel" aria-labelledby="subbtn-research-d11-3"><h3>D.6 Controller — MPPI·학습 동역학 계열 (참고, 2026-09-25 개발 계획 제외)</h3>
 <table>
 <thead>
@@ -52230,6 +52874,41 @@ TEB, Smac, iPlanner, ViPlanner, X-Mobility, COMPASS, legged_gym, autonomy_stack_
 <td>학습한 개입 비용-to-go를 완화 제약으로 넣은 한 스텝 CBF 필터, 누적 개입 −49.5 %(DLR·서울대·UCLA 등). 쿼드로터 시뮬</td>
 <td>C.4, E.16</td>
 <td><a href="https://arxiv.org/abs/2611.21036">논문</a></td>
+</tr>
+<tr>
+<td>AECP</td>
+<td>2026.10</td>
+<td>보행자 예측 잔차로 보정한 타원 conformal 영역 + CVaR 조절 PPO-Lagrangian, 분포 밖 성공률 +5.68–7.44 %p(UIUC)</td>
+<td>C.5, E.16</td>
+<td><a href="https://arxiv.org/abs/2610.07474">논문</a></td>
+</tr>
+<tr>
+<td>도달-회피 CBVF</td>
+<td>2026.12</td>
+<td>지평 끝에 최악 안전 집합을 요구하는 예측 조건 도달-회피 가치 함수를 barrier로, 사람 10명 충돌 5.4 %(UMD·Stanford·UCLA). 시뮬</td>
+<td>C.5, E.16</td>
+<td><a href="https://arxiv.org/abs/2612.03432">논문</a></td>
+</tr>
+<tr>
+<td>CERT-Replan</td>
+<td>2026.10</td>
+<td>지평 위험 CVaR가 예산을 넘으면 계획 방식을 바꾸는 재계획 트리거, 비정상 통로 충돌 12 → 2 %(Houston)</td>
+<td>C.5, E.16</td>
+<td><a href="https://arxiv.org/abs/2610.09302">논문</a></td>
+</tr>
+<tr>
+<td>SI-MPPI</td>
+<td>2026.11 · GitHub</td>
+<td>MCTS 선택 + bait 유도 MPPI 확장의 운동역학 계획(논문·코드 공개 예정)</td>
+<td>C.5</td>
+<td><a href="https://github.com/IhabMohamed/SI-MPPI">코드</a></td>
+</tr>
+<tr>
+<td>FloCOS</td>
+<td>2026.11</td>
+<td>주변 차량의 앞 점유 집합을 볼록 다각형 합집합으로 예측하는 conditional flow matching</td>
+<td>C.5</td>
+<td><a href="https://arxiv.org/abs/2611.15488">논문</a></td>
 </tr>
 </tbody>
 </table>
@@ -63028,7 +63707,7 @@ cupy 때문에 CUDA 버전이 꼬였던 것과 같은 종류의 문제다. 그�
 따로 잰다.</p></div>
   </section>
   <section class="tab" id="tab-sim" role="tabpanel" aria-labelledby="tabbtn-sim">
-    <div class="card md"><h2>시뮬레이션 (Playground)</h2><p>운동학 시뮬레이터(지형, TravMap, 2.5D 가림, Dijkstra, MPPI, 스워브)를 JS로 옮긴 Playground다. 목표·상자·포트홀·보행자를 지도에 놓고 인식·Planner·Controller 설정을 바꿔 가며 폐루프를 본다. 아래 버튼은 저장소 결과를 그 설정 그대로 다시 달리는 시연이다. TODO 탭 항목의 ▶ 시뮬레이션 링크도 같은 곳으로 간다.</p><div class="presets"><a class="preset" href="playground/index.html#TP-0031-low" target="_blank" rel="noopener"><span class="preset-tp">TP-0031</span>가림, 센서 0.3 m</a><a class="preset" href="playground/index.html#TP-0031-high" target="_blank" rel="noopener"><span class="preset-tp">TP-0031</span>센서 1.0 m로 올리기</a><a class="preset" href="playground/index.html#TP-0046" target="_blank" rel="noopener"><span class="preset-tp">TP-0046</span>가림 + 그림자 상한만</a><a class="preset" href="playground/index.html#TP-0047" target="_blank" rel="noopener"><span class="preset-tp">TP-0047</span>+ 깊이 prior</a><a class="preset" href="playground/index.html#TP-0048" target="_blank" rel="noopener"><span class="preset-tp">TP-0048</span>내림 턱 오탐(증거 제한 끔)</a><a class="preset" href="playground/index.html#TP-0082" target="_blank" rel="noopener"><span class="preset-tp">TP-0082</span>차체 기준 층: 둔덕 경사</a><a class="preset" href="playground/index.html#TP-0100" target="_blank" rel="noopener"><span class="preset-tp">TP-0100</span>L1 간이: 못 본 칸이 위험</a><a class="preset" href="playground/index.html#TP-0101" target="_blank" rel="noopener"><span class="preset-tp">TP-0101</span>근거리 미관측을 치명으로(1.5 m)</a><a class="preset" href="playground/index.html#TP-0065" target="_blank" rel="noopener"><span class="preset-tp">TP-0065</span>L1 간이 + 전면 스테레오 + 미관측 1.5 m</a><a class="preset" href="playground/index.html#TP-0102" target="_blank" rel="noopener"><span class="preset-tp">TP-0102</span>사족 보행 + L1 간이(자세 보상)</a><a class="preset" href="playground/index.html#TP-0102-nocomp" target="_blank" rel="noopener"><span class="preset-tp">TP-0102</span>사족: 자세 보상 끔</a><a class="preset" href="playground/index.html#TP-0102-noise" target="_blank" rel="noopener"><span class="preset-tp">TP-0102</span>사족: 자세 추정 잡음 1°</a><a class="preset" href="playground/index.html#TP-0102-wheelleg" target="_blank" rel="noopener"><span class="preset-tp">TP-0102</span>바퀴 사족: 연석을 바로 오른다</a><a class="preset" href="playground/index.html#TP-0135" target="_blank" rel="noopener"><span class="preset-tp">TP-0135</span>휴머노이드: 하체 지연을 아는 MPPI</a><a class="preset" href="playground/index.html#TP-0135-unaware" target="_blank" rel="noopener"><span class="preset-tp">TP-0135</span>휴머노이드: 하체 지연을 모르는 MPPI</a><a class="preset" href="playground/index.html#TP-0135-pothole" target="_blank" rel="noopener"><span class="preset-tp">TP-0135</span>휴머노이드는 포트홀을 디뎌 넘는다</a><a class="preset" href="playground/index.html#TP-0135-l1" target="_blank" rel="noopener"><span class="preset-tp">TP-0135</span>휴머노이드 머리 LiDAR(뒤집은 MID-360) L1 간이</a><a class="preset" href="playground/index.html#TP-0136" target="_blank" rel="noopener"><span class="preset-tp">TP-0136</span>MPOT: 최적 수송으로 경로 16개를 함께 옮긴다</a><a class="preset" href="playground/index.html#TP-0136-l3" target="_blank" rel="noopener"><span class="preset-tp">TP-0136</span>MPOT의 국소 최솟값: 좁은 경사로</a><a class="preset" href="playground/index.html#TP-0137" target="_blank" rel="noopener"><span class="preset-tp">TP-0137</span>Planner D(flow matching)를 브라우저에서</a><a class="preset" href="playground/index.html#TP-0137-diff" target="_blank" rel="noopener"><span class="preset-tp">TP-0137</span>같은 망을 diffusion으로 샘플</a><a class="preset" href="playground/index.html#TP-0137-1step" target="_blank" rel="noopener"><span class="preset-tp">TP-0137</span>Planner D 1스텝: 평균 + 적분된 잡음</a><a class="preset" href="playground/index.html#TP-0137-l3" target="_blank" rel="noopener"><span class="preset-tp">TP-0137</span>Planner D의 병목: 레벨 3 경사로를 지나친다</a><a class="preset" href="playground/index.html#TP-0078" target="_blank" rel="noopener"><span class="preset-tp">TP-0078</span>Planner D + Guidance 폴백: 지나친 경사로로 되돌아간다</a><a class="preset" href="playground/index.html#TP-0039" target="_blank" rel="noopener"><span class="preset-tp">TP-0039</span>연석 L3 (경사로 1.1 m)</a><a class="preset" href="playground/index.html#planner-vs-controller" target="_blank" rel="noopener"><span class="preset-tp">P/C</span>Planner 없이 MPPI만</a><a class="preset" href="playground/index.html#TP-0128" target="_blank" rel="noopener"><span class="preset-tp">TP-0128</span>학습 정책: 입력 50개로 간다</a><a class="preset" href="playground/index.html#TP-0128-limit" target="_blank" rel="noopener"><span class="preset-tp">TP-0128</span>학습 정책의 한계: 연석</a><a class="preset" href="playground/index.html#TP-0129" target="_blank" rel="noopener"><span class="preset-tp">TP-0129</span>지도 없는 바퀴: 첫 연석에서 끝난다</a><a class="preset" href="playground/index.html#TP-0129-quad" target="_blank" rel="noopener"><span class="preset-tp">TP-0129</span>지도 없는 사족: 그냥 넘어간다</a><a class="preset" href="playground/index.html#TP-0027" target="_blank" rel="noopener"><span class="preset-tp">TP-0027</span>보행자 3명</a></div><p class="note">이 탭은 대시보드를 http로 열었을 때 돈다(<code>./scripts/open_dashboard.sh</code>). 파일(file://)로 열었다면 <a href="playground/index.html" target="_blank">새 창에서 열기</a>도 같은 이유로 동작하지 않는다.</p></div><div class="card sim-card"><iframe class="sim-frame" data-src="playground/index.html" title="travplan Playground"></iframe></div>
+    <div class="card md"><h2>시뮬레이션 (Playground)</h2><p>운동학 시뮬레이터(지형, TravMap, 2.5D 가림, Dijkstra, MPPI, 스워브)를 JS로 옮긴 Playground다. 목표·상자·포트홀·보행자를 지도에 놓고 인식·Planner·Controller 설정을 바꿔 가며 폐루프를 본다. 아래 버튼은 저장소 결과를 그 설정 그대로 다시 달리는 시연이다. TODO 탭 항목의 ▶ 시뮬레이션 링크도 같은 곳으로 간다.</p><div class="presets"><a class="preset" href="playground/index.html#TP-0031-low" target="_blank" rel="noopener"><span class="preset-tp">TP-0031</span>가림, 센서 0.3 m</a><a class="preset" href="playground/index.html#TP-0031-high" target="_blank" rel="noopener"><span class="preset-tp">TP-0031</span>센서 1.0 m로 올리기</a><a class="preset" href="playground/index.html#TP-0046" target="_blank" rel="noopener"><span class="preset-tp">TP-0046</span>가림 + 그림자 상한만</a><a class="preset" href="playground/index.html#TP-0047" target="_blank" rel="noopener"><span class="preset-tp">TP-0047</span>+ 깊이 prior</a><a class="preset" href="playground/index.html#TP-0048" target="_blank" rel="noopener"><span class="preset-tp">TP-0048</span>내림 턱 오탐(증거 제한 끔)</a><a class="preset" href="playground/index.html#TP-0082" target="_blank" rel="noopener"><span class="preset-tp">TP-0082</span>차체 기준 층: 둔덕 경사</a><a class="preset" href="playground/index.html#TP-0100" target="_blank" rel="noopener"><span class="preset-tp">TP-0100</span>L1 간이: 못 본 칸이 위험</a><a class="preset" href="playground/index.html#TP-0101" target="_blank" rel="noopener"><span class="preset-tp">TP-0101</span>근거리 미관측을 치명으로(1.5 m)</a><a class="preset" href="playground/index.html#TP-0065" target="_blank" rel="noopener"><span class="preset-tp">TP-0065</span>L1 간이 + 전면 스테레오 + 미관측 1.5 m</a><a class="preset" href="playground/index.html#TP-0102" target="_blank" rel="noopener"><span class="preset-tp">TP-0102</span>사족 보행 + L1 간이(자세 보상)</a><a class="preset" href="playground/index.html#TP-0102-nocomp" target="_blank" rel="noopener"><span class="preset-tp">TP-0102</span>사족: 자세 보상 끔</a><a class="preset" href="playground/index.html#TP-0102-noise" target="_blank" rel="noopener"><span class="preset-tp">TP-0102</span>사족: 자세 추정 잡음 1°</a><a class="preset" href="playground/index.html#TP-0102-wheelleg" target="_blank" rel="noopener"><span class="preset-tp">TP-0102</span>바퀴 사족: 연석을 바로 오른다</a><a class="preset" href="playground/index.html#TP-0135" target="_blank" rel="noopener"><span class="preset-tp">TP-0135</span>휴머노이드: 하체 지연을 아는 MPPI</a><a class="preset" href="playground/index.html#TP-0135-unaware" target="_blank" rel="noopener"><span class="preset-tp">TP-0135</span>휴머노이드: 하체 지연을 모르는 MPPI</a><a class="preset" href="playground/index.html#TP-0135-pothole" target="_blank" rel="noopener"><span class="preset-tp">TP-0135</span>휴머노이드는 포트홀을 디뎌 넘는다</a><a class="preset" href="playground/index.html#TP-0135-l1" target="_blank" rel="noopener"><span class="preset-tp">TP-0135</span>휴머노이드 머리 LiDAR(뒤집은 MID-360) L1 간이</a><a class="preset" href="playground/index.html#TP-0136" target="_blank" rel="noopener"><span class="preset-tp">TP-0136</span>MPOT: 최적 수송으로 경로 16개를 함께 옮긴다</a><a class="preset" href="playground/index.html#TP-0136-l3" target="_blank" rel="noopener"><span class="preset-tp">TP-0136</span>MPOT의 국소 최솟값: 좁은 경사로</a><a class="preset" href="playground/index.html#TP-0137" target="_blank" rel="noopener"><span class="preset-tp">TP-0137</span>Planner D(flow matching)를 브라우저에서</a><a class="preset" href="playground/index.html#TP-0137-diff" target="_blank" rel="noopener"><span class="preset-tp">TP-0137</span>같은 망을 diffusion으로 샘플</a><a class="preset" href="playground/index.html#TP-0137-1step" target="_blank" rel="noopener"><span class="preset-tp">TP-0137</span>Planner D 1스텝: 평균 + 적분된 잡음</a><a class="preset" href="playground/index.html#TP-0137-l3" target="_blank" rel="noopener"><span class="preset-tp">TP-0137</span>Planner D의 병목: 레벨 3 경사로를 지나친다</a><a class="preset" href="playground/index.html#TP-0078" target="_blank" rel="noopener"><span class="preset-tp">TP-0078</span>Planner D + Guidance 폴백: 지나친 경사로로 되돌아간다</a><a class="preset" href="playground/index.html#TP-0039" target="_blank" rel="noopener"><span class="preset-tp">TP-0039</span>연석 L3 (경사로 1.1 m)</a><a class="preset" href="playground/index.html#planner-vs-controller" target="_blank" rel="noopener"><span class="preset-tp">P/C</span>Planner 없이 MPPI만</a><a class="preset" href="playground/index.html#TP-0128" target="_blank" rel="noopener"><span class="preset-tp">TP-0128</span>학습 정책: 입력 50개로 간다</a><a class="preset" href="playground/index.html#TP-0128-limit" target="_blank" rel="noopener"><span class="preset-tp">TP-0128</span>학습 정책의 한계: 연석</a><a class="preset" href="playground/index.html#TP-0129" target="_blank" rel="noopener"><span class="preset-tp">TP-0129</span>지도 없는 바퀴: 첫 연석에서 끝난다</a><a class="preset" href="playground/index.html#TP-0129-quad" target="_blank" rel="noopener"><span class="preset-tp">TP-0129</span>지도 없는 사족: 그냥 넘어간다</a><a class="preset" href="playground/index.html#TP-0027" target="_blank" rel="noopener"><span class="preset-tp">TP-0027</span>보행자 3명</a><a class="preset" href="playground/index.html#TP-0179" target="_blank" rel="noopener"><span class="preset-tp">TP-0179</span>다른 로봇 2대, 등속 예측</a><a class="preset" href="playground/index.html#TP-0179-share" target="_blank" rel="noopener"><span class="preset-tp">TP-0179</span>같은 장면, 계획 공유</a><a class="preset" href="playground/index.html#TP-0179-side" target="_blank" rel="noopener"><span class="preset-tp">TP-0179</span>같은 장면, 등속 + 측방 규칙</a><a class="preset" href="playground/index.html#TP-0179-stall" target="_blank" rel="noopener"><span class="preset-tp">TP-0179</span>반경을 키운 계획 공유의 교착</a><a class="preset" href="playground/index.html#TP-0179-nogrow" target="_blank" rel="noopener"><span class="preset-tp">TP-0179</span>같은 장면, 반경 그대로</a><a class="preset" href="playground/index.html#TP-0179-priority" target="_blank" rel="noopener"><span class="preset-tp">TP-0179</span>반경을 키우고 우선순위(자기 먼저)</a><a class="preset" href="playground/index.html#TP-0179-priority2" target="_blank" rel="noopener"><span class="preset-tp">TP-0179</span>반경을 키우고 우선순위(자기 나중)</a></div><p class="note">이 탭은 대시보드를 http로 열었을 때 돈다(<code>./scripts/open_dashboard.sh</code>). 파일(file://)로 열었다면 <a href="playground/index.html" target="_blank">새 창에서 열기</a>도 같은 이유로 동작하지 않는다.</p></div><div class="card sim-card"><iframe class="sim-frame" data-src="playground/index.html" title="travplan Playground"></iframe></div>
   </section>
 </main>
 <footer>travplan · P2 · 2.5D traversability planning for sidewalk delivery robots</footer>

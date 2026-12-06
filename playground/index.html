@@ -354,6 +354,24 @@ footer code { font: 12px var(--mono); }
         <p class="note">2D 보기의 '보행자' 도구로 지도 위를 끌면 그 방향·속도로 걷는 사람을 놓는다. 반경 0.55 m(로봇 크기 포함)에 닿으면 충돌이다.</p>
         <div class="bar"><button class="btn" id="spawnPeds">경로에 3명</button><button class="btn" id="clearPeds">모두 지우기</button></div>
       </section>
+      <section class="card">
+        <h2>다른 로봇 <em id="fleetNote">없음</em></h2>
+        <p class="note">같은 지형에 로봇을 더 놓는다(TP-0179). 1대째는 마주 오고, 2·3대째는 경로를 가로지르고, 4대째는 옆줄로 마주 온다. 각자 Guidance 경로를 MPPI로 따라가며 보행자와 서로를 피한다. 다른 로봇은 지도를 처음부터 안다. 두 로봇의 중심이 0.7 m 안이면 충돌이다.</p>
+        <div class="seg full" id="fleetN" role="group" aria-label="다른 로봇 수">
+          <button data-val="0">없음</button><button data-val="1">1대</button><button data-val="2">2대</button><button data-val="3">3대</button><button data-val="4">4대</button>
+        </div>
+        <div class="seg full" id="fleetPredict" role="group" aria-label="다른 로봇의 움직임 예측">
+          <button data-val="cv">등속 예측</button><button data-val="share">계획 공유</button>
+        </div>
+        <p class="note" id="fleetPredNote"></p>
+        <div class="seg full" id="fleetPriority" role="group" aria-label="우선순위(계획 공유에서만)" title="계획 공유에서만: 앞 순위 로봇의 계획만 믿고 뒤 순위는 등속으로 본다. 다른 로봇끼리는 1대째, 2대째 … 순이고, 자기 로봇을 맨 앞이나 맨 뒤에 둔다.">
+          <button data-val="0">우선순위 없음</button><button data-val="1">자기 로봇 먼저</button><button data-val="2">자기 로봇 나중</button>
+        </div>
+        <div class="toggles">
+          <label class="check" title="마주 오거나 가로지르는 로봇과 상대 속도 기준으로 같은 쪽(오른쪽)으로 비키는 MPPI 비용 항. LRCA(arXiv:2611.39744)의 '같은 쪽으로 비킨다'는 합의를 고정 규칙으로 단순화했다. 모든 로봇이 쓴다."><input type="checkbox" id="fleetSide"> 측방 규칙(LRCA식)</label>
+          <label class="check" title="켜면 다른 로봇도 보행자처럼 앞을 보는 1 s마다 반경을 0.15 m씩 키워 피한다(4 s 끝에서 0.6 m 더). 끄면(기본) 예측·공유한 위치에서 두 반경 합만 피한다."><input type="checkbox" id="fleetGrow"> 로봇 반경도 키우기</label>
+        </div>
+      </section>
     </aside>
   </div>
 

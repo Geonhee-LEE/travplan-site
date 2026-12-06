@@ -67,8 +67,11 @@ export function trackerControls(pose0, twist0, path, T, dt) {
 // lag > 0(TP-0135): 롤아웃이 하체 정책(GR00T 분리형 WBC)의 닫힌 루프를 안다 — 명령 c는 1차 지연(시정수 lag)으로
 // 몸체 twist가 되고, |c| < lagStand면 서기 정책이 0을 향한다. 그때 평균은 몸체 twist가 아니라 명령으로 낸다.
 // lag = 0이면 이전과 같다(비트 단위).
+// side > 0(TP-0179): robot 표시가 있는 장애물(다른 로봇)과 상대 속도 기준으로 같은 쪽(오른쪽)으로 비키게 하는 측방 규칙 항.
+// 장애물에 traj(계획 공유)가 있으면 등속 대신 그 위치로 예측한다. noGrow면 반경을 앞을 보는 시간에 따라 키우지 않는다(다른 로봇).
+// 셋 다 없으면 이전과 같다(비트 단위).
 export const MPPI_DEFAULT = {
-  K: 256, T: 40, dt: 0.1, lambda: 0.5, noise: [0.4, 0.25, 0.6], corr: 0.7, prior: 0.3, lag: 0, lagStand: 0,
+  K: 256, T: 40, dt: 0.1, lambda: 0.5, noise: [0.4, 0.25, 0.6], corr: 0.7, prior: 0.3, lag: 0, lagStand: 0, side: 0,
   w: { deviation: 2.0, progress: 4.0, trav: 6.0, risk: 3.0, attitude: 20.0 },
 };
 
@@ -100,7 +103,7 @@ export class MPPI {
   // req: { pose, twist, path, goal, map, peds } -> { u, nominal, samples, costs, info }
   control(req) {
     const t0 = performance.now();
-    const { K, T, dt, lambda, noise, corr, prior, w, lag, lagStand } = this.cfg;
+    const { K, T, dt, lambda, noise, corr, prior, w, lag, lagStand } = this.cfg, wSide = this.cfg.side || 0;
     const al = lag > 0 ? 1 - Math.exp(-dt / lag) : 1;
     const body = (c, up) => {                         // 명령 -> 이번 스텝의 몸체 twist
       if (!(lag > 0)) return clampAccel(c, up, dt);
@@ -117,7 +120,7 @@ export class MPPI {
     const need = K * T * 3;
     if (!this.buf || this.buf.V.length !== need || this.buf.S.length !== K) {
       this.buf = { V: new Float32Array(need), A: new Float32Array(need), P: new Float32Array(K * (T + 1) * 3), S: new Float32Array(K), r: new Float32Array(T),
-        terms: Object.fromEntries(["reference", "trav", "risk", "attitude", "control", "approach"].map((n) => [n, new Float32Array(K)])) };
+        terms: Object.fromEntries(["reference", "trav", "risk", "attitude", "control", "approach", "side"].map((n) => [n, new Float32Array(K)])) };
     }
     const { V, A, P, S, r, terms } = this.buf, a = corr, b = Math.sqrt(1 - a * a);
     for (let k = 0; k < K; k++) {
@@ -133,12 +136,13 @@ export class MPPI {
     }
 
     const m = [0, 0, 0, 0], peds = req.peds || [];
+    const sideOn = wSide > 0 && peds.some((p) => p.robot);
     const topk = Math.max(1, Math.ceil(0.2 * T));
     for (let k = 0; k < K; k++) {
       let x = req.pose[0], y = req.pose[1], yaw = req.pose[2], up = req.twist;
       const po = k * (T + 1) * 3; P[po] = x; P[po + 1] = y; P[po + 2] = yaw;
       let devSum = 0, travSum = 0, lethal = false, attSoft = 0, attHard = false, dynHard = false, appr = 0;
-      let smooth = 0, lat = 0, rev = 0, dmin = 0, jmin = 0;
+      let smooth = 0, lat = 0, rev = 0, dmin = 0, jmin = 0, sideSum = 0;
       for (let t = 0; t < T; t++) {
         const o = (k * T + t) * 3;
         const c = clampTwist([V[o], V[o + 1], V[o + 2]]), u = body(c, up), keep = lag > 0 ? c : u;
@@ -154,8 +158,21 @@ export class MPPI {
         travSum += m[0] * dt; if (m[0] >= TRAV.lethal) lethal = true;
         let dyn = 0;
         for (const p of peds) {
-          const tt = (t + 1) * dt, cx = p.x + p.vx * tt, cy = p.y + p.vy * tt, rad = p.r + 0.15 * tt;
+          const tt = (t + 1) * dt, q = p.traj ? p.traj[Math.min(t, p.traj.length - 1)] : null;
+          const cx = q ? q[0] : p.x + p.vx * tt, cy = q ? q[1] : p.y + p.vy * tt, rad = p.r + (p.noGrow ? 0 : 0.15 * tt);
           const c = clamp(1 - (Math.hypot(x - cx, y - cy) - rad) / 0.6, 0, 1); if (c > dyn) dyn = c;
+          if (sideOn && p.robot) {
+            // 측방 규칙: 상대 속도 v_rel = v_나 − v_상대 방향으로 앞에 있는 로봇이 v_rel의 왼쪽(나는 오른쪽으로 비킴)에
+            // 두 반경 합 + 0.3 m 넘게 있으면 0, 모자라면 모자란 비율 × 가까움(3 m에서 0)을 더한다. 두 로봇이 같은 값을 본다.
+            const qp = q ? (t > 0 ? p.traj[Math.min(t - 1, p.traj.length - 1)] : [p.x, p.y]) : null;
+            const pvx = q ? (q[0] - qp[0]) / dt : p.vx, pvy = q ? (q[1] - qp[1]) / dt : p.vy;
+            const cyw = Math.cos(yaw), syw = Math.sin(yaw), rvx = cyw * u[0] - syw * u[1] - pvx, rvy = syw * u[0] + cyw * u[1] - pvy;
+            const ex = cx - x, ey = cy - y, dd = Math.hypot(ex, ey), rs = Math.hypot(rvx, rvy);
+            if (dd < 3.0 && rs > 0.1 && ex * rvx + ey * rvy > 0) {
+              const left = (rvx * ey - rvy * ex) / rs, need = p.r + 0.3;
+              if (left < need) sideSum += Math.min(2, (need - left) / need) * (1 - dd / 3.0) * dt;
+            }
+          }
         }
         if (dyn >= 1) dynHard = true;
         r[t] = m[0] + 0.7 * m[1] + dyn;
@@ -181,6 +198,8 @@ export class MPPI {
       terms.control[k] = (smooth / Math.max(1, T - 1)) * dt + 0.3 * lat / T + 1.0 * rev / T;
       terms.approach[k] = 5.0 * appr;
       S[k] = terms.reference[k] + terms.trav[k] + terms.risk[k] + terms.attitude[k] + terms.control[k] + terms.approach[k];
+      terms.side[k] = wSide * sideSum;
+      if (sideOn) S[k] += terms.side[k];
     }
 
     let smin = Infinity, best = 0;
@@ -202,7 +221,7 @@ export class MPPI {
 
     const stride = Math.max(1, Math.floor(K / 64)), samples = [];
     for (let k = 0; k < K; k += stride) samples.push({ k: 0, s: S[k], P: P.slice(k * (T + 1) * 3, (k + 1) * (T + 1) * 3) });
-    const breakdown = {}; for (const [n, v] of Object.entries(terms)) breakdown[n] = v[best];
+    const breakdown = {}; for (const [n, v] of Object.entries(terms)) if (n !== "side" || sideOn) breakdown[n] = v[best];
     return {
       u: [Uout[0], Uout[1], Uout[2]], nominal, samples, T, smin, sbest: best, breakdown, ref,
       ms: performance.now() - t0,

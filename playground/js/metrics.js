@@ -42,7 +42,7 @@ export class EpisodeMeter {
     for (let i = 1; i < xy.length; i++) len += Math.hypot(xy[i][0] - xy[i - 1][0], xy[i][1] - xy[i - 1][1]);
     const plan = this.plan.length ? this.plan : [0];
     const sc = o.scenario + (DIFFICULTY[o.scenario] && o.level > 0 ? `@L${o.level}` : "")
-      + ((world.pedsInit || []).length ? "+ped" : "") + (tags.edited ? "+edit" : "");
+      + ((world.pedsInit || []).length ? "+ped" : "") + (world.fleet ? `+robots${world.fleet.robots.length}` : "") + (tags.edited ? "+edit" : "");
     return {
       planner: `${o.planner}+${o.controller}`, scenario: sc, seed: o.seed,
       success: world.status === "reached" ? "True" : "False",

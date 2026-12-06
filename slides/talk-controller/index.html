@@ -262,11 +262,11 @@ section.t.divider h2 { font-size:80px; }
 <div class="card or"><span class="tag or">2 · E.2–E.10</span><h3>학습 동역학·적응</h3><p>rollout 모델, 잔차, 선형 대 GP</p><p class="muted">MPPI가 rollout하는 모델을 바꾼다</p></div>
 <div class="card or"><span class="tag or">3 · C.1–C.4</span><h3>안전 필터</h3><p>비용 통합형, CBF, 보정, 샘플 감시</p><p class="muted">비용에 넣나, 뒤에서 거르나</p></div>
 <div class="card bl"><span class="tag bl">4 · F.1–F.8</span><h3>하위 제어·4족 RL</h3><p>커리큘럼, DreamWaQ 구현 점검</p><p class="muted">정책이 아니라 학습 절차를 가져온다</p></div>
-<div class="card bl"><span class="tag bl">5 · E.16</span><h3>최근 연구 비교</h3><p>공통점, 차이점, 시도 순서</p><p class="muted">2025–2026 연구 15편 + 새 연구 5편</p></div>
+<div class="card bl"><span class="tag bl">5 · E.16</span><h3>최근 연구 비교</h3><p>공통점, 차이점, 시도 순서</p><p class="muted">2025–2026 연구 15편 + 새 연구 5편 + 보행자·로봇 회피 3편</p></div>
 <div class="card gr"><span class="tag gr">6 · 작업 기록</span><h3>travplan에서 잰 것</h3><p>plant 지연, NMPC, 보행자, 멈춤</p><p class="muted">TP-0128–0165에서 잰 것</p></div>
 </div>
 <p class="take"><b>travplan:</b> 남의 연구는 "어느 자리에 들어오나"로 읽고, 우리 결과는 TP 번호와 함께 읽는다.</p>
-<aside>여섯 부분으로 나눴습니다. 1–4는 리서치 문서의 탭 순서이고, 5는 2025–2026년 연구를 한 표로 비교한 절이고, 끝에 2026년 10월 말 이후의 새 연구 다섯 편을 덧붙였습니다. 6은 이 저장소에서 실제로 돌려 본 결과입니다. 각 연구는 travplan Controller의 어느 자리에 들어오는지를 중심으로 살펴봅니다.</aside>
+<aside>여섯 부분으로 나눴습니다. 1–4는 리서치 문서의 탭 순서이고, 5는 2025–2026년 연구를 한 표로 비교한 절이고, 끝에 2026년 10월 말 이후의 새 연구 다섯 편과 보행자·로봇 회피 연구 세 편, Playground 멀티로봇 결과를 덧붙였습니다. 6은 이 저장소에서 실제로 돌려 본 결과입니다. 각 연구는 travplan Controller의 어느 자리에 들어오는지를 중심으로 살펴봅니다.</aside>
 </section>
 <section id="role" class="t">
 <div class="head"><p class="kicker">Controller의 일</p><h2>Controller는 경로를 받아 body twist를 낸다</h2></div>
@@ -963,6 +963,88 @@ section.t.divider h2 { font-size:80px; }
 <p class="take"><b>travplan:</b> 지금 바꿀 것은 없다. plant 조건의 배포 Controller는 그대로 mppi_plant_lag다.</p>
 <aside>Controller 쪽 새 연구에서 가져올 것을 네 줄로 정리했습니다. 다섯 편 모두 실물 결과가 없어서 지금 바로 바꿀 것은 없습니다. 대신 언제 이 연구를 다시 볼지를 표의 마지막 열에 적었습니다. Orin으로 옮겨 샘플을 줄일 때는 Laguerre basis를, MPPI 설정을 바꿀 때는 온도와 샘플 수를 함께, 폴백과 안전 필터를 손볼 때는 나머지 둘을 봅니다. plant 조건의 배포 Controller는 그대로 mppi_plant_lag입니다.</aside>
 </section>
+<section id="div-crowd" class="t dark divider">
+<p class="kicker">5c · 보행자·로봇 회피 · 2026-10–12 · C.5 · B.19</p>
+<h2>여유는 예측이 맞는다는 가정이 아니라,<br>예측이 실제로 틀린 양으로 잡는다</h2>
+<p class="lead">AECP, 도달-회피 가치 함수, CERT-Replan, 그리고 MPPI에 다른 로봇을 넣은 Playground 실측</p>
+<aside>이번 장은 사람과 다른 로봇을 피하는 쪽입니다. 새 연구 세 편은 같은 문제를 서로 다른 자리에서 풉니다. 예측이 틀리는 만큼의 여유를 어떤 모양으로 둘지, 예측 horizon이 끝난 뒤에도 안전하려면 horizon 끝에 무엇을 요구할지, 그리고 지금 계획을 언제 버릴지입니다. 세 편 모두 여유를 예측이 맞는다는 가정이 아니라 실제로 틀린 양으로 잡습니다. travplan의 MPPI는 보행자 반경을 시간에 따라 고정 속도로 키우는데, 바로 그 자리입니다. 마지막에 MPPI에 다른 로봇을 넣어 잰 결과를 Controller 관점에서 덧붙입니다. 미리 말씀드리면, 팀 전체의 도달을 올린 것은 계획 공유 하나였지만 여유가 작아졌고, 보행자용 반경을 다른 로봇에도 씌우면 여유는 커지지만 교착이 늘었습니다.</aside>
+</section>
+<section id="crowd-aecp" class="t">
+<div class="head"><p class="kicker">C.5 · AECP</p><h2>보행자 예측 오차에는 방향이 있어서, 원보다 타원이 좁고 더 많이 덮는다</h2></div>
+<div class="cols">
+<div class="stack">
+<div class="card or"><span class="tag or">방법</span><p>보행자·스텝마다 지난 예측 잔차의 방향으로 타원 모양을 잡고, 크기는 DtACI(온라인 conformal)로 보정한다. 그 안을 지나는 위험의 에피소드 CVaR가 PPO-Lagrangian의 페널티 크기를 조절한다</p></div>
+<div class="card bl"><span class="tag bl">travplan의 지금</span><p>등속 예측 + 반경을 1 s마다 0.15 m씩 키우는 원(<code>sigma_growth</code>). 방향이 없고 실제 오차를 보지 않는다</p></div>
+</div>
+<table>
+<tr><th>분포 밖 세 조건</th><th>값</th></tr>
+<tr><td>기준 방법 대비 성공률</td><td class="good">+5.68–7.44 %p</td></tr>
+<tr><td>기준 방법 대비 충돌률</td><td class="good">−5.44–6.64 %p</td></tr>
+<tr><td>원으로만 바꾼 같은 방법 대비 성공률</td><td>+5.36 · 4.16 · 0.96 %p</td></tr>
+<tr><td>평균 불확실 면적</td><td>0.885 → 0.352 m²</td></tr>
+<tr><td>교차 흐름 1스텝 실제 포함률(목표 90 %)</td><td>76.72 → 81.37 %</td></tr>
+</table>
+</div>
+<p class="take"><b>travplan:</b> 원으로 덮으면 옆을 넓게 막아 좁은 보도의 틈을 없앤다. 먼저 반응형 보행자 장면에서 등속 예측의 잔차를 방향별로 기록한다.</p>
+<div class="foot" data-foot><p>[R6] Risk-Sensitive Crowd Navigation with Adaptive Ellipsoidal Conformal Prediction, arXiv:2610.07474, 2026-10 (UIUC) · 실물 Mecanum 1대, CPU 추론, 미세 조정 없음</p></div>
+<aside>AECP는 보행자 궤적 예측이 틀리는 양을 원이 아니라 타원으로 잡습니다. 사람은 걷는 방향으로 더 틀리고 옆으로는 덜 틀리기 때문입니다. 크기는 온라인 conformal 보정으로 맞추므로, 사람의 움직임 분포가 바뀌면 같이 바뀝니다. 학습 정책은 RL이지만, 핵심은 여유의 모양입니다. 모양만 원으로 바꾼 같은 방법과 견줘도 성공률이 올랐고, 불확실 면적은 60 % 줄면서 실제로 덮는 비율은 오히려 올랐습니다. 다만 목표 90 %에는 못 미쳤습니다. travplan의 MPPI는 보행자 반경을 1초마다 0.15 m씩 키우는 원으로 피합니다. 방향도 없고 실제 오차도 보지 않습니다. 좁은 보도에서는 원이 옆을 넓게 막아 지나갈 틈을 없앨 수 있습니다. 먼저 반응형 보행자 장면에서 실제 잔차를 방향별로 기록하는 것이 첫 단계입니다.</aside>
+</section>
+<section id="crowd-brat" class="t">
+<div class="head"><p class="kicker">C.5 · 도달-회피 가치 함수</p><h2>horizon 안에서만 안전하면 horizon이 끝난 뒤 피할 수 없는 곳에 들어간다</h2></div>
+<figure><img src="../../assets/thumbs/20a3be803da2.webp" style="height:220px"><figcaption>도달-회피 CBVF (Fig. 1): horizon 안 예측으로 안전을 재고, horizon 끝에 최악 안전 집합을 요구한다 — 출처 [R7]</figcaption></figure>
+<div class="cols">
+<table>
+<tr><th>충돌률, 1,000회씩</th><th>1명</th><th>5명</th><th>10명</th></tr>
+<tr><td>BRAT(제안, 예측 입자)</td><td class="good">0.2 %</td><td class="good">1.5 %</td><td class="good">5.4 %</td></tr>
+<tr><td>BRT(horizon 안만)</td><td>0.4 %</td><td>3.0 %</td><td>5.5 %</td></tr>
+<tr><td>CC-MPC</td><td class="bad">6.8 %</td><td class="bad">15.3 %</td><td class="bad">22.2 %</td></tr>
+</table>
+<div class="card gy"><p>CC-MPC는 MPPI 2회 × 64 샘플로 풀었다. travplan MPPI(256–768 샘플)와 크기가 달라 MPPI 일반의 약점으로 읽지 않는다. 10명일 때 BRT와 차이가 거의 없다</p></div>
+</div>
+<p class="take"><b>travplan:</b> MPPI도 horizon 4 s 안만 본다. horizon 끝에 "최악이어도 멈출 수 있나"(제동 거리 대 거리)를 hard 항으로 두는 것이 가장 작은 판이다.</p>
+<div class="foot" data-foot><p>[R7] Prediction-Conditioned Reach-Avoid Control Barrier Value Functions, arXiv:2612.03432, 2026-12 (UMD·Stanford·UCLA) · 시뮬뿐, 10명 한 스텝 약 34 ms(RTX 4090)</p></div>
+<aside>예측을 쓰는 계획은 horizon 안에서는 효율적이지만, horizon이 끝난 뒤에는 피할 수 없는 상태로 들어갈 수 있습니다. 반대로 최악을 가정하는 도달 가능성은 너무 조심합니다. 이 연구는 둘을 잇습니다. horizon 안에서는 예측된 움직임을 피하고, horizon이 끝나기 전에 최악의 경우에도 안전한 곳에 들어가 있으라고 요구합니다. 이 값을 안전 필터의 barrier로 씁니다. 사람이 열 명이어도 CC-MPC보다 충돌이 훨씬 적었습니다. 다만 해석에는 두 가지를 조심해야 합니다. CC-MPC를 샘플 64개짜리 MPPI로 풀어 travplan MPPI보다 훨씬 작고, 열 명에서는 horizon 안만 보는 방법과 차이가 거의 없습니다. travplan의 MPPI도 horizon 4초 안만 봅니다. 가장 작은 판은 horizon 끝 상태에서 사람이 최악으로 움직여도 멈출 수 있는지를 hard 항으로 두는 것입니다. 아직 시도하지 않았습니다.</aside>
+</section>
+<section id="crowd-cert" class="t">
+<div class="head"><p class="kicker">C.5 · CERT-Replan</p><h2>같은 계획을 매 스텝 고치지 말고, 계획을 바꿀 시점을 잰다</h2></div>
+<div class="cols">
+<figure><img src="../../assets/thumbs/03db64e3c488.webp" style="height:220px"><figcaption>CERT-Replan (Fig. 1): horizon 위험이 인증을 깨면 재계획을 일으킨다 — 출처 [R8]</figcaption></figure>
+<table>
+<tr><th>결과</th><th>필터만</th><th>CERT-Replan</th></tr>
+<tr><td>비정상 통로 충돌(100회)</td><td>12 %</td><td class="good">2 %</td></tr>
+<tr><td>밀집 군중 성공(30개)</td><td>96 %</td><td>97 %</td></tr>
+<tr><td>실물 ROSbot 성공(10회)</td><td>60 %</td><td class="good">90 %</td></tr>
+<tr><td>재계획 횟수(주기 재계획과)</td><td colspan="2">38.5 대 39.1: 횟수가 아니라 시점</td></tr>
+</table>
+</div>
+<p class="take"><b>travplan:</b> 계획 방식을 바꾸는 자리는 Guidance 폴백이고, 지금 조건은 치명 비율뿐이다. 보행자 위험 CVaR를 트리거에 더하고, 같은 횟수의 주기 재계획과 짝 비교한다.</p>
+<div class="foot" data-foot><p>[R8] Adaptive Risk-Certified Event-Triggered Replanning for Dynamic Navigation, arXiv:2610.09302, 2026-10 (University of Houston) · 실물은 장애물을 가상으로 주입 · 계산 시간(Jackal 탑재 컴퓨터, Ryzen 9 + RTX 4000 Ada): 필터 38.6 ms, 감시 38.8 ms, 재계획 262.0 ms</p></div>
+<aside>CERT-Replan은 안전 필터가 다음 명령 하나만 지키는 데서 한 걸음 더 갑니다. 지금 계획 전체의 위험을 보정한 예측 오차로 재고, 예산을 넘으면 같은 계획을 계속 고치는 대신 다른 방식, 예를 들어 다른 속도나 다른 통로로 바꿉니다. 예측 오차가 도중에 커지는 통로 실험에서 충돌이 12 %에서 2 %로 줄었습니다. 주기마다 재계획하는 비교군과 재계획 횟수가 같았으므로, 이득은 횟수가 아니라 시점에서 나왔습니다. 반대로 고를 다른 길이 없는 밀집 군중에서는 필터만 쓴 것과 거의 같았습니다. travplan에서 계획 방식을 바꾸는 자리는 Guidance 폴백입니다. 지금은 치명 비율만 보는데, 여기에 보행자 위험을 더할 수 있습니다. 그렇게 한다면 같은 횟수의 주기 재계획과 짝 비교해야 합니다.</aside>
+</section>
+<section id="crowd-fleet" class="t">
+<div class="head"><p class="kicker">B.19 · Playground 멀티로봇 (TP-0179) · Controller 관점</p><h2>다른 로봇은 공유한 계획으로 피하고, 반경은 도달과 여유를 맞바꾼다</h2></div>
+<table>
+<tr><th>정할 것</th><th>Playground 구현(control.js, fleet.js)</th><th>조합마다 480회, 2층 판정</th></tr>
+<tr><td>상대 예측</td><td>등속 / 직전 주기 MPPI 공칭 궤적 공유(0.1 s 늦음)</td><td class="good">공유: 자기 도달 422 → 474, 팀 361 → 408</td></tr>
+<tr><td>반경 키우기</td><td>보행자처럼 앞을 보는 1 s마다 0.15 m(rg=1) / 두 반경 합 그대로(기본)</td><td>키우면 교착 5 → 44, 여유 &lt; 0.2 m는 201 → 60</td></tr>
+<tr><td>우선순위(공유에서)</td><td>앞 순위의 계획만 믿고 뒤 순위는 등속으로 본다</td><td>키웠을 때만 효과(411 → 453), 그대로면 잡음 안</td></tr>
+<tr><td>측방 규칙(LRCA식)</td><td>상대 속도 기준 왼쪽에 두 반경 + 0.3 m 미만이면 cost(3 m 안, 가중 4)</td><td class="bad">자기 로봇은 잡음 안, 공유와 함께면 팀 −16</td></tr>
+</table>
+<p class="take"><b>travplan:</b> 키우는 반경 대신 고정 여유가 다음 시도다. 다른 로봇이 없으면 이전과 비트 단위로 같다.</p>
+<aside>Controller 쪽에서 보면, MPPI에 다른 로봇을 넣을 때 정할 것이 넷입니다. 상대를 어떻게 예측할지, 그 예측에 불확실성 반경을 씌울지, 서로 계획을 믿을 때 누가 먼저인지, 그리고 비키는 쪽을 맞출지입니다. 계획을 공유하고 반경을 그대로 두면 자기 로봇과 팀 모두 도달이 가장 많았습니다. 대신 로봇끼리 0.2 m 안쪽으로 스치는 일이 잦았습니다. 공유한 계획 위에 보행자처럼 반경을 키우면 여유는 커지지만, 4초 끝에서 피할 반경이 1.3 m가 되어 마주 오던 두 로봇이 서로 피하다 멈추는 일이 늘었습니다. 우선순위는 그 교착만 풀었습니다. 측방 규칙은 LRCA를 약한 cost로 본뜬 것인데, 자기 로봇에는 잡음 안이고 팀에는 해로웠습니다. 도달과 여유를 함께 지키려면, 시간에 따라 커지는 반경 대신 고정된 여유를 두는 판을 다음에 재 볼 생각입니다.</aside>
+</section>
+<section id="crowd-take" class="t">
+<div class="head"><p class="kicker">C.5 · B.19 · 가져올 것</p><h2>보행자 여유는 실제 오차로 보정하고, horizon 끝과 재계획 시점을 따로 본다</h2></div>
+<table>
+<tr><th>아이디어</th><th>출처</th><th>travplan 자리</th><th>먼저 할 일</th></tr>
+<tr><td>방향 있는 여유(타원) + conformal 크기</td><td>AECP [R6]</td><td><code>DynamicObstacles</code> 반경</td><td>반응형 보행자의 예측 잔차를 방향별로 기록</td></tr>
+<tr><td>horizon 끝 "멈출 수 있나" 조건</td><td>도달-회피 [R7]</td><td>MPPI 끝 cost(hard)</td><td>보행자 5명 장면(TP-0154)의 충돌 8건에 적용</td></tr>
+<tr><td>horizon 위험으로 재계획 시점</td><td>CERT-Replan [R8]</td><td><code>planner_df</code> 폴백 트리거</td><td>주기 재계획과 같은 횟수로 짝 비교</td></tr>
+<tr><td>로봇끼리는 계획 공유 + 고정 여유</td><td>Playground TP-0179</td><td>멀티로봇 벤치마크(아직 없음)</td><td>고정 여유를 재고 Python 시뮬로 옮긴다</td></tr>
+</table>
+<p class="take"><b>travplan:</b> 지금 바꿀 기본값은 없다. 보행자 장면은 2층(짝 비교) 판정이고, 치명 실패나 충돌이 하나라도 늘면 채택하지 않는다.</p>
+<aside>가져올 것을 네 줄로 정리했습니다. 세 연구는 모두 보행자 장면에 바로 걸리는데, 각각 먼저 할 일이 있습니다. AECP는 실제 잔차를 기록하는 것, 도달-회피는 충돌이 났던 장면에 horizon 끝 조건을 넣어 보는 것, CERT는 같은 횟수의 주기 재계획과 짝 비교하는 것입니다. 로봇끼리는 Playground에서 계획을 공유하는 것이 도달에 가장 나았지만 여유가 작았습니다. 고정 여유를 재는 것이 다음입니다. Python 벤치마크에는 아직 다른 로봇이 없고, 옮긴다면 팀 도달로 판정해야 합니다. 지금 바꿀 기본값은 없고, 보행자 장면은 짝 비교로 판정하며 충돌이 하나라도 늘면 채택하지 않습니다.</aside>
+</section>
 <section id="div-log" class="t dark divider">
 <p class="kicker">6 · travplan 작업 기록</p>
 <h2>rollout이 plant를 알게 하자<br>치명이 줄었다</h2>
@@ -1066,6 +1148,18 @@ section.t.divider h2 { font-size:80px; }
 </div>
 <p class="small muted">본문과 수치: docs/research-controller.md E.1, C.4, E.16 · 참고문헌 표 D.6, D.7</p>
 <aside>새 연구 다섯 편의 출처입니다. SS-MPPI는 L4DC 2027 투고이고, 나머지는 프리프린트입니다. 수치는 원문의 본문과 표에서 대조해 리서치 문서에 적은 것만 썼습니다.</aside>
+</section>
+<section id="refs-crowd" class="t">
+<div class="head"><p class="kicker">참고문헌 · 보행자·로봇 회피</p><h2>보행자·로봇 회피 (2026-10–12)</h2></div>
+<div class="stack">
+<p class="small">[R6] Risk-Sensitive Crowd Navigation with Adaptive Ellipsoidal Conformal Prediction (AECP), arXiv:2610.07474, 2026-10</p>
+<p class="small">[R7] Prediction-Conditioned Reach-Avoid Control Barrier Value Functions, arXiv:2612.03432, 2026-12</p>
+<p class="small">[R8] Adaptive Risk-Certified Event-Triggered Replanning for Dynamic Navigation (CERT-Replan), arXiv:2610.09302, 2026-10</p>
+<p class="small">표에만: SI-MPPI(GitHub IhabMohamed/SI-MPPI, 논문·코드 공개 예정), FloCOS(arXiv:2611.15488)</p>
+<p class="small">Playground 멀티로봇: LRCA(arXiv:2611.39744)를 본뜬 측방 규칙 · 재현 scripts/playground_fleet_batch.mjs</p>
+</div>
+<p class="small muted">본문과 수치: docs/research-controller.md C.5, E.16 · docs/research-planner.md B.19, B.15.8 · 참고문헌 표 D.7, D.5e</p>
+<aside>보행자와 로봇 회피 쪽 출처입니다. 세 편 모두 프리프린트이고, 수치는 원문의 본문과 표에서 대조한 것만 썼습니다. 표에만 넣은 두 건은 저장소 설명과 초록 기준입니다.</aside>
 </section>
 </div></div>
 <div id="notes"><b>발표자 노트</b><div id="notes-body"></div></div>

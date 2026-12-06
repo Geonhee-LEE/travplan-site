@@ -236,6 +236,7 @@ export class Map2D {
       const [u, v] = P([p.x + p.vx * 0.8, p.y + p.vy * 0.8]);
       ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(u, v); ctx.strokeStyle = "#ff8fb8"; ctx.lineWidth = 2; ctx.stroke();
     }
+    this.fleet(world);
     this.goal(world, css);
     this.robot(world, css);
     if (view.drag) { const [a, b] = P(view.drag.from), [u, v] = P(view.drag.to); ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(u, v); ctx.strokeStyle = "#ff8fb8"; ctx.lineWidth = 2; ctx.stroke(); }
@@ -250,6 +251,32 @@ export class Map2D {
     for (let y = 0; y <= L.Hm + 1e-6; y += 2) { const [a, b] = this.toScreen(0, y); ctx.fillText(`${y}`, a - 5, b); }
     ctx.textAlign = "left"; ctx.textBaseline = "bottom";
     const [a, b] = this.toScreen(L.Wm, 0); ctx.fillText("m", a + 6, b + 16);
+  }
+
+  // 다른 로봇(TP-0179): 지나온 길(옅게), 지금 계획(공칭 궤적), 목표 고리, 몸체와 번호. 실패한 로봇에는 X.
+  fleet(world) {
+    if (!world.fleet) return;
+    const { ctx } = this, s = this.L.s, P = (p) => this.toScreen(p[0], p[1]);
+    const line = (pts, color, w) => { if (!pts || pts.length < 2) return; ctx.beginPath(); pts.forEach((p, i) => { const [a, b] = P(p); i ? ctx.lineTo(a, b) : ctx.moveTo(a, b); }); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.stroke(); };
+    for (const r of world.fleet.robots) {
+      line(r.trail, r.color + "88", 1.5);
+      if (r.status === "running") line(r.nominal, r.color, 2.2);
+      const [ga, gb] = P(r.goal);
+      ctx.beginPath(); ctx.arc(ga, gb, 0.2 * s, 0, 7); ctx.setLineDash([3, 3]); ctx.strokeStyle = r.color; ctx.lineWidth = 1.5; ctx.stroke(); ctx.setLineDash([]);
+      const [a, b] = P(r.pose);
+      ctx.save(); ctx.translate(a, b); ctx.rotate(-r.pose[2]);
+      ctx.fillStyle = "rgba(10,14,16,0.85)"; ctx.strokeStyle = r.color; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(-0.35 * s, -0.25 * s, 0.7 * s, 0.5 * s, 4); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0.35 * s - 2, 0); ctx.lineTo(0.35 * s - 9, -4); ctx.lineTo(0.35 * s - 9, 4); ctx.closePath(); ctx.fillStyle = r.color; ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = r.color; ctx.font = "bold 11px 'JetBrains Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(String(r.i + 1), a, b);
+      if (r.status === "waiting") { ctx.beginPath(); ctx.arc(a, b, 0.42 * s, 0, 7); ctx.setLineDash([2, 4]); ctx.strokeStyle = r.color; ctx.lineWidth = 1; ctx.stroke(); ctx.setLineDash([]); }
+      if (r.status === "failed") {
+        ctx.strokeStyle = "#ef5b5b"; ctx.lineWidth = 3; const d = 0.3 * s;
+        ctx.beginPath(); ctx.moveTo(a - d, b - d); ctx.lineTo(a + d, b + d); ctx.moveTo(a + d, b - d); ctx.lineTo(a - d, b + d); ctx.stroke();
+      }
+    }
   }
 
   goal(world, css) {

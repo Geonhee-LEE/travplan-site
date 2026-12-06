@@ -7,6 +7,7 @@ import { Map2D, LAYERS } from "./render2d.js";
 import { chassisFeasibility } from "./chassis.js";
 import { Map3D } from "./render3d.js";
 import { ROBOTS } from "./robots.js";
+import { FLEET_PREDICT } from "./fleet.js";
 import { PRESETS, GROUPS } from "./presets.js";
 import { PUBLIC_BASE, baseState, canon, diff, isModified, parse, serialize, buildWorld, applyEdit, presetById, RUN_KEYS } from "./state.js";
 import { EpisodeMeter, toCsv } from "./metrics.js";
@@ -152,6 +153,12 @@ const syncPer = segment("perception", opts.perception, (v) => { opts.perception 
 const syncPl = segment("planner", opts.planner, (v) => { opts.planner = v; restart(); });
 const setGS = slider("genSteps", (v) => `${v}스텝`, (v) => { opts.genSteps = v; restart(); });
 const syncCo = segment("controller", opts.controller, (v) => { opts.controller = v; restart(); });
+// 다른 로봇(TP-0179): 배치가 출발 시각에 맞춰져 있어 바꾸면 처음부터 다시 달린다.
+const syncFleetN = segment("fleetN", String(opts.fleetN || 0), (v) => { opts.fleetN = +v; restart(); });
+const syncFleetPred = segment("fleetPredict", opts.fleetPredict || "cv", (v) => { opts.fleetPredict = v; restart(); });
+const syncFleetPri = segment("fleetPriority", String(+opts.fleetPriority || 0), (v) => { opts.fleetPriority = +v; restart(); });
+$("fleetSide").addEventListener("change", () => { opts.fleetSide = $("fleetSide").checked; restart(); });
+$("fleetGrow").addEventListener("change", () => { opts.fleetGrow = $("fleetGrow").checked; restart(); });
 $("layerSel").addEventListener("change", (e) => { setLayer(e.target.value); });
 function setLayer(v) {
   view.layer = v; $("layerSel").value = v; uiKey = "";
@@ -263,6 +270,12 @@ function syncPanel() {
   $("stereo").checked = !!opts.stereo; $("stereo").disabled = opts.perception !== "l1lite";
   $("depthPrior").disabled = !occl || !opts.shadowCeiling;
   $("evidence").disabled = !occl || !opts.shadowCeiling || !opts.depthPrior;
+  syncFleetN(String(opts.fleetN || 0)); syncFleetPred(opts.fleetPredict || "cv");
+  syncFleetPri(String(+opts.fleetPriority || 0)); $("fleetSide").checked = !!opts.fleetSide;
+  $("fleetPriority").querySelectorAll("button").forEach((b) => { b.disabled = !opts.fleetN || opts.fleetPredict !== "share"; });
+  $("fleetSide").disabled = !opts.fleetN;
+  $("fleetGrow").checked = !!opts.fleetGrow; $("fleetGrow").disabled = !opts.fleetN;
+  $("fleetPredNote").textContent = FLEET_PREDICT[opts.fleetPredict || "cv"].note;
   setK(opts.mppi.K); setT(opts.mppi.T); setL(opts.mppi.lambda); setN(opts.mppi.noise[0] / 0.4);
   setWT(opts.mppi.w.trav); setWR(opts.mppi.w.risk); setWA(opts.mppi.w.attitude);
 }
@@ -487,13 +500,19 @@ function telemetry() {
     world.wbc ? `<span title="GR00T 분리형 WBC: 하체 정책이 받은 navigate_cmd(vx·vy·ωz). 크기가 0.05보다 작으면 서기 정책으로 선다(TP-0135)">WBC <b>${world.wbc.standing ? "서기" : "걷기"}</b>${world.wbc.cmd ? ` · 명령 <b>${world.wbc.cmd.map((v) => v.toFixed(2)).join(" ")}</b>` : ""}</span>` : "",
     world.R?.feet ? `<span class="${world.footFaults ? "warn" : ""}" title="발이 디딘 횟수와 나쁜 디딤(경사 30° 초과 또는 턱 한계 초과 칸). 실패 판정에는 쓰지 않는다(TP-0135)">발 디딤 <b>${world.footCount}</b> · 나쁜 디딤 <b>${world.footFaults}</b></span>` : "",
     world.peds.length ? `<span class="${clear < 0.3 ? "warn" : ""}">보행자 여유 <b>${Number.isFinite(clear) ? clear.toFixed(2) + " m" : "-"}</b></span>` : "",
+    world.fleet ? (() => {
+      const f = world.fleet, s = f.summary(), mc = f.minClear;
+      return `<span class="${f.collisions ? "bad" : Number.isFinite(mc) && mc < 0.2 ? "warn" : ""}" title="로봇 쌍(자기 로봇 포함)의 최소 여유(중심 거리 − 0.7 m)와 로봇끼리 부딪힌 쌍 수(TP-0179)">로봇 간 여유 <b>${Number.isFinite(mc) ? mc.toFixed(2) + " m" : "-"}</b>${f.collisions ? ` · 충돌 <b>${f.collisions}</b>` : ""}</span>`
+        + `<span title="다른 로봇: 목표 도달 / 실패 / 대수">다른 로봇 도달 <b>${s.reached}/${s.n}</b>${s.failed ? ` · 실패 <b>${s.failed}</b>` : ""}</span>`;
+    })() : "",
     `<span>지도 <b>${world.ms.map.toFixed(0)}</b> · 계획 <b>${world.ms.plan.toFixed(0)}</b> · 제어 <b>${world.ms.ctrl.toFixed(0)} ms</b></span>`,
     !paused && world.status === "running" ? `<span class="${rt.factor < 0.9 * speed ? "warn" : ""}">실시간 <b>×${rt.factor.toFixed(2)}</b></span>` : "",
   ].join("");
   $("pedCount").textContent = `${world.peds.length}명`;
+  $("fleetNote").textContent = world.fleet ? `${world.fleet.robots.length}대${world.fleet.dropped ? `(${world.fleet.dropped}대는 놓을 곳이 없어 뺐다)` : ""} · ${FLEET_PREDICT[opts.fleetPredict || "cv"].label}${+opts.fleetPriority && opts.fleetPredict === "share" ? (+opts.fleetPriority === 2 ? " · 우선순위(자기 나중)" : " · 우선순위(자기 먼저)") : ""}${opts.fleetSide ? " · 측방 규칙" : ""}${opts.fleetGrow ? " · 반경 키움" : ""}` : "없음";
 }
 
-const TERM_LABEL = { reference: "경로", trav: "지형", risk: "위험 CVaR", attitude: "자세", control: "제어", approach: "목표 접근" };
+const TERM_LABEL = { reference: "경로", trav: "지형", risk: "위험 CVaR", attitude: "자세", control: "제어", approach: "목표 접근", side: "측방 규칙" };
 function bars() {
   const c = world.ctrl;
   if (opts.controller === "learned" || opts.controller === "blind") {
@@ -550,7 +569,7 @@ function banner() {
         + (opts.perception === "occlusion" || opts.perception === "l1lite" ? `${opts.shadowCeiling ? " +상한" : ""}${opts.shadowCeiling && opts.depthPrior ? " +prior" : ""}` : "")
         + (opts.perception === "l1lite" && opts.stereo ? " +스테레오" : "")
         + (opts.unknownNear ? ` +미관측 ${opts.unknownNear} m` : ""),
-      stack: `${opts.planner}+${opts.controller}`, mppi: mppiText(runStart.o), ok: world.status === "reached", res: world.status === "reached" ? "도달" : world.failure,
+      stack: `${opts.planner}+${opts.controller}` + (world.fleet ? ` · 로봇 ${world.fleet.robots.length}대 ${opts.fleetPredict === "share" ? "공유" : "등속"}${+opts.fleetPriority && opts.fleetPredict === "share" ? (+opts.fleetPriority === 2 ? "+우선(나중)" : "+우선(먼저)") : ""}${opts.fleetSide ? "+측방" : ""}${opts.fleetGrow ? "+키움" : ""}` : ""), mppi: mppiText(runStart.o), ok: world.status === "reached", res: world.status === "reached" ? "도달" : world.failure,
       t: world.t, pitch: world.stats.maxPitch, cost: world.stats.gtCostSum / Math.max(1, world.stats.steps),
     });
     runLog.length = Math.min(runLog.length, 10);

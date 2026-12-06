@@ -8,6 +8,7 @@ import { ElevationMap, bodyFrame } from "./perception.js";
 import { applyRobot, gaitOffset, wbcTrack, footTouchdowns } from "./robots.js";
 import { MPPI, trackCommand, clampAccel, clampTwist, stepPose, sampleMap, attitude } from "./control.js";
 import { policyFor, predict, straightPath } from "./policy.js";
+import { Fleet, FLEET } from "./fleet.js";
 
 export const SIM = { dt: 0.1, rollLimit: 0.30, pitchLimit: 0.35, goalTol: 0.3, maxTime: 60, replanEvery: 10, noise: 0.01, pedRadius: 0.55 };
 
@@ -85,9 +86,11 @@ export class World {
     this.stats = { len: 0, maxPitch: 0, maxRoll: 0, gtCostSum: 0, minClear: Infinity, steps: 0, errSum: 0, errN: 0, falseMax: 0 };
     this.ms = { map: 0, plan: 0, ctrl: 0 };
     this.plan = null; this.ctrl = null;
-    this.planMem = { seed: o.seed * 7919 + 13 };          // 상태를 갖는 Planner(MPOT의 입자·난수, TP-0136)
+    // rngOffset(배치 전용, TP-0179): Python --rng-offset처럼 지형·센서는 두고 Planner·MPPI 난수만 바꾼다. 0이면 이전과 같다.
+    this.planMem = { seed: o.seed * 7919 + 13 + (o.rngOffset || 0) };          // 상태를 갖는 Planner(MPOT의 입자·난수, TP-0136)
     this.peds = (this.pedsInit || []).map((p) => ({ ...p }));
-    this.mppi = new MPPI(o.mppi, o.seed);
+    this.mppi = new MPPI(o.mppi, o.seed + (o.rngOffset || 0));
+    this.fleet = o.fleetN > 0 ? new Fleet(this) : null;   // 다른 로봇들(TP-0179). 배치는 GT 경로로 정해서 목표를 옮기면 다시 만든다.
     this.blindPath = straightPath([x, y], this.goal, g.res);   // 지도 없는 대조군이 받는 전부(TP-0129)
     this.observe();
     this.replan();
@@ -99,6 +102,7 @@ export class World {
     if (m[0] >= TRAV.lethal) return "치명 셀 위에는 목표를 둘 수 없다";
     this.goal = [x, y];
     this.blindPath = straightPath(this.terrain.start.slice(0, 2), this.goal, this.terrain.grid.res);
+    if (this.fleet && this.k === 0) this.fleet = new Fleet(this);
     this.replan();
     return null;
   }
@@ -240,14 +244,19 @@ export class World {
     const o = this.opts, dt = SIM.dt;
     if (this.k % SIM.replanEvery === 0) this.replan();
     const pedsNow = this.peds.map((p) => ({ ...p }));
+    // 다른 로봇(TP-0179): 모두 이 시각의 상태와 직전 주기의 계획으로 판단한다(순서에 따라 결과가 바뀌지 않게).
+    const snap = this.fleet ? this.fleet.snapshot(this) : null;
+    const robotsFor = (T) => (snap ? this.fleet.obstacles(snap, -1, T, o.fleetPredict === "share", +o.fleetPriority || 0, !!o.fleetGrow) : []);
     let u;
     if (o.controller === "mppi") {
       this.mppi.cfg = { ...this.mppi.cfg, ...o.mppi, w: { ...this.mppi.cfg.w, ...(o.mppi?.w || {}) } };
+      this.mppi.cfg.side = this.fleet && o.fleetSide ? FLEET.wSide : 0;
       // 휴머노이드: MPPI 롤아웃이 하체 정책의 지연·서기 전환을 알게 할지(TP-0135). 끄면 명령이 곧바로 몸체 twist라고 믿는다.
       const aware = this.R.wbc && o.wbcAware !== false;
       this.mppi.cfg.lag = aware ? this.R.wbc.tau : 0; this.mppi.cfg.lagStand = aware ? this.R.wbc.stand : 0;
       if (this.mppi.U.length !== this.mppi.cfg.T * 3) this.mppi.reset();
-      this.ctrl = this.mppi.control({ pose: this.pose, twist: this.twist, path: this.plan.path, goal: this.goal, map: this.belief, peds: pedsNow });
+      this.ctrl = this.mppi.control({ pose: this.pose, twist: this.twist, path: this.plan.path, goal: this.goal, map: this.belief,
+        peds: snap ? pedsNow.concat(robotsFor(this.mppi.cfg.T)) : pedsNow });
       u = this.ctrl.u; this.ms.ctrl = this.ctrl.ms;
     } else if (o.controller === "learned" || o.controller === "blind") {
       // 학습 정책(TP-0128). 지도 없는 대조군(TP-0129)은 지형 입력을 0으로 받고 목표 직선만 본다.
@@ -281,6 +290,7 @@ export class World {
       u = w.u;
     }
     u = clampAccel(u, this.twist, dt);
+    if (this.fleet) this.fleet.decide(this, snap, pedsNow);
     const prev = this.pose, prevClock = this.gaitClock;
     this.pose = stepPose(prev[0], prev[1], prev[2], u, dt);
     this.twist = u; this.t += dt; this.k++;
@@ -290,7 +300,9 @@ export class World {
       this.footsteps.push(f); if (this.footsteps.length > 48) this.footsteps.shift();
     }
     this.trail.push([this.pose[0], this.pose[1]]);
+    if (this.fleet) this.fleet.move(this, dt);
     for (const p of this.peds) { p.x += p.vx * dt; p.y += p.vy * dt; }   // Python DynamicObstacles.advance: 등속 직진
+    const robotHit = this.fleet ? this.fleet.collide(this) : -1;
 
     // 판정은 GT 지도로 한다.
     const m = sampleMap(this.gt, this.pose[0], this.pose[1], [0, 0, 0, 0]);
@@ -307,6 +319,7 @@ export class World {
     if (m[0] >= TRAV.lethal) this.fail("lethal", "치명 셀 진입");
     else if (Math.abs(roll) > SIM.rollLimit || Math.abs(pitch) > SIM.pitchLimit) this.fail("tipover", "전복 한계 초과");
     else if (clear < 0) this.fail("collision", "보행자 충돌");
+    else if (robotHit >= 0) this.fail("collision", `로봇 ${robotHit + 1}과 충돌`);
     else if (Math.hypot(this.pose[0] - this.goal[0], this.pose[1] - this.goal[1]) < SIM.goalTol) { this.status = "reached"; }
     else if (this.t >= (this.R.maxTime ?? SIM.maxTime)) this.fail("timeout", `${this.R.maxTime ?? SIM.maxTime} s 시간 초과`);
 
@@ -325,6 +338,7 @@ export function defaultOptions() {
     unknownNear: 0, unknownNearCost: 1.0,
     stereo: false,
     planner: "guidance", controller: "mppi", genSteps: 10, pdFallback: false,
+    fleetN: 0, fleetPredict: "cv", fleetSide: false, fleetPriority: 0, fleetGrow: false,
     mppi: { K: 256, T: 40, lambda: 0.5, noise: [0.4, 0.25, 0.6], w: { trav: 6.0, risk: 3.0, attitude: 20.0 } },
   };
 }

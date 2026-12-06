@@ -386,6 +386,11 @@ arXiv가 없어 DOI로 링크했다.
 | HumiAct | 2026.11 | LLM Planner → 공유 VLA 전신 동작 묶음 → BeyondMimic 추종기, 휴머노이드 이동·조작 | B.6b, B.17 | [논문](https://arxiv.org/abs/2611.37799) |
 | GR00T 2 (NVIDIA) | 2026.11 · CoRL 2026 발표(NVIDIA 블로그) | 미래 영상과 행동을 함께 denoise하는 world action model. 시연 1개로 71 %, Turbo 2B는 Jetson AGX Thor 124 ms | B.6b | [연구 페이지](https://research.nvidia.com/labs/gear/gr00t-2/) · [블로그](https://blogs.nvidia.com/blog/robotics-simulation-advancements-corl/) |
 | Gemini Robotics 2.5 (Google DeepMind) | 2026.11 | 2판에 이은 VLA, 추론 시점 안전 안내, ASIMOV-Jailbreak 공개. 내비 수치 없음 | B.6b | [블로그](https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/) |
+| DriveTTO | 2026.11 | 고정 Planner의 추론 시점 끝점 탐색, 두 고정 scorer가 모두 낫다고 할 때만 교체. Navtest 0점 사례 51.35 % 회복(난징대·북경대·EABOT) | B.13.4, B.17 | [논문](https://arxiv.org/abs/2611.29205) · [코드](https://github.com/Rtwotwo/DriveTTO) |
+| PACR | 2026.12 | 가속·저크·조향 요구/한계 비율 ρ > 1 구간에만 학습 벌점, 물리 위반 최대 −56 %(마카오대·Afari Intelligent Drive) | B.13.4, B.17 | [논문](https://arxiv.org/abs/2612.03194) · [프로젝트](https://lensfa-lzd.github.io/PACR/) |
+| DriveMLP | 2026.10 · CoRL 2026 | 약 2.3M MLP를 전문가 거리 보상 폐루프 RL(EGRL)로 학습, nuPlan Val14 Reactive 86.51 | B.13.4, B.17 | [논문](https://arxiv.org/abs/2610.29676) · [코드](https://github.com/alessandro-canevaro/DriveMLP) |
+| CrashDojo | 2026.11 | 사고 기록으로 상대 행위자·기동·시점을 정해 고정 교통 world model을 조종하는 폐루프 안전 검사 | B.13.4 | [논문](https://arxiv.org/abs/2611.35682) · [코드](https://github.com/HaoyunT/CrashDojo) |
+| ActWorld-JEPA | 2026.10 · GitHub | 행동 조건 JEPA world model과 잠재 계획, NAVSIM v1·v2·nuScenes | B.13.4 | [코드](https://github.com/adept-thu/ActWorld-JEPA) |
 
 ### D.5c Planner — 로봇별 오픈소스 스택
 
@@ -499,6 +504,21 @@ B.18(레이싱카, 모바일 로봇, 도로 자율주행, 사족보행, 휴머�
 | 토크 기반 이족 RL(TOCABI) | 2023 · RA-L 8(10) | 토크 제어 이족 sim-to-real RL | B.18 | [링크](https://researchwith.njit.edu/en/publications/torque-based-deep-reinforcement-learning-for-task-and-robot-agnos) |
 | LiCS | 2024.06 · RA-L 2024 | 혼잡 공간 모방학습 내비, BARN 2024 우승 | B.18 | [논문](https://arxiv.org/abs/2406.14947) |
 
+### D.5e Planner — 멀티로봇 내비게이션
+
+B.19(교착, 계획 공유, 병목 조정)에서 다룬 연구다. 창고 MAPF 대회 자료는 D.5d와 B.18에 있다.
+
+| 이름 | 연·발표 | 요약 | 본문 | 링크 |
+|---|---|---|---|---|
+| LRCA | 2026.11 | ORCA 대신 상대 속도의 같은 쪽으로만 비켜 교착 제거. 교차 50대에서 ORCA 70.30 %, LRCA 95.30 %(Beihang). 시뮬 | B.19 | [논문](https://arxiv.org/abs/2611.39744) |
+| 통로 조정 + 적응 MPPI | 2026.11 · RA-L 투고 | 통로 사용 기록·시공간 충돌 벌점의 우선순위 계획 + 시각·거리 참조 MPPI, 1,200 사례·실물 8대(북경대 등) | B.19 | [논문](https://arxiv.org/abs/2611.18877) |
+| CoopUQ | 2026.10 · CoRL 2026 | 다중 로봇 협력 점유 예측과 불확실도 + 제약 MARL, 실물 2대 48회 성공 0.94(Georgia Tech 등) | B.19 | [논문](https://arxiv.org/abs/2610.26852) · [프로젝트·코드](https://coopuq.github.io/) |
+| OpenRing | 2026.11 | Planner와 무관하게 고리 교착을 막는 지역 가드, 126회 중 교착 80 → 0(오사카대 등) | B.19 | [논문](https://arxiv.org/abs/2611.27127) |
+| Coupled CBF 충돌 해소 | 2026.11 | 양보 행렬로 누가 비킬지 정하는 결합 CBF-QP, 교착 없음 조건(USC). 시뮬 2대 | B.19 | [논문](https://arxiv.org/abs/2611.16218) |
+| FSC-PPO | 2026.12 | ORCA 가능 속도 집합 안에서만 샘플하는 MARL | B.19 | [논문](https://arxiv.org/abs/2612.05478) |
+| SEER | 2026.11 · NeurIPS 2026 | 다중 로봇 관측의 공유 잠재 world model을 VLN 에이전트에 토큰으로 넣는다 | B.19 | [논문](https://arxiv.org/abs/2611.30310) |
+| Map-Distribution MoE | 2026.10 | 지도 분포별 MAPF 전문가 정책 + 라우터. 같은 크기 단일 모델이 더 낫다 | B.19 | [논문](https://arxiv.org/abs/2610.25991) |
+
 ---
 
 <!-- tab: Controller·안전 -->
@@ -589,6 +609,11 @@ B.18(레이싱카, 모바일 로봇, 도로 자율주행, 사족보행, 휴머�
 | 표본 안전 필터 (SV-MPC) | 2026.04 | 안전 표본이 없을 때만 백업 개입, 시나리오 기법으로 괜한 개입에 확률 상한 (KAIST) | C.4, E.16 | [논문](https://arxiv.org/abs/2604.22149) |
 | 신뢰도 조절 안전 필터 | 2026.10 | 정책 신뢰도(관측 오토인코더의 재구성 오차)로 백업 CBF의 γ를 조절(Princeton). F1TENTH 시뮬, 예비 결과 | C.4, E.16 | [논문](https://arxiv.org/abs/2610.40922) |
 | 근시가 아닌 안전 필터 | 2026.11 | 학습한 개입 비용-to-go를 완화 제약으로 넣은 한 스텝 CBF 필터, 누적 개입 −49.5 %(DLR·서울대·UCLA 등). 쿼드로터 시뮬 | C.4, E.16 | [논문](https://arxiv.org/abs/2611.21036) |
+| AECP | 2026.10 | 보행자 예측 잔차로 보정한 타원 conformal 영역 + CVaR 조절 PPO-Lagrangian, 분포 밖 성공률 +5.68–7.44 %p(UIUC) | C.5, E.16 | [논문](https://arxiv.org/abs/2610.07474) |
+| 도달-회피 CBVF | 2026.12 | 지평 끝에 최악 안전 집합을 요구하는 예측 조건 도달-회피 가치 함수를 barrier로, 사람 10명 충돌 5.4 %(UMD·Stanford·UCLA). 시뮬 | C.5, E.16 | [논문](https://arxiv.org/abs/2612.03432) |
+| CERT-Replan | 2026.10 | 지평 위험 CVaR가 예산을 넘으면 계획 방식을 바꾸는 재계획 트리거, 비정상 통로 충돌 12 → 2 %(Houston) | C.5, E.16 | [논문](https://arxiv.org/abs/2610.09302) |
+| SI-MPPI | 2026.11 · GitHub | MCTS 선택 + bait 유도 MPPI 확장의 운동역학 계획(논문·코드 공개 예정) | C.5 | [코드](https://github.com/IhabMohamed/SI-MPPI) |
+| FloCOS | 2026.11 | 주변 차량의 앞 점유 집합을 볼록 다각형 합집합으로 예측하는 conditional flow matching | C.5 | [논문](https://arxiv.org/abs/2611.15488) |
 
 ### D.7b Controller·안전 — 마일스톤과 공개 코드
 

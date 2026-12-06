@@ -108,6 +108,7 @@ export class Map3D {
       this.goalMark.rotation.x = Math.PI / 2; this.scene.add(this.goalMark);
       this.lines = {};
       this.pedMeshes = [];
+      this.fleetMeshes = [];
       // MPPI 샘플(선분 묶음, 색 = 비용), LiDAR 점, 센서 범위 원, 참 지형 등고선(보이는 선 + 면에 가린 부분의 옅은 선)
       this.samples = this.segments(0xffffff, { vertexColors: true, opacity: 0.6 });
       this.cands = this.segments(0xffffff, { vertexColors: true, opacity: 0.55 });   // Planner 후보(MPOT 입자 등, TP-0136)
@@ -241,6 +242,28 @@ export class Map3D {
       const p = world.peds[i]; m.visible = !!p;
       if (p) m.position.set(p.x, p.y, this.zAt(world, p.x, p.y) + 0.8);
     });
+
+    // 다른 로봇(TP-0179): 자기 로봇과 같은 크기의 상자, 윗판이 로봇 색이다. 지나온 길과 계획도 그 색으로 그린다.
+    const fr = world.fleet ? world.fleet.robots : [];
+    while (this.fleetMeshes.length < fr.length) {
+      const g = new T.Group();
+      const body = new T.Mesh(new T.BoxGeometry(0.7, 0.5, 0.22), new T.MeshStandardMaterial({ color: 0x1b2226, roughness: 0.6 }));
+      body.position.z = 0.2; g.add(body);
+      const top = new T.Mesh(new T.BoxGeometry(0.72, 0.52, 0.03), new T.MeshStandardMaterial({ color: 0xffffff }));
+      top.position.z = 0.32; g.add(top); g.userData.top = top;
+      this.scene.add(g); this.fleetMeshes.push(g);
+    }
+    this.fleetMeshes.forEach((g, i) => {
+      const r = fr[i]; g.visible = !!r;
+      if (!r) return;
+      g.userData.top.material.color.set(r.status === "failed" ? 0xef5b5b : r.color);
+      g.position.set(r.pose[0], r.pose[1], this.zAt(world, r.pose[0], r.pose[1])); g.rotation.z = r.pose[2];
+    });
+    for (let i = 0; i < 4; i++) {
+      const r = fr[i], col = r ? parseInt(r.color.slice(1), 16) : 0xffffff;
+      setLine(`fleetTrail${i}`, r ? r.trail : null, col, 0.04);
+      setLine(`fleetPlan${i}`, r && r.status === "running" ? r.nominal : null, col, 0.1);
+    }
   }
 
   // MPPI 샘플: 2D처럼 비용이 낮을수록 밝게(비용 하위 80%까지 색을 나눈다)
