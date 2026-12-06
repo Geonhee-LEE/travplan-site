@@ -61,6 +61,8 @@ MPPI), 샘플링 분포를 바꾼 판(log-MPPI, SMPPI), 범용 라이브러리(N
 | 2024 | MPPI-Generic | MPPI, Tube-MPPI, Robust MPPI의 C++/CUDA 템플릿 라이브러리 | [ACDSLab/MPPI-Generic](https://github.com/ACDSLab/MPPI-Generic) 0.3k |
 | 2025–2026 | Feedback-MPPI | rollout 미분으로 국소 되먹임 이득을 얻어 풀이 사이를 메운다 | [feedback-mppi.github.io](https://feedback-mppi.github.io) (JAX) |
 | 2026 | CLIS-MPPI | 실행 지연을 초기 상태 분포로 두고, rollout 회귀로 되먹임 이득을 얻는다 | — |
+| 2026 | Laguerre-MPPI | 제어열을 Laguerre 기저 몇 개의 계수로 뽑아 탐색 차원을 줄인다 | — |
+| 2026 | SS-MPPI | 탐색 공분산이 되먹임 이득이라는 분석, 안정화 부분공간은 표본 없이 푼다 | — |
 | 2024–2025 | DIAL-MPC | 반복마다 잡음을 줄이는 확산식 담금질로 샘플 분포를 좁힌다, 4족 관절 토크(Planner 문서 B.16.4) | [LeCAR-Lab/dial-mpc](https://github.com/LeCAR-Lab/dial-mpc) |
 | — | pytorch_mppi | 근사 동역학을 쓰는 PyTorch 구현 | [UM-ARM-Lab/pytorch_mppi](https://github.com/UM-ARM-Lab/pytorch_mppi) 0.8k |
 
@@ -220,6 +222,53 @@ $$ \frac{\partial u^\star}{\partial x_0} = -\frac{1}{\lambda} \sum_k \omega_k\, 
 거의 0이다. 그래서 그대로는 쓰지 않는다.
 
 </details>
+
+#### Laguerre-MPPI: 제어열을 Laguerre 기저 몇 개의 계수로 뽑는다
+
+**Laguerre-MPPI는 입력 채널마다 제어열을 이산 Laguerre 기저 $N$개 가운데 고른 $d$개의 계수로 표현하고, MPPI가 그 계수만 뽑는다**
+([arXiv:2611.24106](https://arxiv.org/abs/2611.24106), 2026-11, Keio University·Mazda). 탐색 차원이 $mT$에서 $md$로 줄어 지평을 늘려도 표본이 덜 성기고, 기저가 매끄러워 입력 떨림이 준다.
+코드 공개는 확인하지 못했다.
+
+**동작 방식.** 계수를 가우시안으로 뽑아 중요도 가중으로 평균을 갱신한다. 첫 입력을 적용한 뒤 계수를 한 칸 밀고, 최소제곱으로 기저에 다시 투영한다. $N = T$이고 기저를 모두 고르고 계수 공분산이 조건을 만족하면 원래 MPPI가 된다(정리 3).
+결과는 시뮬레이션뿐이고 비교 대상은 MPPI 하나다(SMPPI·LP-MPPI와는 비교하지 않았다). 2D 이중 적분기 장애물 회피(표본 30, 지평 10, 50 seed)에서 상대 입력 변화가 1.354에서 0.837로 약 38 % 줄었고, 도착 시간은 3.93 s와 3.89 s로 비슷했다.
+1D 계단 응답(표본 1000)에서는 지평 20까지 둘이 비슷하고, 그보다 길면 MPPI는 크게 나빠지는 동안 Laguerre-MPPI는 조금만 나빠졌다. 기저 조합에 따라 폐루프가 불안정해질 수 있다. 진동자 예제에서 기저 10조합 가운데 3조합의 스펙트럼 반경이 1을 넘었다(표 IV).
+
+**travplan에 주는 의미.** travplan MPPI는 지평 40스텝 × 3채널 = 120차원을 표본 768개로 뽑는다. 매끄러움은 이미 AR(1) 잡음(ρ = 0.7)과 `SmoothMPPIController`(적분 잡음, RMS jerk −28 %, TP-0021)가 준다.
+그래서 매끄러움 때문에 바꿀 이유는 없다. 쓸모는 표본 수를 줄여야 할 때다. Orin 이식에서 표본을 줄이면 120차원 공간이 성겨지는데, 채널마다 기저 4–5개면 12–15차원이 된다.
+평균 갱신이 선형이라 잡음을 기저의 선형 결합으로 만드는 것만으로 대부분이 구현된다. SMPPI처럼 잡음 생성만 바꾸는 하위 클래스이고 `mppi.py`는 그대로 둔다. 남는 차이는 한 칸 민 평균을 기저로 다시 투영하는 단계다.
+기저 선택이 폐루프 안정에 영향을 준다는 결과가 있으므로, 표본을 줄이는 시험은 기저 조합 몇 개를 1층 스모크로 함께 돌린다.
+
+![Laguerre-MPPI Fig. 2](https://arxiv.org/html/2611.24106v1/MPPI_vs_LMPPI.png)
+*그림 — Laguerre-MPPI (Fig. 2): MPPI는 시각마다 입력을 따로 뽑고(위), Laguerre-MPPI는 기저 계수 d개를 뽑아 기저 함수의 합으로 매끄러운 입력열을 만든다(아래). 출처: [arXiv:2611.24106](https://arxiv.org/abs/2611.24106)*
+
+#### 탐색 분산이 곧 되먹임 이득이다: SS-MPPI와 MPPI의 반전역 수렴
+
+**웜 스타트 MPPI에서 탐색 공분산 $\Sigma$는 해의 질만이 아니라 폐루프 되먹임 이득을 정한다**([arXiv:2611.19252](https://arxiv.org/abs/2611.19252), 2026-11, Waseda University·Nagoya University, Ito·Honda·Wasa).
+그래서 개루프가 불안정한 시스템에서는 탐색이 작으면 폐루프가 불안정해진다. 저자들은 안정화에 필요한 앞쪽 블록을 표본 없이 푸는 SS-MPPI를 제안했다. 코드 공개는 확인하지 못했다.
+
+**동작 방식.** 표본이 무한한 LQ 문제에서 평균 갱신은 직전 해를 최적해 $U^\star(x_t)$ 쪽으로 $(I - \Gamma)$만큼만 옮긴다.
+
+$$ \mu_{t|t} = \mu_{t|t-1} + (I - \Gamma)\big(U^\star(x_t) - \mu_{t|t-1}\big), \qquad \Gamma = (I + \alpha \Sigma M)^{-1} $$
+
+$\Sigma$가 작으면 $(I - \Gamma)$도 작아 되먹임이 약하다. 정리 2는 $\rho(A) > 1$이면 작은 $\Sigma$에서 폐루프가 불안정하고, 큰 $\Sigma$에서 안정함을 보인다.
+SS-MPPI는 제어열을 선형화로 미리 고른 안정화 부분공간(앞쪽 $k_b$ 블록)과 나머지로 나눈다. 앞쪽은 최소화로 계산하고, 나머지만 표본으로 탐색한다. 종단 가중은 DARE 해다.
+거꾸로 선 진자(시뮬, 10 seed)에서 MPPI는 $\sigma^2 \le 0.032$이면 모든 seed에서 넘어졌고, SS-MPPI(표본 256)는 시험한 모든 값에서 넘어지지 않았다.
+Genesis의 Unitree Go2 보행(0.5 m/s, 12 s, 5 seed, 표 1)에서 표본 16일 때 SS-MPPI는 4.77 m를 가고 최대 pitch 5.0°였다. MPPI는 2.56 m·10.4°, CoVO-MPC는 2.56 m·9.3°다.
+종단 가중을 뺀 MPPI는 표본 1024에서도 2.12 m에 pitch 22.3°로 앞으로 고꾸라졌다. 대가는 계산이다. SS-MPPI는 표본 16에서도 스텝당 rollout 257개를 쓴다. 실물 실험은 없다.
+
+**MPPI의 반전역 수렴**([arXiv:2611.26406](https://arxiv.org/abs/2611.26406), 2026-11, TU Munich·MCML)은 같은 손잡이를 이론으로 다뤘다. 전역 최솟값이 하나인 비볼록·비평활 함수에서,
+역온도 $\alpha$(travplan의 $1/\lambda$)가 충분히 크면 평균장 MPPI 갱신이 최솟값 둘레의 공에서 수축 사상이 된다. 대신 유한 표본 반복이 그 공 안에 머문다고 보장하는 표본 수의 상한(충분 조건)이 $e^{\gamma\alpha}$에 비례해 커진다. $\gamma$는 상수를 키우는 대가로 얼마든지 작게 잡을 수 있다.
+수치 실험은 없다.
+
+**travplan에 주는 의미.** 두 편 모두 잡음 크기와 온도가 해의 질만이 아니라 폐루프 안정과 필요한 표본 수를 함께 정한다고 말한다.
+SS-MPPI는 travplan에 맞지 않는다. 계산하는 블록은 표본마다 최소제곱 잔차의 Gauss–Newton 단계라, 잔차 꼴의 비용, 그 Jacobian, DARE 종단 가중이 필요하다. travplan의 치명·이진 `CostTerm`에는 셋 다 없다.
+또 운동학 plant는 적분기라 정리 2의 불안정 조건($\rho(A) > 1$)에도 들지 않는다. 가져올 것은 두 점검이다.
+- **온도는 표본 수와 함께 바꾼다.** `temperature`(0.5)를 낮추면 해는 최솟값에 가까워지지만, 그 수렴을 보장하는 표본 수의 상한이 지수로 커진다. 온도를 바꾸는 시험은 표본 768개와 줄인 표본(Orin 판)을 함께 돌린다.
+- **표본이 적을 때 앞쪽을 결정적으로 푼다.** SS-MPPI의 표본 16 결과는 "앞쪽은 계산하고 나머지만 뽑는다"가 표본이 적을 때 쓸모 있다는 근거다.
+  travplan MPPI의 참조 추종 표본(Tracker가 만든 제어열)이 표본 없이 넣는 좋은 후보라는 점에서 비슷한 역할을 한다. Orin 판에서 표본을 줄일 때 이 표본의 비중을 먼저 본다.
+
+![SS-MPPI Fig. 3](https://arxiv.org/html/2611.19252v1/fig3.png)
+*그림 — SS-MPPI (Fig. 3): Go2를 0.5 m/s로 걷게 했다. 왼쪽은 seed 0을 2 s마다 찍은 모습(σ² = 1, 표본 1024), 오른쪽은 분산에 따른 12 s 이동 거리이고 pitch가 10°를 넘으면 속이 빈 점이다. 출처: [arXiv:2611.19252](https://arxiv.org/abs/2611.19252)*
 
 ### B.5 Controller 쪽 참고: 학습 prior를 MPPI에 넣는 법과 SMPPI
 
@@ -1585,6 +1634,8 @@ barrier 함수를 바로 만드는 Poisson 안전 함수가 나왔고, 다리 �
 | 2024 | GS-MPPI | barrier + 표본 | 여러 제약을 합성 CBF 하나로 묶고, 닫힌 형태 안전 제어를 rollout 동역학에 넣어 모든 표본을 안전하게 | — |
 | 2026 | 표본 안전 필터 | 예측(표본) | 안전 표본이 하나도 없을 때만 백업, 시나리오 기법으로 괜한 개입에 확률 상한 | — |
 | 2026 | Exact-Safe MPPI | barrier + 표본 | 여러 CBF를 정확한 최솟값과 δ-활성 집합으로 합쳐 좁은 틈을 지킨다 | [lc-lab25/Exact-Safe-MPPI](https://github.com/lc-lab25/Exact-Safe-MPPI) |
+| 2026 | 신뢰도 조절 안전 필터 | barrier(백업 CBF) | E2E 정책의 신뢰도(관측 재구성 오차)로 CBF의 보수성 γ를 바꾼다 | — |
+| 2026 | 근시가 아닌 안전 필터 | barrier + 학습 | 학습한 개입 비용-to-go를 완화 제약으로 넣어 누적 개입을 줄인다 | — |
 | — | safe_control | 구현 모음 | 단일·다중 로봇 내비의 CBF-QP, MPC-CBF 등 | [tkkim-robot/safe_control](https://github.com/tkkim-robot/safe_control) 0.3k |
 
 **CBF-QP — 안전과 목표를 한 QP로**([arXiv:1609.06408](https://arxiv.org/abs/1609.06408), IEEE TAC 2017, Caltech 등). 자동차 적응형 순항
@@ -1752,6 +1803,45 @@ $$ N \ge \frac{2}{\epsilon}\Big(\ln\frac{1}{\beta} + 1\Big) $$
 예를 들어 $\epsilon = 0.1$, $\beta = 10^{-6}$이면 $N \ge 297$이다. 논문의 $N = 757$은 $\epsilon = 0.1$, $\beta = 10^{-16}$에서 나온다. travplan MPPI의 표본 768개는 이 조건을 넉넉히 넘는다.
 
 </details>
+
+#### 신뢰도 조절 안전 필터: 정책을 얼마나 믿을지에 따라 CBF의 보수성을 바꾼다
+
+**이 필터는 과제 정책을 얼마나 믿을 수 있는지(신뢰도)에 따라, 믿을 때는 느슨하게, 못 믿을 때는 보수적으로 동작한다**
+([arXiv:2610.40922](https://arxiv.org/abs/2610.40922), 2026-10, Princeton University, Borquez·Fisac). 저자가 "예비 결과"라고 적었고, 시뮬레이션뿐이다. 코드 공개는 확인하지 못했다.
+
+**동작 방식.** 기본 필터는 백업 CBF다. 백업 기동 셋(조향을 곧게, 왼쪽 끝, 오른쪽 끝에 두고 멈출 때까지 제동)을 굴려 스캔한 경계까지의 여유를 barrier $h$로 쓰고,
+이산 CBF 조건 $h(\eta_{t+1}) - h(\eta_t) \ge -\gamma\, h(\eta_t)$를 만족하는 행동 가운데 정책 행동에 가장 가까운 것을 쓴다.
+정책의 관측으로 학습한 오토인코더의 재구성 오차를 신뢰도 $\beta \in [0, 1]$로 바꾸고, $\gamma$를 신뢰가 없을 때 0.08, 완전히 믿을 때 0.55로 둔다. 신뢰가 낮을수록 필터가 보수적이다.
+여기서 ODD는 정책이 아니라 필터의 운용 영역, 곧 필터의 가정이 맞는 범위다. 신뢰도는 그와 따로, 정책이 지금 잘 해낼지를 잰다.
+F1TENTH 시뮬에서 TD3 정책을 다섯 트랙으로 학습하고, 학습에 없던 오른쪽 급회전이 있는 더 어려운 세 트랙에서 방법마다 60바퀴를 쟀다(표 1). 두 조건 모두 정책의 학습 분포 밖이고, 마찰만 다르다.
+필터의 ODD 안(마찰 1.05)에서 필터 없이는 60바퀴 중 45번 충돌했다. 고정 0.08, 고정 0.55, 조절은 모두 60바퀴를 완주했고 바퀴 시간은 31.4, 30.4, 30.2 s다.
+ODD 밖(마찰 0.6, 필터에 알리지 않음)에서는 필터 없이 60바퀴 모두 충돌했고, 고정 0.55가 10번 충돌했다. 조절은 60바퀴를 완주하며 고정 0.08(31.3 s)보다 빨랐다(30.8 s).
+
+**travplan에 주는 의미.** travplan의 배포 스택 `planner_df`는 새 후보의 치명 비율(`lethal_share`)이 문턱(0.9)을 넘는 계획이 세 번 이어지면 Guidance 경로를 후보에 넣는다. 경로는 점수로 이겨야 채택된다. 이 켜고 끄는 조건이 이진이다.
+이 논문은 같은 결정을 연속값으로 바꾸고, 그 값으로 조절하는 대상을 Planner가 아니라 아래쪽 안전 층의 보수성에 두었다.
+travplan에 옮기면 `lethal_share`나 Planner D 입력의 분포 밖 정도로 MPPI의 치명 여유나 `RiskCost` 가중을 조절하는 판이 된다. 시도하지 않았다.
+한계도 그대로 옮겨 온다. 저자도 적었듯 오토인코더는 마찰처럼 관측에 드러나지 않는 변화를 보지 못한다. travplan plant의 미끄럼과 지연이 그런 변화다.
+그래서 L1 belief 잡음처럼 관측에 드러나는 분포 이동에는 맞고, plant 레벨 3처럼 드러나지 않는 이동에는 맞지 않는다.
+
+![Confidence-Modulated Safety Filtering Fig. 1](https://arxiv.org/html/2610.40922v1/figs/ood_safe_filter_diag2.png)
+*그림 — 신뢰도 조절 안전 필터 (Fig. 1): 신뢰도 감시기가 과제 정책을 얼마나 믿을지 추정하고, 그 값으로 안전 필터의 보수성을 정한다. 출처: [arXiv:2610.40922](https://arxiv.org/abs/2610.40922)*
+
+#### 근시가 아닌 안전 필터: 개입 비용의 누적을 학습해 한 스텝 QP에 넣는다
+
+**매 스텝 명목 입력을 가장 덜 바꾸는 CBF 필터는 나중에 더 크고 잦은 개입을 부를 수 있다. 이 필터는 그 누적을 학습한 비용-to-go로 근사해 한 스텝 QP에 넣는다**
+([arXiv:2611.21036](https://arxiv.org/abs/2611.21036), 2026-11, DLR·NOVA School of Science and Technology·서울대학교·UCLA). 코드 공개는 확인하지 못했다.
+
+**동작 방식.** barrier 제약은 hard로 둔다. 여기에 학습한 개입 비용-to-go $W_\theta$로 만든 완화 제약을 더하고, 완화 변수에 제곱 벌점을 건다. 온라인에서는 한 스텝 문제만 풀고, 입력열은 최적화하지 않는다.
+단순화한 3D 쿼드로터가 구 장애물 둘을 피하는 시뮬레이션(초기 조건 100개, 90스텝)에서 평균 누적 개입 비용은 CBF 200.5, H-CBF-QP 188.8, 제안 101.3, MPC-CBF(지평 15) 83.8이다(표 1).
+제안은 CBF보다 49.5 % 낮고, 모든 초기 조건에서 CBF와 H-CBF-QP보다 낮았다. 스텝당 시간은 3.31 ms로 MPC-CBF(24.97 ms)의 약 13 %이고, CBF는 0.31 ms, H-CBF-QP는 0.50 ms다. 따로 학습한 두 망도 CBF보다 50.6 %, 49.2 % 낮았다.
+
+**travplan에 주는 의미.** "근시적 개입은 나중의 개입을 부른다"는 지적은 C.4의 Poisson 안전 함수 CBF를 Controller 뒤에 붙일 때 그대로 걸린다.
+MPPI 명령은 지평 40스텝을 보고 정해지는데, CBF가 그 명령을 한 스텝 기준으로 고치면 다음 주기의 MPPI 해와 어긋난다. 필터를 붙인다면 한 스텝 개입량만이 아니라 누적 개입량도 기록해야 한다.
+MPPI의 가중 표본 비용을 $W_\theta$ 자리에 두는 것은 맞지 않는다. 그 비용은 과제 비용이라, 논문의 H-CBF-QP(과제 가치로 고른 필터, CBF 대비 −5.8 %)에 해당한다.
+논문의 이득(−49.5 %)은 개입량, 곧 명목 명령과의 차이의 누적으로 잰 cost-to-go에서 나왔다. travplan판도 개입량의 누적을 따로 재야 한다. 시도하지 않았다.
+
+![Non-Myopic Safety Filtering Fig. 1](https://arxiv.org/html/2611.21036v1/figures/simulation_results_trajectory3d.png)
+*그림 — 근시가 아닌 안전 필터 (Fig. 1): 한 초기 조건에서 각 필터의 궤적과 오프라인 최적해. 출처: [arXiv:2611.21036](https://arxiv.org/abs/2611.21036)*
 
 ---
 
@@ -3143,12 +3233,18 @@ travplan이 `mppi_plant_lag`로 얻은 교훈과 같은 방향이다. rollout이
 | Poisson 안전 함수 (2025) | 외부 안전 필터 | 점유 지도 | Poisson 방정식으로 h를 만든 CBF-QP | QP | Go2·G1 실물 | 확인하지 못했다 | C.4 |
 | 표본 안전 필터 (2026) | 외부 안전 필터 | 없음 | 안전 표본이 없을 때만 백업, 시나리오 상한 | Stein 변분 MPC | 시뮬뿐 | 확인하지 못했다 | C.4 |
 | Exact-Safe MPPI (2026, ACC 2027 투고) | MPPI 안의 안전 | 없음 | 정확한 최솟값과 δ-활성 CBF-QP | MPPI + 샘플별 QP | 이중 적분기 시뮬 | 공개 | C.4 |
+| Laguerre-MPPI (2026, 프리프린트) | MPPI 샘플링 | 없음 | 제어열을 Laguerre 기저 계수로 뽑아 탐색 차원을 줄인다 | MPPI | 이중 적분기·진동자 시뮬 | 확인하지 못했다 | E.1 |
+| SS-MPPI (2026, L4DC 2027 투고) | MPPI 샘플링 | 없음 | 탐색 공분산 = 되먹임 이득, 안정화 부분공간은 표본 없이 푼다 | MPPI + 국소 최소화 | 진자 시뮬, Genesis Go2 | 확인하지 못했다 | E.1 |
+| 신뢰도 조절 안전 필터 (2026, 프리프린트) | 외부 안전 필터 | 정책 신뢰도(관측 재구성 오차) | 오토인코더 재구성 오차로 백업 CBF의 γ를 조절 | 백업 CBF | F1TENTH 시뮬 | 확인하지 못했다 | C.4 |
+| 근시가 아닌 안전 필터 (2026, 프리프린트) | 외부 안전 필터 | 없음 | 학습한 개입 비용-to-go를 완화 제약으로, 누적 개입 −49.5 % | CBF-QP + 학습 가치 | 쿼드로터 단순 모델 시뮬 | 확인하지 못했다 | C.4 |
 
 ### 공통점
 
 1. **최적화기는 두고 rollout을 고친다.** CLIS-MPPI는 시작 상태를, OptCar·FE-RLS·Continual VND는 동역학을, 접촉 최댓값 전파는 비용을 바꾼다.
    MPPI의 가중 평균은 그대로 쓴다. travplan의 "`mppi.py`는 건드리지 않는다" 규칙과 맞는다. 예외도 있다. OT-MPC는 가중 평균 단계를 바꾼다.
    Feedback-MPPI와 CLIS-MPPI의 되먹임 이득은 실행 단계를, Exact-Safe MPPI의 샘플별 QP는 표본 자체를 바꾼다. 셋 다 rollout이 믿는 것은 그대로 둔다.
+   Laguerre-MPPI는 표본 분포의 모양을 바꾼다. 가중 평균은 그대로라, travplan에서는 SMPPI처럼 잡음 생성만 바꾸는 하위 클래스가 된다.
+   SS-MPPI는 표본마다 Gauss–Newton 단계를 풀어 잔차 꼴의 비용과 Jacobian이 필요하다.
 2. **물리 모델 위에 작은 학습 몫을 얹는다.** HDVIO2.0과 Continual VND는 강체 물리에 잔차를 더한다. OptCar는 보정한 자전거 모델로 합성 데이터를 만든다.
    FE-RLS는 기저 3–8개의 계수만 바꾼다. 큰 블랙박스 동역학을 처음부터 배우는 연구는 없다.
 3. **짧은 이력이 숨은 조건을 나른다.** OptCar는 약 5초, Continual VND는 0.4초 이력을 문맥으로 압축한다. FE-RLS는 스트리밍 RLS로 계수를 바꾼다.
@@ -3170,7 +3266,7 @@ travplan이 `mppi_plant_lag`로 얻은 교훈과 같은 방향이다. rollout이
    명목 제어기와 분리되고, 보장은 모델이 맞는 범위 안에서 성립한다. MPPI 안의 CBF(GS-MPPI, Exact-Safe MPPI)는 모든 rollout을 안전하게 만든다.
    GS-MPPI는 닫힌 형태라 싸지만 soft-min 합성에서 틈이 닫히고, Exact-Safe MPPI는 틈을 지키는 대신 표본마다 QP를 푼다.
 5. **실물로 검증했나.** 바퀴 지상 로봇 실물은 OptCar, FE-RLS, DRA-MPPI, Data-Driven Sampling SMPC 넷뿐이다. CLIS-MPPI는 팔 5회, Feedback-MPPI·HDVIO2.0·Continual VND는
-   쿼드로터다. DUCCT-MPPI, 표본 안전 필터, Exact-Safe MPPI, OT-MPC는 시뮬레이션뿐이다.
+   쿼드로터다. DUCCT-MPPI, 표본 안전 필터, Exact-Safe MPPI, OT-MPC, 그리고 2026-11 전후의 Laguerre-MPPI, SS-MPPI, 두 안전 필터(신뢰도 조절, 근시가 아닌)는 시뮬레이션뿐이다.
 
 ### travplan에 주는 의미
 
@@ -3184,6 +3280,7 @@ travplan이 `mppi_plant_lag`로 얻은 교훈과 같은 방향이다. rollout이
 - Feedback-MPPI의 미분 이득. travplan 비용은 치명 셀과 이진 충돌이라 기울기가 거의 0이고, MPPI는 이미 매 주기 다시 푼다.
 - MPPI 안의 CBF. Exact-Safe MPPI는 768 rollout × 40스텝마다 QP를 풀어야 해서 PyTorch MPPI 예산 밖이다. GS-MPPI는 닫힌 형태라 한꺼번에 계산되지만, 치명 셀이 많은 TravMap에서는 soft-min 합성이 좁은 틈을 닫는다. CBF는 Poisson $h$ 하나를 Controller 뒤에 붙이는 쪽으로 간다.
 - OptCar식 대규모 사전학습. plant 식이 정확한 L0·L1 벤치마크에서는 필요 없다. Isaac Sim이나 실물 로그가 생기면 다시 본다.
+- SS-MPPI의 부분공간 분할. 계산 블록이 잔차 꼴 비용의 Jacobian과 DARE 종단 가중을 요구하는데, travplan의 치명·이진 `CostTerm`에는 없다. 운동학 plant는 "작은 탐색이 폐루프를 불안정하게 한다"는 조건($\rho(A) > 1$)에도 들지 않는다. Laguerre-MPPI는 표본을 줄여야 하는 Orin 판에서 다시 본다.
 
 **시도 순서(TP 후보).**
 1. **지연 실패의 출처 가리기.** TP-0170보다 먼저 `--latency 0 0 3`(제어 지연만) 스모크 한 판을 돌려, `--latency 2 2 3`의 치명 3/12가 제어 지연에서 오는지 본다. PR #234가 병합돼야 main에서 돌릴 수 있다.

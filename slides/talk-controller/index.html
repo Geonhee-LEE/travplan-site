@@ -262,11 +262,11 @@ section.t.divider h2 { font-size:80px; }
 <div class="card or"><span class="tag or">2 · E.2–E.10</span><h3>학습 동역학·적응</h3><p>rollout 모델, 잔차, 선형 대 GP</p><p class="muted">MPPI가 rollout하는 모델을 바꾼다</p></div>
 <div class="card or"><span class="tag or">3 · C.1–C.4</span><h3>안전 필터</h3><p>비용 통합형, CBF, 보정, 샘플 감시</p><p class="muted">비용에 넣나, 뒤에서 거르나</p></div>
 <div class="card bl"><span class="tag bl">4 · F.1–F.8</span><h3>하위 제어·4족 RL</h3><p>커리큘럼, DreamWaQ 구현 점검</p><p class="muted">정책이 아니라 학습 절차를 가져온다</p></div>
-<div class="card bl"><span class="tag bl">5 · E.16</span><h3>최근 연구 비교</h3><p>공통점, 차이점, 시도 순서</p><p class="muted">2025–2026 연구 15편</p></div>
+<div class="card bl"><span class="tag bl">5 · E.16</span><h3>최근 연구 비교</h3><p>공통점, 차이점, 시도 순서</p><p class="muted">2025–2026 연구 15편 + 새 연구 5편</p></div>
 <div class="card gr"><span class="tag gr">6 · 작업 기록</span><h3>travplan에서 잰 것</h3><p>plant 지연, NMPC, 보행자, 멈춤</p><p class="muted">TP-0128–0165에서 잰 것</p></div>
 </div>
 <p class="take"><b>travplan:</b> 남의 연구는 "어느 자리에 들어오나"로 읽고, 우리 결과는 TP 번호와 함께 읽는다.</p>
-<aside>여섯 부분으로 나눴습니다. 1–4는 리서치 문서의 탭 순서이고, 5는 2025–2026년 연구를 한 표로 비교한 절입니다. 6은 이 저장소에서 실제로 돌려 본 결과입니다. 각 연구는 travplan Controller의 어느 자리에 들어오는지를 중심으로 살펴봅니다.</aside>
+<aside>여섯 부분으로 나눴습니다. 1–4는 리서치 문서의 탭 순서이고, 5는 2025–2026년 연구를 한 표로 비교한 절이고, 끝에 2026년 10월 말 이후의 새 연구 다섯 편을 덧붙였습니다. 6은 이 저장소에서 실제로 돌려 본 결과입니다. 각 연구는 travplan Controller의 어느 자리에 들어오는지를 중심으로 살펴봅니다.</aside>
 </section>
 <section id="role" class="t">
 <div class="head"><p class="kicker">Controller의 일</p><h2>Controller는 경로를 받아 body twist를 낸다</h2></div>
@@ -871,6 +871,98 @@ section.t.divider h2 { font-size:80px; }
 <p class="take"><b>travplan:</b> 판정은 짝 비교로 한다. 치명 실패가 하나라도 늘면 기본값으로 채택하지 않는다.</p>
 <aside>시도 순서는 값싼 측정부터입니다. TP-0032가 넣은 L0 지연을 켜면 스모크 한 판에서 12개 중 9개가 성공했는데, 짝 비교 전이라 판정이 아닙니다. 먼저 제어 지연만 켠 한 판으로 그 실패가 제어 지연에서 오는지 가려냅니다. 그다음 지연을 아는 MPPI를 혼돈 조건의 짝 비교로 평가합니다. 모든 단계에서 치명 실패가 늘면 채택하지 않는다는 게이트 규칙이 걸립니다.</aside>
 </section>
+<section id="div-new" class="t dark divider">
+<p class="kicker">5 · 새 연구 · 2026-10 말–11 · E.1 · C.4</p>
+<h2>MPPI는 샘플링 분포를,<br>안전 필터는 개입의 세기와 시점을 다시 봤다</h2>
+<p class="lead">Laguerre-MPPI, SS-MPPI와 MPPI 수렴 이론, 신뢰도 조절 필터, 근시가 아닌 필터</p>
+<aside>E.16 비교 뒤에 2026년 10월 말부터 11월까지 나온 Controller 쪽 새 연구 다섯 편을 덧붙입니다. 앞의 15편이 주로 rollout이 믿는 것을 고쳤다면, 이번 다섯 편은 다른 두 곳을 건드립니다. MPPI 쪽은 샘플을 어떤 모양으로 뽑느냐, 안전 필터 쪽은 얼마나 세게 그리고 언제 개입하느냐입니다. 다섯 편 모두 시뮬레이션이나 이론뿐이라, travplan에서는 시도할 자리만 정해 둡니다.</aside>
+</section>
+<section id="new-laguerre" class="t">
+<div class="head"><p class="kicker">E.1 · Laguerre-MPPI</p><h2>제어열을 Laguerre basis 계수로 샘플링하면 탐색 차원이 mT에서 md로 준다</h2></div>
+<div class="cols">
+<figure><img src="../../assets/thumbs/c93926461db9.webp" style="height:430px"><figcaption>Laguerre-MPPI (Fig. 2): MPPI는 시각마다 입력을 뽑고, Laguerre-MPPI는 계수 d개를 뽑아 basis의 합으로 입력열을 만든다 — 출처 [R1]</figcaption></figure>
+<div class="stack">
+<table>
+<tr><th>2D 이중 적분기, 50 seed</th><th>MPPI</th><th>Laguerre</th></tr>
+<tr><td>상대 입력 변화</td><td>1.354</td><td class="good">0.837</td></tr>
+<tr><td>도착 시간</td><td>3.93 s</td><td>3.89 s</td></tr>
+</table>
+<div class="card bl"><span class="tag bl">travplan MPPI</span><p>horizon 40 × 3채널 = 120차원, 샘플 768개. 채널마다 basis 4–5개면 12–15차원이다</p></div>
+<div class="card gy"><span class="tag">주의</span><p>basis 10조합 중 3조합에서 폐루프가 불안정했다. 비교 대상은 MPPI 하나다</p></div>
+</div>
+</div>
+<p class="take"><b>travplan:</b> 매끄러움은 SMPPI가 이미 준다(RMS jerk −28 %, TP-0021). 쓸모는 샘플을 줄여야 하는 Orin 판이다.</p>
+<div class="foot" data-foot><p>[R1] Laguerre-MPPI, arXiv:2611.24106, 2026-11 (Keio University·Mazda)</p></div>
+<aside>Laguerre-MPPI는 입력 채널마다 제어열을 이산 Laguerre basis 몇 개의 계수로 표현하고, MPPI가 그 계수만 샘플링합니다. 탐색 차원이 줄어 horizon을 늘려도 샘플이 덜 성기고, basis가 매끄러워 입력 떨림이 38 % 줄었습니다. travplan MPPI는 매끄러움을 AR(1) 노이즈와 SMPPI로 이미 얻고 있어서, 매끄러움 때문에 바꿀 이유는 없습니다. 쓸모는 Orin으로 옮겨 샘플 수를 줄여야 할 때입니다. 가중 평균이 선형이라 노이즈를 basis의 선형 결합으로 만드는 것만으로 대부분이 구현되고, mppi.py는 그대로 둡니다. 다만 basis 조합에 따라 폐루프가 불안정해진 예가 있으니 조합 몇 개를 함께 시험합니다.</aside>
+</section>
+<section id="new-ssmppi" class="t">
+<div class="head"><p class="kicker">E.1 · SS-MPPI · MPPI 수렴 이론</p><h2>탐색 공분산은 해의 질만이 아니라 피드백 gain을 정한다</h2></div>
+<div class="math">$$\mu_{t|t} = \mu_{t|t-1} + (I-\Gamma)\,\big(U^\star(x_t) - \mu_{t|t-1}\big), \qquad \Gamma = (I + \alpha \Sigma M)^{-1}$$</div>
+<div class="cols">
+<table>
+<tr><th>Genesis Go2, 12 s, 5 seed</th><th>거리</th><th>최대 pitch</th></tr>
+<tr><td>SS-MPPI (샘플 16)</td><td class="good">4.77 m</td><td class="good">5.0°</td></tr>
+<tr><td>MPPI (샘플 16)</td><td>2.56 m</td><td>10.4°</td></tr>
+<tr><td>CoVO-MPC (샘플 16)</td><td>2.56 m</td><td>9.3°</td></tr>
+<tr><td>MPPI, 종단 가중 없음 (샘플 1024)</td><td class="bad">2.12 m</td><td class="bad">22.3°</td></tr>
+</table>
+<div class="stack">
+<div class="card bl"><span class="tag bl">SS-MPPI</span><p>안정화에 필요한 앞쪽 블록은 샘플 없이 풀고, 나머지만 샘플링한다. 샘플 16에서도 rollout 257개를 쓴다</p></div>
+<div class="card gr"><span class="tag gr">수렴 이론 (TUM)</span><p>온도를 낮추면 전역 최솟값 가까이 수렴하지만, 그것을 보장하는 샘플 수의 상한이 지수로 커진다</p></div>
+</div>
+</div>
+<p class="take"><b>travplan:</b> SS-MPPI는 잔차 꼴 비용과 Jacobian이 필요해 치명 cost에 맞지 않는다. temperature(0.5)를 바꿀 때는 샘플 수와 함께 잰다.</p>
+<div class="foot" data-foot><p>[R2] Exploration as Feedback in MPPI (SS-MPPI), arXiv:2611.19252, 2026-11, L4DC 2027 투고 (Waseda University·Nagoya University) · [R3] Semi-global Convergence and Finite-Sample Error Bounds for MPPI, arXiv:2611.26406, 2026-11 (TU Munich)</p></div>
+<aside>warm start한 MPPI의 평균 갱신을 LQ 문제에서 풀면, 직전 해를 최적해 쪽으로 I 빼기 Γ만큼만 옮깁니다. Γ에 탐색 공분산 Σ가 들어가므로, Σ가 작으면 피드백이 약합니다. 그래서 개루프가 불안정한 시스템에서는 탐색이 작으면 폐루프가 불안정해진다는 것이 정리 2입니다. SS-MPPI는 안정화에 필요한 부분을 샘플 없이 계산해 이 문제를 피했고, Go2 보행에서 샘플 16개로도 멀리 갔습니다. TUM의 이론 논문은 같은 손잡이를 다룹니다. 온도를 낮출수록 수렴을 보장하는 샘플 수의 상한이 지수로 커집니다. 충분 조건이라 실제로 그만큼 필요하다는 뜻은 아닙니다. SS-MPPI는 샘플마다 Gauss–Newton 단계를 풀어서 잔차 꼴 비용, Jacobian, DARE 종단 가중이 필요한데, travplan의 치명·이진 cost에는 셋 다 없습니다. 운동학 plant가 불안정 조건에 들지 않는 것도 이유입니다. 가져올 것은 temperature를 바꾸는 시험을 샘플 수와 함께 보는 습관입니다. 실물 실험은 두 편 모두 없습니다.</aside>
+</section>
+<section id="new-confidence" class="t">
+<div class="head"><p class="kicker">C.4 · 신뢰도 조절 안전 필터</p><h2>정책 신뢰도로 CBF 보수성을 바꾸면 ODD 밖에서도 충돌 없이 빠르다</h2></div>
+<figure><img src="../../assets/thumbs/04b85ef8d386.webp" style="height:240px"><figcaption>신뢰도 조절 필터 (Fig. 1): 신뢰도 감시기가 과제 정책을 얼마나 믿을지 추정하고, 그 값으로 필터의 보수성을 정한다 — 출처 [R4]</figcaption></figure>
+<div class="cols">
+<table>
+<tr><th>F1TENTH, 60바퀴</th><th>필터 ODD 안 (마찰 1.05)</th><th>필터 ODD 밖 (마찰 0.6)</th></tr>
+<tr><td>필터 없음</td><td class="bad">충돌 45</td><td class="bad">충돌 60</td></tr>
+<tr><td>고정 γ = 0.08 (보수적)</td><td>완주, 31.4 s</td><td>완주, 31.3 s</td></tr>
+<tr><td>고정 γ = 0.55 (느슨)</td><td>완주, 30.4 s</td><td class="bad">충돌 10</td></tr>
+<tr><td>신뢰도 조절</td><td class="good">완주, 30.2 s</td><td class="good">완주, 30.8 s</td></tr>
+</table>
+<div class="card gy"><span class="tag">주의</span><p>두 조건 모두 학습에 없던 급회전 트랙이고 마찰만 다르다. 시뮬레이션뿐이고 "예비 결과"다. autoencoder는 마찰처럼 관측에 안 드러나는 변화를 보지 못한다</p></div>
+</div>
+<p class="take"><b>travplan:</b> planner_df의 폴백 문턱(lethal_share)을 연속 조절로 바꾸는 판이 된다. plant의 미끄럼·지연처럼 관측에 안 드러나는 이동에는 맞지 않는다.</p>
+<div class="foot" data-foot><p>[R4] Confidence-Modulated Safety Filtering for End-to-End Policies, arXiv:2610.40922, 2026-10 (Princeton University)</p></div>
+<aside>Princeton의 Borquez와 Fisac은 백업 CBF 필터의 보수성 γ를 정책 신뢰도로 조절했습니다. 정책 관측으로 학습한 autoencoder의 재구성 오차가 크면 정책을 덜 믿고 필터를 보수적으로 만듭니다. 여기서 ODD는 정책이 아니라 필터의 가정이 맞는 범위입니다. 두 조건 모두 학습에 없던 급회전 트랙이고, 마찰 0.6만 필터의 ODD 밖입니다. 고정값은 어느 쪽이든 한 조건에서 손해를 봅니다. 보수적으로 고정하면 느리고, 느슨하게 고정하면 ODD 밖에서 충돌합니다. travplan의 planner_df는 치명 비율이 문턱을 넘는 계획이 이어지면 Guidance 경로를 후보에 넣습니다. 이 켜고 끄는 결정을 연속값으로 바꾸고 MPPI의 치명 여유를 조절하는 판을 생각할 수 있습니다. 다만 travplan plant의 미끄럼과 지연은 관측에 드러나지 않으므로 이 방식으로는 잡지 못합니다. 시도하지 않았습니다.</aside>
+</section>
+<section id="new-nonmyopic" class="t">
+<div class="head"><p class="kicker">C.4 · 근시가 아닌 안전 필터</p><h2>누적 개입을 학습한 CBF 필터는 개입을 절반으로 줄인다</h2></div>
+<div class="cols">
+<figure><img src="../../assets/thumbs/5eb8fd87f61c.webp" style="height:420px"><figcaption>근시가 아닌 필터 (Fig. 1): 한 초기 조건에서 필터별 궤적과 오프라인 최적해 — 출처 [R5]</figcaption></figure>
+<div class="stack">
+<table>
+<tr><th>쿼드로터 시뮬, 100 조건</th><th>누적 개입</th><th>스텝당</th></tr>
+<tr><td>CBF</td><td class="bad">200.5</td><td>0.31 ms</td></tr>
+<tr><td>H-CBF-QP</td><td>188.8</td><td>0.50 ms</td></tr>
+<tr><td>제안 (학습 cost-to-go)</td><td class="good">101.3</td><td>3.31 ms</td></tr>
+<tr><td>MPC-CBF (horizon 15)</td><td>83.8</td><td class="bad">24.97 ms</td></tr>
+</table>
+<div class="card bl"><span class="tag bl">방법</span><p>barrier 제약은 hard로 두고, 학습한 개입 cost-to-go를 완화 제약으로 더한 한 스텝 QP를 푼다</p></div>
+</div>
+</div>
+<p class="take"><b>travplan:</b> Poisson CBF를 Controller 뒤에 붙인다면 누적 개입량도 기록한다. 이득은 과제 비용이 아니라 개입량으로 잰 cost-to-go에서 나왔다.</p>
+<div class="foot" data-foot><p>[R5] Non-Myopic Safety Filtering with Learned Intervention Cost-to-Go, arXiv:2611.21036, 2026-11 (DLR·NOVA School of Science and Technology·서울대학교·UCLA)</p></div>
+<aside>보통의 CBF 필터는 매 스텝 명목 입력을 가장 덜 바꾸는 쪽을 고릅니다. 이 논문은 그 근시적 선택이 나중에 더 크고 잦은 개입을 부른다고 지적했습니다. 개입 비용의 누적을 신경망으로 학습해 완화 제약으로 넣자, 누적 개입이 CBF의 절반이 됐습니다. 계산은 MPC-CBF의 약 13 %입니다. travplan에서 C.4의 Poisson 안전 함수를 Controller 뒤에 붙인다면 같은 문제가 생깁니다. MPPI는 horizon 40스텝을 보고 명령을 냈는데, 필터가 한 스텝 기준으로 고치면 다음 주기 MPPI 해와 어긋납니다. 그래서 한 스텝 개입량과 함께 누적 개입량을 기록합니다. MPPI 샘플 비용을 그 자리에 쓰고 싶어지지만, 그것은 과제 비용이라 논문의 H-CBF-QP에 해당하고 개선은 5.8 %였습니다. 절반으로 줄인 것은 명목 명령과의 차이, 곧 개입량의 누적을 학습한 쪽입니다. 시도하지 않았습니다.</aside>
+</section>
+<section id="new-take" class="t">
+<div class="head"><p class="kicker">E.16 · 새 연구에서 가져올 것</p><h2>다섯 편 모두 시뮬레이션이나 이론이라, 시도할 자리만 정해 둔다</h2></div>
+<table>
+<tr><th>아이디어</th><th>출처</th><th>travplan 자리</th><th>언제</th></tr>
+<tr><td>basis 계수로 샘플링</td><td>Laguerre-MPPI [R1]</td><td>노이즈 생성 하위 클래스(SMPPI와 같은 자리)</td><td>Orin 판에서 샘플을 줄일 때</td></tr>
+<tr><td>온도는 샘플 수와 함께 바꾼다</td><td>SS-MPPI [R2], 수렴 이론 [R3]</td><td><code>temperature</code>, <code>num_samples</code></td><td>MPPI 설정을 바꾸는 모든 시험</td></tr>
+<tr><td>신뢰도로 보수성 조절</td><td>신뢰도 조절 필터 [R4]</td><td><code>lethal_share</code> → MPPI 치명 여유</td><td><code>planner_df</code> 폴백을 손볼 때</td></tr>
+<tr><td>누적 개입 기록</td><td>근시가 아닌 필터 [R5]</td><td>Controller 뒤 CBF 필터</td><td>Poisson CBF를 붙일 때</td></tr>
+</table>
+<p class="take"><b>travplan:</b> 지금 바꿀 것은 없다. plant 조건의 배포 Controller는 그대로 mppi_plant_lag다.</p>
+<aside>Controller 쪽 새 연구에서 가져올 것을 네 줄로 정리했습니다. 다섯 편 모두 실물 결과가 없어서 지금 바로 바꿀 것은 없습니다. 대신 언제 이 연구를 다시 볼지를 표의 마지막 열에 적었습니다. Orin으로 옮겨 샘플을 줄일 때는 Laguerre basis를, MPPI 설정을 바꿀 때는 온도와 샘플 수를 함께, 폴백과 안전 필터를 손볼 때는 나머지 둘을 봅니다. plant 조건의 배포 Controller는 그대로 mppi_plant_lag입니다.</aside>
+</section>
 <section id="div-log" class="t dark divider">
 <p class="kicker">6 · travplan 작업 기록</p>
 <h2>rollout이 plant를 알게 하자<br>치명이 줄었다</h2>
@@ -962,6 +1054,18 @@ section.t.divider h2 { font-size:80px; }
 </div>
 </div>
 <aside>참고문헌은 리서치 문서에 걸린 arXiv 번호로 적었습니다. 학회와 저자는 문서에 있는 것만 본문과 각주에 썼습니다. travplan 수치는 Controller 문서의 작업 기록, MPC 문서의 M.3절, STATE.md의 Key results에서 가져왔습니다.</aside>
+</section>
+<section id="refs-new" class="t">
+<div class="head"><p class="kicker">참고문헌 · 새 연구</p><h2>새 연구 (2026-10 말–11)</h2></div>
+<div class="stack">
+<p class="small">[R1] Laguerre-MPPI, arXiv:2611.24106, 2026-11 (Keio University·Mazda)</p>
+<p class="small">[R2] Exploration as Feedback in Model Predictive Path Integral Control (SS-MPPI), arXiv:2611.19252, 2026-11, L4DC 2027 투고</p>
+<p class="small">[R3] Semi-global Convergence and Finite-Sample Error Bounds for MPPI, arXiv:2611.26406, 2026-11</p>
+<p class="small">[R4] Confidence-Modulated Safety Filtering for End-to-End Policies, arXiv:2610.40922, 2026-10</p>
+<p class="small">[R5] Non-Myopic Safety Filtering with Learned Intervention Cost-to-Go, arXiv:2611.21036, 2026-11</p>
+</div>
+<p class="small muted">본문과 수치: docs/research-controller.md E.1, C.4, E.16 · 참고문헌 표 D.6, D.7</p>
+<aside>새 연구 다섯 편의 출처입니다. SS-MPPI는 L4DC 2027 투고이고, 나머지는 프리프린트입니다. 수치는 원문의 본문과 표에서 대조해 리서치 문서에 적은 것만 썼습니다.</aside>
 </section>
 </div></div>
 <div id="notes"><b>발표자 노트</b><div id="notes-body"></div></div>

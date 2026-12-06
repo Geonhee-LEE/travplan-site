@@ -284,6 +284,8 @@ A.2·A.2b(지형 지도 계보), A.10.1–A.10.2(traversability 계보와 2026 S
 | DCLP++ | 2026.09 | 발자국 여유를 상대 운동 특징으로 쓰는 DRL 로컬 내비(EIT Ningbo) | B.4 | [논문](https://arxiv.org/abs/2609.08711) |
 | DODGER | 2026.09 | CBF 안내를 학습 때만 쓰는 동적 장애물 RL 내비, LiDAR 휴머노이드 | B.4 | [논문](https://arxiv.org/abs/2609.38873) · [코드](https://github.com/psh0823/dodger) |
 | Student-Informed Teacher Training | 2024.12 · ICLR 2025 | 학생이 흉내 낼 수 있게 교사를 학습한다 | B.4 | [논문](https://arxiv.org/abs/2412.09149) · [코드](https://github.com/uzh-rpg/sitt) |
+| LiteNWM | 2026.10 | 얼린 NoMaD 후보 16개를 DINOv3 잠재 world model로 굴려 채점하고 수락 게이트로 고른다. Go2 실물 30회 43.3→83.3 %, Orin 2.2 s/회 | B.6, B.17 | [논문](https://arxiv.org/abs/2610.12368) |
+| Differentiable Motion Prediction | 2026.12 | 얼린 실행 응답 예측기(SE(2) + 학습 잔차)를 거쳐 4족 속도 명령 정책을 미분 학습. 시뮬 예측 오차 −86 %, 어려운 장면 도달 +2.27점·충돌 41→31 | B.4b, B.17 | [논문](https://arxiv.org/abs/2612.04842) |
 
 ### D.4b Planner — 비학습 위험 인지 경로 계획 (비교 기준)
 
@@ -292,6 +294,7 @@ A.2·A.2b(지형 지도 계보), A.10.1–A.10.2(traversability 계보와 2026 S
 | TRG-planner | 2025.01 · RA-L 2025, IROS 2025 oral | Traversal Risk Graph 위 안전·최단 경로, ICRA 2023 QRC 우승 팀 전역 플래너 | B.9 | [논문](https://arxiv.org/abs/2501.01806) · [프로젝트](https://trg-planner.github.io/) |
 | Risk-Aware Kinodynamic Planning (Planetary) | 2026.08 | AO-RRT + SCP, CVaR 위험으로 불확실한 지형 회피 | B.9 | [논문](https://arxiv.org/abs/2608.11175) |
 | Feasibility-Guided Planning | 2026.02 · ICRA 2026(arXiv 주석) | 보행 정책별 높이 지도 실행 가능성 8방향 텐서 → Dijkstra 비용, A1 실물 혼합 지형 70% | B.9 | [논문](https://arxiv.org/abs/2602.07932) |
+| Passage-Conditioned Navigation | 2026.11 | 바퀴-다리 로봇이 계단·턱 앞 0.7 m 관문에서 옆 어긋남·방향을 검사하고 벗어나면 재접근. 어긋났을 때 넘는 시간 4.2→11.3 s, 실물 270.9 m, 비학습, 코드는 보조 자료 | B.9, B.17 | [논문](https://arxiv.org/abs/2611.25788) |
 
 ### D.5 Planner — 생성형 궤적 (diffusion·flow) — Planner D 직접 참고
 
@@ -316,6 +319,7 @@ A.2·A.2b(지형 지도 계보), A.10.1–A.10.2(traversability 계보와 2026 S
 | 최적화 guidance (OGD) | 2026.06 | 역방향 스텝의 노이즈를 최적화 변수로 치환, 재학습 없이 hard 제약. 제약 solver는 46–69배 | B.8.2 | [논문](https://arxiv.org/abs/2606.24208) |
 | OT-CFM(미니배치 OT) | 2023.02 · TMLR 2024 | 배치 안에서 노이즈↔데이터 짝을 OT로 골라 경로를 곧게 만든다. `flow_model.py`의 독립 짝짓기를 바꿀 후보 | 0.2b ④ | [논문](https://arxiv.org/abs/2302.00482) · [코드](https://github.com/atong01/conditional-flow-matching) |
 | Multisample Flow Matching | 2023.04 · ICML 2023 | 위와 같은 발상의 다른 판. 주변 분포를 보존하면서 결합만 바꾼다 | 0.2b ④ | [논문](https://arxiv.org/abs/2304.14772) |
+| DifiNav | 2026.12 | 깊이 BEV 기억에서 ESDF를 예측해 확산 B-스플라인 Planner의 조건으로, 학습 때만 충돌 에너지 손실(전북대). Isaac Sim Hard 89.0 % | B.3, B.17 | [논문](https://arxiv.org/abs/2612.04982) |
 
 ### D.5b Planner — 고전 기준선, 마일스톤, VLA, E2E 주행
 
@@ -378,6 +382,10 @@ arXiv가 없어 DOI로 링크했다.
 | NoRD | 2026.02 · CVPR 2026 | 추론 주석 없는 주행 VLA, Dr. GRPO | B.13 | [논문](https://arxiv.org/abs/2602.21172) |
 | Post-Training in E2E Autonomous Driving | 2026.07 | RL·선호 최적화·GRPO·보상 설계로 본 후학습 서베이 | B.13 | [논문](https://arxiv.org/abs/2607.08072) |
 | DriveZero | 2026.09 | 사람 궤적 없이 혼합 에이전트 폐루프 RL, nuPlan 93.57 | B.13 | [논문](https://arxiv.org/abs/2609.06055) |
+| VLA 이동 내비 벤치마크 | 2026.11 | GR00T N1.6·π0.5·OpenVLA-OFT·SmolVLA·ACT를 이동 내비에 미세 조정. RGB만으로 안전 과제 GR00T 8 %·π0.5 15 %, 숫자 명령 일반화 실패 (Nokia Bell Labs) | B.6b, B.17 | [논문](https://arxiv.org/abs/2611.38808) |
+| HumiAct | 2026.11 | LLM Planner → 공유 VLA 전신 동작 묶음 → BeyondMimic 추종기, 휴머노이드 이동·조작 | B.6b, B.17 | [논문](https://arxiv.org/abs/2611.37799) |
+| GR00T 2 (NVIDIA) | 2026.11 · CoRL 2026 발표(NVIDIA 블로그) | 미래 영상과 행동을 함께 denoise하는 world action model. 시연 1개로 71 %, Turbo 2B는 Jetson AGX Thor 124 ms | B.6b | [연구 페이지](https://research.nvidia.com/labs/gear/gr00t-2/) · [블로그](https://blogs.nvidia.com/blog/robotics-simulation-advancements-corl/) |
+| Gemini Robotics 2.5 (Google DeepMind) | 2026.11 | 2판에 이은 VLA, 추론 시점 안전 안내, ASIMOV-Jailbreak 공개. 내비 수치 없음 | B.6b | [블로그](https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/) |
 
 ### D.5c Planner — 로봇별 오픈소스 스택
 
@@ -563,6 +571,9 @@ B.18(레이싱카, 모바일 로봇, 도로 자율주행, 사족보행, 휴머�
 | 에너지 정규화 신경망 잔차 MPC (Kübel 외) | 2026.04 · 프리프린트 | MLP 잔차에 에너지 증가 벌점을 걸어 acados RTI NMPC에. 정규화 없는 쪽보다 MAE 최대 15 % 낮음(원 궤적 0.107 대 0.127 m), 틸트 쿼드로터 실물 | MPC M.1.3, M.4 | [논문](https://arxiv.org/abs/2604.14678) · [코드](https://github.com/johanneskbl/jsk_aerial_robot/tree/develop/neural_MPC) |
 | Delay-aware Robust Control (Kalaria·Lin·Dolan) | 2022.08 · IEEE TIV 투고 | 지연을 상태 확장으로 다루는 강건 MPC(자율주행·레이싱). 지연 보상의 고전 기준점 | MPC M.4 | [논문](https://arxiv.org/abs/2208.13856) |
 | 신경 연산자 예측기 지연 적응 제어 (Bhan·Krstic·Shi) | 2025.08 · 프리프린트 | 근사 신경 연산자 예측기로 비선형 지연 시스템을 제어하는 이론 | MPC M.4 | [논문](https://arxiv.org/abs/2508.20367) |
+| Laguerre-MPPI | 2026.11 | 제어열을 Laguerre 기저 계수로 뽑아 탐색 차원을 mT에서 md로. 입력 변화 −38 %, MPPI와만 비교(Keio·Mazda) | E.1, E.16 | [논문](https://arxiv.org/abs/2611.24106) |
+| SS-MPPI (Exploration as Feedback) | 2026.11 · L4DC 2027 투고 | 웜 스타트 MPPI의 탐색 공분산이 되먹임 이득임을 보이고, 안정화 부분공간은 표본 없이 푼다. Genesis Go2 표본 16에서 4.77 m 대 2.56 m | E.1, E.16 | [논문](https://arxiv.org/abs/2611.19252) |
+| MPPI 반전역 수렴·유한 표본 오차 | 2026.11 | 역온도가 크면 평균장 MPPI가 전역 최솟값 둘레에서 수축, 보장에 드는 표본 수 상한은 역온도에 지수로 증가(TUM). 이론뿐 | E.1 | [논문](https://arxiv.org/abs/2611.26406) |
 
 ### D.7 동적 장애물 안전 필터
 
@@ -576,6 +587,8 @@ B.18(레이싱카, 모바일 로봇, 도로 자율주행, 사족보행, 휴머�
 | GS-MPPI | 2024.10 · ACC 2025 투고 | 여러 제약을 합성 CBF 하나로 묶고 닫힌 형태 안전 제어를 rollout 동역학에 넣는다, soft-min 합성 | C.4 | [논문](https://arxiv.org/abs/2410.02154) |
 | Exact-Safe MPPI | 2026.10 · ACC 2027 투고 | GS-MPPI의 soft-min barrier 합성을 정확한 최솟값 + δ-활성 집합 QP로, 좁은 틈 보존 | C.4, E.16 | [논문](https://arxiv.org/abs/2610.07369) · [코드](https://github.com/lc-lab25/Exact-Safe-MPPI) |
 | 표본 안전 필터 (SV-MPC) | 2026.04 | 안전 표본이 없을 때만 백업 개입, 시나리오 기법으로 괜한 개입에 확률 상한 (KAIST) | C.4, E.16 | [논문](https://arxiv.org/abs/2604.22149) |
+| 신뢰도 조절 안전 필터 | 2026.10 | 정책 신뢰도(관측 오토인코더의 재구성 오차)로 백업 CBF의 γ를 조절(Princeton). F1TENTH 시뮬, 예비 결과 | C.4, E.16 | [논문](https://arxiv.org/abs/2610.40922) |
+| 근시가 아닌 안전 필터 | 2026.11 | 학습한 개입 비용-to-go를 완화 제약으로 넣은 한 스텝 CBF 필터, 누적 개입 −49.5 %(DLR·서울대·UCLA 등). 쿼드로터 시뮬 | C.4, E.16 | [논문](https://arxiv.org/abs/2611.21036) |
 
 ### D.7b Controller·안전 — 마일스톤과 공개 코드
 

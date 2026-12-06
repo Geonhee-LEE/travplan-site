@@ -457,6 +457,25 @@ LoGoPlanner는 이 문제를 학습 안으로 넣었지만, travplan은 기하�
 ![LoGoPlanner Fig. 2](https://arxiv.org/html/2512.19629v2/graph.png)
 *그림 — LoGoPlanner (Fig. 2): ViT 패치에 깊이 스케일 prior를 넣어 영상 기하 모델을 미터 스케일로 맞추고, query 기반 계획 문맥이 diffusion 행동 머리로 이어진다. 출처: [arXiv:2512.19629](https://arxiv.org/abs/2512.19629)*
 
+#### DifiNav: 깊이 영상에서 거리장을 예측해 확산 Planner의 공간 표현으로 쓴다
+
+**DifiNav**([arXiv:2612.04982](https://arxiv.org/abs/2612.04982), 2026-12, 전북대학교)는 깊이 4프레임으로 로봇 중심 BEV 기억(8 × 8 m, 64 × 64 칸)을 만들고, 거기서 국소 ESDF와 그 기울기를 예측해 BEV에 다시 합친다.
+그 위에서 조건부 확산 Planner가 B-스플라인 궤적을 낸다. Isaac Sim의 InternVLA-N1 System-1 벤치마크(2,000 에피소드)에서 어려운 어수선 장면 SR/SPL이 89.0/84.6으로, NavDP(84.4/81.1)보다 높다.
+실물 실험은 없고, 코드 공개는 확인하지 못했다.
+
+**동작 방식.** 1D U-Net 확산 정책이 제어점 8개의 3차 B-스플라인 후보를 16개 뽑는다(DPM-Solver++ 10스텝, 웜 스타트면 5스텝). 후보는 SanD-Planner의 ESDF critic이 고른다.
+학습 때만 미리 계산한 정답 3D ESDF 위에서 충돌 에너지 손실(여유 0.1 m)을 더한다. 계획은 RTX 6000 Ada에서 120 ms(8.33 Hz)다. 학습 자료는 A* 전문가 궤적의 Isaac Sim 454 에피소드다.
+절제(Hard, SR/SPL, 표 II)는 기준 82.4/78.2, 시간 이력을 더해 83.2/79.5, BEV를 더해 86.8/81.4, 충돌 손실을 더해 89.0/84.6이다. 후보 가운데 안전한 것의 비율(SCR)은 Hard에서 SanD-Planner 68.94 %, DifiNav 78.82 %다(표 III).
+
+**travplan에 주는 의미.** DifiNav가 깊이에서 배워 만드는 거리장은 travplan에서는 TravMap이 이미 준다. 그래서 가져올 것은 표현이 아니라 마지막 두 요소다.
+- **학습 때만 쓰는 충돌 손실.** 정답 ESDF 위의 충돌 에너지 손실이 성공률을 2.2점 더 올렸다. Planner D의 flow matching 손실에는 지도 위 벌점이 없다. 학습 때는 정답 TravMap이 있으므로, 생성한 궤적을 굴려 치명 칸 근처에 벌점을 거는 보조 손실을 같은 방식으로 시험할 수 있다.
+  TP-0143의 cost 안내 샘플링(`planner_dg`)은 3/30으로 무너졌지만, 그것은 추론 중의 안내였다. 이것은 학습 손실이라 추론 경로를 바꾸지 않는다.
+- **후보 안전 비율을 지표로.** Planner D는 새 후보 가운데 치명인 것의 비율(`lethal_share`)을 이미 계산해 폴백(`planner_df`)을 정한다. SCR은 그 값의 반대다.
+  Planner D의 학습 변경을 성공률과 함께 이 비율로 비교하면, 성공률이 같아도 후보의 질이 나아졌는지를 볼 수 있다.
+
+![DifiNav Fig. 1](https://arxiv.org/html/2612.04982v1/overview1.png)
+*그림 — DifiNav (Fig. 1): 연속 깊이 프레임, 상대 자세, 목표에서 BEV 기억과 국소 ESDF를 만들고, 확산 Planner가 궤적 후보를 낸다. 출처: [arXiv:2612.04982](https://arxiv.org/abs/2612.04982)*
+
 ### B.4 인식에서 속도 명령까지 RL로 곧장 가는 방식
 
 **MILER**([arXiv:2609.20747](https://arxiv.org/abs/2609.20747))와 **CORE Planner**([arXiv:2606.29222](https://arxiv.org/abs/2606.29222), [코드](https://github.com/BBD00/core_planner))는
@@ -817,6 +836,29 @@ $$ \mathcal L = 3\,\overline{c}_{\text{blur}} + 12\,\overline{\mathrm{relu}(c - 
 넘기는 폴백 조건도 명확해진다. ViPlanner의 의미 비용은 TravMap에 의미 채널을 더할 때(A.11의 분할 모델) 그대로 쓸 수 있는 설계다.
 
 </details>
+
+#### 실행 응답 예측기를 거쳐 미분한다: 명령이 실제로 어떻게 실행될지 알고 배우는 내비 정책
+
+**Learning Visual Navigation Policies through Differentiable Motion Prediction**([arXiv:2612.04842](https://arxiv.org/abs/2612.04842), 2026-12, Sichuan Changhong·NTU·Zhejiang University Huzhou Institute·UESTC·Sichuan University)은
+4족 로봇의 속도 명령 정책을, 명령이 만들어 낼 자세를 예측하는 얼린 예측기를 거쳐 미분해 학습한다. iPlanner가 경로 점을 비용 지도로 미분했다면, 이 연구는 그 사이에 "보행 제어기가 이 명령에 어떻게 반응하나"를 끼웠다.
+코드 공개는 확인하지 못했다.
+
+**동작 방식.** 정책은 깊이 8프레임, 2D 국소 목표, 최근 명령 10쌍, 고유 감각 이력의 16차원 잠재를 받아 앞으로의 (전진 속도, 요 각속도) 명령열을 낸다. 예측기는 해석적 SE(2) 적분에 학습 잔차를 더한 것이고, 정책 학습 동안 얼려 둔다.
+예측한 자세 위에서 궤적, 발자국 여유, 끝점, 명령 손실을 계산해 정책으로 역전파한다. 배포 모델은 5.39M 파라미터이고 Jetson Orin NX에서 한 번에 12.00 ms다.
+폐루프 정책 학습에는 시뮬에서 학습한 현재 상태 예측기를 썼다. 이 예측기는 시뮬 일반 움직임의 10 s 위치 오차를 해석 모델 63.24 cm에서 9.08 cm로 줄였다(약 −86 %, 표 2).
+실물 데이터로 fine-tuning한 예측기는 Go2 실측 기록의 5 s 위치 오차를 63.84 cm에서 36.84 cm로 줄였다(−42.3 %, 표 4). 이것은 폐루프 시험과 다른 예측기다.
+Isaac Lab 폐루프(Go2, 0.5 m/s 상한, Cluttered-Easy·Hard 각 750 에피소드)의 목표 도달은 쉬운 장면에서 해석 모델과 학습 예측기가 둘 다 97.60 %였고(표 5), 어려운 장면에서 92.93 %에서 95.20 %로 올랐다.
+어려운 장면의 충돌은 41번에서 31번으로, 끝점 오차는 6.5 cm 줄었다. 실물 주행은 그림에 실은 네 번이다.
+
+**travplan에 주는 의미.** ==시뮬 예측 오차를 86 % 줄인 예측기로 학습하자, 어려운 장면에서 도달은 17번 늘고(+2.27점) 충돌은 10번 줄었다(41 → 31).==
+예측이 나아지면 도달과 충돌이 함께 나아졌고, 쉬운 장면에서는 도달이 그대로였다. travplan에서는 rollout에 plant 지연을 넣자 레벨 3 도달이 221에서 239/360으로 오르고 치명이 55에서 4로 줄었다(TP-0150).
+어느 쪽이 더 크게 움직일지는 미리 알 수 없다. 그래서 travplan은 모델을 고칠 때마다 도달과 치명을 함께 폐루프 짝 비교로 본다.
+학습 방법으로는 Planner D의 손실이 계획의 실행 결과를 보지 못하는 문제(경사로를 지나친 Planner D, TP-0078)에 맞는다. Planner D의 손실은 MPPI 교사를 흉내 내는 flow matching이라 실행 결과로 가는 미분 경로가 없다.
+이 연구처럼 `LagSlipSwerveModel`을 미분 가능하게 굴려 Planner D 출력의 실행 결과에 TravMap cost를 거는 보조 손실을 둘 수 있다.
+다만 travplan의 치명 cost는 문턱이라 기울기가 거의 0이다. 위 `plan_loss`처럼 흐린 cost($c_{\text{blur}}$)를 써야 한다.
+
+![Differentiable Motion Prediction Fig. 1](https://arxiv.org/html/2612.04842v1/navigation_teaser_compact_rev4_noborder.png)
+*그림 — Differentiable Motion Prediction (Fig. 1): 깊이와 고유 감각 이력에서 속도 명령을 내고, 실행 응답 예측기를 거쳐 미분해 학습하는 4족 내비 정책. 출처: [arXiv:2612.04842](https://arxiv.org/abs/2612.04842)*
 
 ### B.7 비교
 
@@ -1452,6 +1494,25 @@ $$ c_t = f\big(\psi(o_i),\ \phi(o_t, o_g),\ m\big) $$
 
 </details>
 
+#### LiteNWM: NoMaD의 후보를 잠재 world model로 굴려 보고 고른다
+
+**LiteNWM**([arXiv:2610.12368](https://arxiv.org/abs/2610.12368), 2026-10, Nanjing University·Imperial College London·Sony AI·BUPT)은 얼린 NoMaD가 낸 후보 궤적 16개의 결과를 잠재 공간에서 예측해 하나를 고른다.
+영상 목표 내비 실물 30회(장면 셋 × 10회)에서 성공률이 NoMaD 43.3 %에서 83.3 %로 올랐다. 코드 공개는 확인하지 못했다.
+
+**동작 방식.** 얼린 DINOv3 인코더와 작은 어댑터가 최근 4프레임과 목표 영상을 상태마다 한 번만 인코딩한다. 행동 조건 예측기가 후보마다 4스텝 뒤까지의 잠재를 한꺼번에 예측하고,
+채점기가 후보별 결과 변화(ATE, FDE 등)를 예측한다. 예측기와 채점기는 셋씩의 앙상블이다. CEM으로 한 번 다듬은 뒤, 학습한 수락 게이트를 넘는 도전자가 없으면 직전 궤적을 그대로 쓴다.
+후보마다 픽셀 영상을 생성해 채점하던 NWM보다 상태당 계산이 RTX 5090에서 16.86배(NWM-S 대비) 빠르다.
+실물 장면별 성공률은 열린 실내 70 → 90 %, 어수선한 실내 40 → 90 %, 실외 마당 20 → 70 %다(표 V). 대신 Go2 EDU의 Jetson Orin에서 계획 한 번이 평균 2.228 s(P95 3.883 s)로, NoMaD(0.651 s)의 세 배를 넘는다(표 XI).
+
+**travplan에 주는 의미.** B.17의 "후보를 여럿 내고 따로 고른다"에서 고르는 쪽을 학습한 world model로 채운 판이다.
+travplan은 TravMap 위의 cost와 치명 검사로 후보를 채점하므로 미래를 상상할 모델이 필요 없다. 그래서 world model 자체는 가져오지 않는다.
+가져올 것은 수락 게이트다. Planner D도 직전 계획을 한 칸 밀어 후보에 넣지만(`keep_previous`), 점수가 조금만 낮아도 새 후보로 바꾼다(`argmin`).
+"도전자는 직전 계획보다 문턱 이상 나아야 바꾼다"는 규칙은 계획이 주기마다 다른 모드로 흔들리는 것을 줄인다. 이 흔들림이 travplan에서 실제로 문제인지는 재지 않았다.
+계획 한 번에 2.2 s가 걸리는 모델은 Controller 주기(0.1 s)는 물론 Planner D의 계획 주기에도 맞지 않는다. 쓴다면 B.6b의 결론대로 위층이다.
+
+![LiteNWM Fig. 1](https://arxiv.org/html/2610.12368v2/fig1.png)
+*그림 — LiteNWM (Fig. 1): 행동 조건 잠재 미래를 예측해 후보 궤적을 채점하는 구조와 주요 결과. 출처: [arXiv:2610.12368](https://arxiv.org/abs/2610.12368)*
+
 ### B.6b VLA와 도시 보행 내비: 언어·영상 기반 모델이 행동까지 낸다
 
 **2024년부터 시각 내비 기반 모델은 두 방향으로 커졌다.** 하나는 인터넷 규모 VLM을 로봇 행동 출력까지 학습시킨 VLA(vision-language-action)다.
@@ -1468,6 +1529,9 @@ $$ c_t = f\big(\psi(o_i),\ \phi(o_t, o_g),\ m\big) $$
 | 2025 | MolmoAct | 영상 + 지시 → 깊이 토큰 → 영상 위 궤적 선 → 행동 토큰 | 7B 두 가지, 사전학습 2,630만 표본 + 자체 궤적 10,689개 | [allenai/molmoact](https://github.com/allenai/molmoact) 0.4k(Apache-2.0), 가중치·데이터 공개 |
 | 2025 | VAMOS | 영상 + 목표 좌표 문장 → 영상 위 2D 경로 후보. 로봇별 affordance 모델이 후보를 고른다 | PaliGemma 2 3B, 공개 자료 3종 + Spot 29.8시간 | [vamos-vla/vamos](https://github.com/vamos-vla/vamos) 0.1k(추론·배포만, 라이선스 표기 없음) |
 | 2026 | Can VFMs Navigate? | GNM, ViNT, NoMaD, NaviBridger, CrossFormer 실측 평가 | 로봇 2종, 실내외 환경 5곳 | 공개 예정 |
+| 2026 | VLA 이동 내비 벤치마크 | 조작용 VLA 넷과 ACT를 RGB(+깊이·LiDAR) → 선·각속도로 미세 조정 | Gazebo 다섯 범주, 실물은 정성 3회 | 확인하지 못했다 |
+| 2026 | HumiAct | 영상 + 하위 과제 문장 → 전신 동작 묶음(GR00T 구조) → BeyondMimic 추종기 | Isaac Lab 15경로, 33자유도 휴머노이드 실물 | 확인하지 못했다 |
+| 2026 | GR00T 2 | 영상 + 지시 → 미래 영상과 행동 묶음을 함께 denoise(world action model) | 사람 영상 40만 시간 + 로봇 2.35만 시간, Turbo 2B | 코드 12월 공개 예정(연구 페이지), 가중치 미확인 |
 
 **OpenVLA — 공개된 7B VLA**([arXiv:2406.09246](https://arxiv.org/abs/2406.09246), 2024, Stanford 등,
 [코드](https://github.com/openvla/openvla)). Llama 2 언어 모델에 DINOv2와
@@ -1634,6 +1698,58 @@ HTL처럼 학습 때 경로에 잡음을 넣고 다시 뽑는 것은 B.9 Path-co
 
 ![UrbanVLA Fig. 1](https://arxiv.org/html/2510.23576v2/UrbanVLA-Pipeline.png)
 *그림 — UrbanVLA (Fig. 1): 시뮬과 웹 영상으로 지도 학습한 뒤, 시뮬과 실물을 섞은 자료로 오프라인 RL 미세 조정을 하는 두 단계 파이프라인. 출처: [arXiv:2510.23576](https://arxiv.org/abs/2510.23576)*
+
+#### 조작용 VLA 넷과 ACT를 이동 내비에 미세 조정했다: 영상만으로는 안전 과제를 거의 못 푼다
+
+**VLA 이동 내비 벤치마크**([arXiv:2611.38808](https://arxiv.org/abs/2611.38808), 2026-11, Nokia Bell Labs)는 조작용으로 만든 VLA 넷(GR00T N1.6, π0.5, OpenVLA-OFT, SmolVLA)과 ACT를
+같은 이동 내비 자료로 미세 조정해 비교했다. ==결론은 "적응은 되지만 일반화는 좁다"이고, 가장 나은 GR00T N1.6도 LiDAR가 있어야 안전 과제를 절반 넘게 풀었다.== 코드와 자료의 공개는 확인하지 못했다.
+
+**동작 방식.** Gazebo(ROS 2 Humble)에 다섯 범주(C1–C5)의 과제를 만들었다. 기본 움직임, 조합한 내비, 센서를 일부 끈 안전 제약 내비 등이고, 분포 안(ID)과 분포 밖(OOD) 변화를 따로 잰다.
+입력은 1인칭 RGB, 13차원 주행 거리계, 언어 지시이고, 깊이와 2D LiDAR를 선택으로 더한다. 출력은 선속도와 각속도이고, 20 Hz 폐루프로 돈다.
+안전 제약 범주(C5)의 ID 성공률은 GR00T가 RGB 8 %, RGB-깊이 30 %, RGB-깊이-LiDAR 58 %다. π0.5는 깊이를 더하면 15 %에서 30 %로 올랐다가 LiDAR까지 더하면 8 %로 떨어졌고, OpenVLA-OFT는 세 설정 모두 0 %였다.
+장면·카메라·시작 자세 같은 시각 변화에서는 GR00T가 대략 70 % 위를 지켰다. 학습에 없던 숫자 명령은 어느 모델도 일반화하지 못했고, 학습한 궤적보다 긴 거리를 시키면 GR00T의 오차가 커졌다.
+실물은 Kelo Robile 기반 로봇에서 GR00T 정책으로 목표 내비 세 번을 정성적으로만 보였다.
+
+**travplan에 주는 의미.** B.6b의 결론(VLA는 Planner 위층)을 VLA 쪽에서 직접 잰 결과다. RGB만으로 8–15 %라는 것은 기하를 명시적 표현(TravMap)으로 두는 travplan의 결정과 같은 쪽이다.
+숫자 명령을 일반화하지 못한다는 결과로 보면, NaVILA식 "앞으로 75 cm" 같은 중간 행동도 그대로 믿기 어렵다. 이 벤치마크는 NaVILA 같은 VLN 모델을 시험하지 않았으므로, 이것은 travplan의 추론이다. VLA를 위층에 두더라도 거리와 좌표는 아래층(Guidance, Planner D)이 TravMap 위에서 다시 정해야 한다.
+센서 조합을 바꾸면 모델 순위가 뒤집혔다(GR00T는 LiDAR로 오르고 π0.5는 LiDAR로 내렸다). 그래서 위층 VLA를 고를 때도 travplan의 실제 센서 구성(전면 LiDAR 1 + 카메라 5, TP-0060)으로 재야 한다.
+수치는 모두 Gazebo의 것이고, 실물 정량 결과는 없다.
+
+![VLA 이동 내비 벤치마크 Fig. 1](https://arxiv.org/html/2611.38808v1/fig1.png)
+*그림 — VLA 이동 내비 벤치마크 (Fig. 1): 과제 범주의 예와 분포 밖 변화의 종류. 출처: [arXiv:2611.38808](https://arxiv.org/abs/2611.38808)*
+
+#### HumiAct: 휴머노이드의 이동과 조작을 VLA 하나가 전신 동작 묶음으로 낸다
+
+**HumiAct**([arXiv:2611.37799](https://arxiv.org/abs/2611.37799), 2026-11, USTC·Honor·Beihang University·USTB)는 세 층이다. LLM Planner가 지시를 하위 과제 문장으로 나누고, GR00T 구조(flow matching 행동 transformer)의 공유 VLA가
+몸 관절·뿌리 방향·머리·손의 전신 동작 묶음을 내고, BeyondMimic 추종기가 그 참조를 50 Hz로 따라간다. 코드 공개는 확인하지 못했다.
+
+**결과.** Isaac Lab 시뮬에서 직접 내비 15경로의 성공률이 86.7 %로 GR00T(66.7 %)보다 높다. LLM이 계획한 장애물 경로 15개에서도 53.3 % 대 33.3 %로 높지만, 충돌 비율도 46.7 % 대 26.7 %로 함께 높다(표 2).
+이동과 상호작용을 잇는 32회에서 끝까지 해낸 것은 5회(15.6 %)이고, GR00T는 2회다. 학습 때만 쓰는 V-JEPA 2 교사로 영상 특징을 증류해, 추론 비용 없이 다섯 가지 영상 교란의 평균 성공률이 84.0 %(GR00T 77.3 %)다.
+실물(33자유도 휴머노이드)은 기본 동작마다 세 번씩이다.
+
+**travplan에 주는 의미.** 층 나누기가 travplan과 같다. 느린 언어 Planner, 동작 묶음을 내는 학습 정책, 빠른 추종기가 각각 Planner 위층, Planner, Controller에 해당한다.
+결과를 읽는 법도 travplan의 게이트와 같아야 한다. 15경로에서 20점은 세 경로이고, 성공이 늘 때 충돌도 늘었다. 성공률 하나로는 채택을 정할 수 없고, 치명·충돌을 함께 짝 비교해야 한다(CLAUDE.md 2층 게이트).
+
+![HumiAct Fig. 2](https://arxiv.org/html/2611.37799v1/HumiAct_Fig2.png)
+*그림 — HumiAct (Fig. 2): LLM Planner의 하위 과제, 공유 VLA의 전신 동작 묶음, 동작 추종기로 이어지는 구조. 출처: [arXiv:2611.37799](https://arxiv.org/abs/2611.37799)*
+
+#### 2026-11의 두 발표: world action model GR00T 2와 Gemini Robotics 2.5
+
+**GR00T 2는 미래 영상과 로봇 행동을 diffusion transformer 하나로 함께 denoise하는 "world action model"이다**(NVIDIA, 2026-11-09 CoRL 발표, [NVIDIA 블로그](https://blogs.nvidia.com/blog/robotics-simulation-advancements-corl/), [연구 페이지](https://research.nvidia.com/labs/gear/gr00t-2/)).
+행동 묶음을 실행하고 다시 예측하기를 되풀이하며, 로봇별 작은 머리가 출력을 모터 명령으로 바꾼다. 학습 자료는 1인칭 사람 영상 402,730시간, UMI 손잡이 시연 10,184시간, 로봇 원격조종 23,500시간이다.
+대상 로봇에서 본 적 없는 50과제(22자유도 손 둘의 양팔 로봇)에서 zero-shot 평균 성공률 40 %(50과제 중 40과제에서 한 번 이상 성공), 과제당 시연 1개로 71 %, 5개로 95 %다. 공개 벤치마크가 아니라 NVIDIA 자체 시험이다.
+2B 판 GR00T 2 Turbo는 RTX 5090에서 예측 한 번에 38 ms, Unitree G1의 Jetson AGX Thor에서 124 ms가 걸리고, 그 아래에서 SONIC 전신 제어기가 50 Hz로 돈다.
+연구 페이지는 "코드 12월 공개"라고 적었다. 2026-12-06 현재 가중치 공개 여부와 라이선스는 확인하지 못했다. 같은 발표에서 함께 소개한 Isaac Lab 3.0(정식판 v3.0.0은 2026-10-20 릴리스)은 Newton과 PhysX를 한 과제 API로 묶었다. Isaac Sim은 선택 사항이 됐고, 쓸 때는 Isaac Sim 6.2 기준이다([릴리스](https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0)).
+
+**Gemini Robotics 2.5는 7월의 2판에 이은 Google DeepMind의 VLA다**(2026-11-10, [블로그](https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/)).
+200과제에서 이전 기준보다 과제 종류에 따라 성공률이 30–100 % 높고 완료가 20–30 % 빠르다고 적었다. 공개 벤치마크는 아니다.
+추론 시점 안내로 장애물 주변의 안전한 완료가 33 %, 사람 주변이 43 % 늘었다고 했고, 로봇 지시 탈옥 시험 ASIMOV-Jailbreak를 공개했다. Mercedes-Benz 공장의 부품 키팅에서 Apollo 2 휴머노이드가 96 %를 냈다.
+배포는 파트너에게 진행 중이다. 안전 안내가 복잡한 환경에서 움직이는 데 도움이 된다고 적었지만, 내비 수치는 없다.
+
+**travplan에 주는 의미.** 두 발표 모두 조작 중심이고 내비 수치가 없다. 읽을 흐름은 둘이다.
+첫째, VLA의 행동 머리가 "미래 영상까지 예측하는 world model"로 옮겨 가고 있다. 위 LiteNWM이 후보의 결과를 상상해 고르는 일을 별도 모델로 했다면, GR00T 2는 그것을 정책 안에 넣었다.
+둘째, 휴머노이드에서도 124 ms의 VLA 아래에 50 Hz 전신 제어기를 둔다. "VLA는 위층, 빠른 추종은 아래층"이라는 B.6b의 결론이 산업 발표에서도 그대로다.
+travplan P1은 Isaac Sim 6.0과 ROS 2를 전제로 한다. Isaac Lab 3.0의 Isaac Sim 경로로 옮기려면 Isaac Sim 6.2로 올려야 한다.
 
 ### B.6c 시연 투어와 위상 그래프: 멀티모달 지시를 좌표 없이 푼다
 
@@ -2129,6 +2245,26 @@ RGB만 쓰는 사전학습 내비 정책에 재학습 없이 붙이는 충돌 �
 가져올 것은 "후보를 버리지 않고 밀어서 고친다"는 점이다. 지금 `planner_df`는 치명 비율이 높으면 Guidance로 바꾼다. 치명 셀 근처의 후보를 cost 기울기로 조금 밀어 살리는 판을 폴백 앞에 둘 수 있다.
 다만 TP-0143에서 cost 안내 샘플링(`planner_dg`)은 3/30으로 무너졌다. 미는 힘은 생성 중이 아니라 생성 뒤 한 번만 걸어야 한다.
 
+#### Passage-Conditioned Navigation: 충돌이 없어도 진입 자세가 틀리면 계단에서 넘어진다
+
+**Passage-Conditioned Navigation**([arXiv:2611.25788](https://arxiv.org/abs/2611.25788), 2026-11, Columbia University·Tsinghua University)은 바퀴-다리 로봇이 계단·턱을 넘기 직전 0.7 m의 "진입 관문"에서
+옆 어긋남(0.10 m)과 방향(10°)을 검사한다. 벗어나면 제자리에서 돌거나 0.3 m 물러나 다시 접근한다. 학습도 로봇 모델도 쓰지 않는 규칙이다.
+실물로는 턱 셋이 있는 270.9 m 실외 경로를 대회 날 여섯 번 돌았고, 2026 Global Open-source AI Challenge 전지형 순찰 과제에서 제출 2,999건 중 3위였다. 내비·평가 코드와 벤치마크를 논문의 보조 자료로 공개했다.
+
+**동작 방식.** 시연 주행 한 번에서 계단·턱을 넘은 사건마다 넘은 위치와 방향, 걸음새 구간, 속도 상한, 접근 창을 저장한다. 실행 때는 LiDAR 국소 격자로 장애물을 피하며 저장한 경로를 따라가다가, 사건 앞에서 관문을 검사한다.
+운동학 시뮬에서 턱 0.76 m 앞에 옆 어긋남(0–0.4 m)과 방향 어긋남(0–30°)을 넣었을 때, 넘는 순간 두 한계를 모두 지킨 비율은 일반 추종 22.4 %, 접근 창 47.6 %, 관문 100 %다(표 2). 위치 추정 잡음을 넣으면 24.1, 46.0, 88.6 %다(표 3).
+대가는 시간이다. 어긋난 곳에서 턱을 넘기까지의 평균 시간이 4.2 s에서 11.3 s로 늘었다.
+접촉 시뮬에서 옆으로 밀린 계단 오르기 180번은 정렬하면 넘어짐이 0번, 저장한 방향을 무시하면 9번이었다(p = 0.004). 높이 0.32 m 돌망태 턱은 관문 안에서 들어간 225번 중 5.3 %, 밖에서 들어간 2,700번 중 12.3 %가 넘어졌다.
+비교는 모두 자체 절제이고, 다른 내비 방법과는 비교하지 않았다.
+
+**travplan에 주는 의미.** ==plant 레벨 3 경사로의 시간 초과(TP-0151)와 같은 종류의 실패다.== 레벨 3 경사로는 중심이 지날 띠가 0.2 m라, 칸 cost가 낮은 경로라도 진입 자세가 어긋나면 지나가지 못한다.
+2026-10-04 사용자 결정으로 이 실패는 plant 로봇의 설계 한계로 보고 닫았다. 다시 연다면 이 논문의 처방이 가장 싸다. 경사로 진입점 앞에서 옆 어긋남과 방향을 검사하고, 벗어나면 물러나 다시 접근하는 규칙을 Controller 위에 둔다.
+학습이 필요 없고, 판정 기준이 "이 경로를 지날 수 있나"가 아니라 "이 자세로 들어가면 지나가나"로 바뀐다. 위 Feasibility-Guided Planning이 방향별 실행 가능성을 지도 전체에 넣는다면, 이 논문은 같은 정보를 진입점 하나의 규칙으로 줄였다.
+다만 관문은 어긋난 곳에서 턱을 넘기까지의 평균 시간을 4.2 s에서 11.3 s로 늘렸다. 시간 초과가 병목인 travplan에서는 이 대가가 작지 않으므로, 도달과 시간 초과를 함께 짝 비교해야 한다.
+
+![Passage-Conditioned Navigation Fig. 1](https://arxiv.org/html/2611.25788v1/overview_hero.png)
+*그림 — Passage-Conditioned Navigation (Fig. 1): 경로 재생은 계단·턱 앞에서 진입 자세를 맞추지 못하고, 기존 처방은 로봇 모델이나 많은 시행이 필요하다는 문제 제기. 출처: [arXiv:2611.25788](https://arxiv.org/abs/2611.25788)*
+
 | 연구 | 층위 | 핵심 | travplan 적용 |
 |---|---|---|---|
 | TRG-planner | 전역 경로(비학습) | 위험 가중 그래프, 계층 관리, 대규모 실시간 | `GuidancePlanner` 대안·비교 기준 |
@@ -2142,6 +2278,7 @@ RGB만 쓰는 사전학습 내비 정책에 재학습 없이 붙이는 충돌 �
 | Feasibility-Guided Planning | 전역 경로(학습 비용 + Dijkstra) | 정책마다 높이 지도 → 추종 보상 회귀, 8방향 텐서, VAE 분포 밖 가중 | Guidance 간선에 Controller 실행 가능성을 곱한다(TP-0151을 다시 열 경우) |
 | Occlusion-Aware Stability-Oriented Planning | 궤적 계획(CEM, 비학습) | 지형 맞춤 불확실성 → 자세·접촉 분산 벌점 | 위험 항을 자세 단위로 두는 후보(상세는 인식 A.2b.7) |
 | CARE | 학습 Planner 뒤 안전 층(비학습) | 추정 깊이 척력장으로 궤적을 밀어낸다 | 폴백 전에 치명 근처 후보를 밀어 고치는 판 |
+| Passage-Conditioned Navigation | 경로 추종 위 진입 규칙(비학습) | 계단·턱 앞 0.7 m 관문에서 옆 어긋남·방향 검사, 벗어나면 물러나 재접근 | 경사로 진입 관문(TP-0151을 다시 열 경우) |
 
 ---
 
@@ -5016,8 +5153,8 @@ B.16.8에는 지형을 모르는 전신 동작을 넘기는 원격조종 NEXUS�
 | 2025 | RAI Institute·Boston Dynamics | Boston Dynamics와 RAI Institute의 Atlas RL 협력 발표(02-05, 이때 이름 Robotics and AI Institute, Spot 5.2 m/s 기록 공개), Sumo 1저자의 MuJoCo iLQR 전신 MPC(CMU, 03), Spot 고속 RL(04), judo와 ReLIC(06), Boston Dynamics·TRI의 Atlas 대형 행동 모델(08-20), 타이어 세우기 블로그(10), Spot 탁구 전신 MPC(10) |
 | 2025 | 다른 연구실의 사족 | 라이보2 프리프린트(03-26), Raibo 고속 내비(Science Robotics, 05), unitree_rl_lab 공개(06) |
 | 2025 | 다른 연구실의 휴머노이드 | ASAP(CMU·NVIDIA, 02), BeamDojo(02)와 HPC(03, 둘 다 인식 문서 A.8), Berkeley Humanoid Lite(04), AMO·VideoMimic(05), GMT(06), BeyondMimic(08), Agility 전신 제어 기반 모델(08-28) |
-| 2026 | NVIDIA | GR00T N1.6 기술 블로그(01), GTC 2026의 GR00T N1.7 발표(03-16), MotionBricks(04), HumanoidMimicGen(05), 연구용 기준 휴머노이드 발표(05-31), GRAIL(06), SONIC의 Science Robotics 게재(08-12), Isaac Lab 3.0 Early Access(09-16) |
-| 2026 | Google DeepMind | Boston Dynamics와 새 Atlas에 Gemini Robotics를 얹는 공동 연구 발표(CES, 01-05), Apptronik Apollo 2 공개(06-30), Gemini Robotics 2(07-30) |
+| 2026 | NVIDIA | GR00T N1.6 기술 블로그(01), GTC 2026의 GR00T N1.7 발표(03-16), MotionBricks(04), HumanoidMimicGen(05), 연구용 기준 휴머노이드 발표(05-31), GRAIL(06), SONIC의 Science Robotics 게재(08-12), Isaac Lab 3.0 Early Access(09-16)·정식판 v3.0.0(10-20), CoRL의 GR00T 2 발표(11-09, B.6b) |
+| 2026 | Google DeepMind | Boston Dynamics와 새 Atlas에 Gemini Robotics를 얹는 공동 연구 발표(CES, 01-05), Apptronik Apollo 2 공개(06-30), Gemini Robotics 2(07-30), Gemini Robotics 2.5(11-10, B.6b) |
 | 2026 | 취리히 | AME-2(01), Kamino(03), RSL 동작 생성 + 동작 추종 휴머노이드(04), Flexion Reflect v1.0(06-29), 인라인 스케이트 휴머노이드(06), Niantic Spatial·Flexion·NVIDIA의 현장 복제 학습(07, A.8.1), 구름사다리 휴머노이드(08), Watch Your Step(10) |
 | 2026 | RAI Institute·Boston Dynamics | ZEST(arXiv 01, Science Robotics 08-12), UMV 설계 논문(02)과 후속 셋(03–08), judo v0.0.7(03)과 v0.1.0(04), Roadrunner 영상(03), Sumo(v1 04-09, v3 09-09), 샘플링 MPC 시연 + 희소 보상 RL(08), SoftBank의 RAI Institute 인수 합의 보도(09-18, CFIUS 심사 중) |
 | 2026 | 다른 연구실의 사족 | 라이보2의 Nature 게재(09-23) |
@@ -9641,9 +9778,15 @@ NavDP에서 출발한 X-NavDP는 RL 후학습으로 시뮬 성공률을 23점 �
 | Feasibility-Guided Planning (2026-02, ICRA 2026(arXiv 주석)) | 높이 지도 조각 + 속도 명령 | 정책별 실행 가능성 8방향 텐서 → Dijkstra | rollout 추종 보상 회귀 | A1 실물 혼합 지형 70% | 미확인 | B.9 |
 | Occlusion-Aware Stability-Oriented Planning (2026-09, 프리프린트) | LiDAR·깊이 → 푸리에 지형 | 맞춤 불확실성을 자세·접촉으로 전파, CEM | 비학습 최적화 | Gazebo, Husky·Jackal 실외 6곳 | 미확인 | B.9, 인식 A.2b.7 |
 | CARE (2025-06, CoRL 2025) | RGB → 추정 깊이 | 사전학습 정책 궤적을 척력장으로 밀어냄 | 비학습 부착 층 | 여러 실물 로봇 | 프로젝트 페이지 | B.9 |
+| LiteNWM (2026-10, 프리프린트) | RGB 이력 + 목표 영상 | NoMaD 후보 16개를 잠재 world model로 굴려 채점, 수락 게이트 | 얼린 제안기 + 학습 예측기·채점기 | Go2 실물 30회 43→83 % | 확인하지 못했다 | B.6 |
+| VLA 이동 내비 벤치마크 (2026-11, 프리프린트) | RGB(+깊이·LiDAR) + 지시 | 조작용 VLA 넷 + ACT를 속도 명령으로 미세 조정 | 모방(미세 조정) | Gazebo, 실물 정성 3회 | 확인하지 못했다 | B.6b |
+| HumiAct (2026-11, 프리프린트) | RGB + 하위 과제 문장 | LLM Planner → 공유 VLA 전신 동작 묶음 → 동작 추종기 | 모방 + 학습 때만 V-JEPA 2 증류 | Isaac Lab 15경로, 휴머노이드 실물 | 확인하지 못했다 | B.6b |
+| Passage-Conditioned Navigation (2026-11, 프리프린트) | LiDAR 국소 격자 + 시연 경로 | 계단·턱 앞 진입 관문 검사와 재접근 | 비학습 규칙 | 바퀴-다리 실물 270.9 m | 보조 자료로 공개 | B.9 |
+| Differentiable Motion Prediction (2026-12, 프리프린트) | 깊이 + 고유 감각 이력 | 얼린 실행 응답 예측기를 거쳐 명령 정책을 미분 | 미분 가능한 궤적 손실 | Isaac Lab Go2, 실물 주행 4회 | 확인하지 못했다 | B.4b |
+| DifiNav (2026-12, 프리프린트) | 깊이 4프레임 | BEV 기억에서 ESDF 예측, 확산 B-스플라인 후보 + ESDF critic | 모방 + 학습 때만 충돌 에너지 손실 | Isaac Sim 2,000 에피소드, 실물 없음 | 확인하지 못했다 | B.3 |
 
 **공통점.**
-- **후보를 여럿 내고 따로 고른다.** NavDP는 critic이, Slow Brain은 VLM이, VAMOS는 affordance 함수가, JPPD는 규칙 점수가 고른다. S2E와 MIMIC은 앵커마다 점수를 함께 배운다.
+- **후보를 여럿 내고 따로 고른다.** NavDP와 DifiNav는 critic이, Slow Brain은 VLM이, VAMOS는 affordance 함수가, LiteNWM은 잠재 world model이, JPPD는 규칙 점수가 고른다. S2E와 MIMIC은 앵커마다 점수를 함께 배운다.
   travplan Planner D도 같은 꼴이다(후보 16개 + 규칙 선택기).
 - **모방으로 시작하고 RL로 다듬는다.** X-NavDP, Beyond Imitation, S2E, UrbanVLA가 이 순서다. 시연은 분포를, RL은 시연에 없던 회복과 우회를 준다.
   RL만으로 시작한 연구는 DreamFlow처럼 작은 높이 지도 입력을 쓴 경우다.
@@ -9654,6 +9797,7 @@ NavDP에서 출발한 X-NavDP는 RL 후학습으로 시뮬 성공률을 23점 �
 **차이점.**
 - **표현.** RGB·RGB-D를 바로 쓰는 쪽(NavDP 계열, LoGoPlanner, S2E, MIMIC, UrbanVLA, CARE)과 높이 지도를 쓰는 쪽(DreamFlow, Feasibility-Guided Planning, VAMOS의 아래층, Occlusion-Aware Stability-Oriented Planning)으로 나뉜다.
   영상 쪽은 자료를 싸게 늘리고 의미를 얻지만, 연석 높이와 구덩이 깊이를 명시하지 않는다. 지도 쪽은 기하가 검사 가능하고 시뮬과 실물의 차이가 작지만, 지도 품질에 묶인다.
+  그 사이에 깊이 영상에서 거리장(ESDF)을 예측해 명시적 기하를 망 안에서 다시 만드는 쪽(DifiNav)이 생겼다. VLA 이동 내비 벤치마크에서는 RGB만 쓴 VLA가 안전 과제를 GR00T 8 %, π0.5 15 %만 풀었다.
 - **RL 신호.** 에피소드 결과 보상(Beyond Imitation, S2E의 PPO), 학습한 Q(X-NavDP), 오프라인 Q(UrbanVLA의 IQL), 정확한 가능도의 정책 기울기(ReinFlow), 개루프 후보 채점(travplan TP-0066)이 있다.
   에피소드 보상은 간단하지만 신호가 드물다. Q는 다단계 결과를 후보 하나에 돌려주지만 critic을 따로 배워야 하고 과대평가 위험이 있다. 개루프 채점은 가장 싸지만 몇 초 뒤에 드러나는 결과를 보지 못한다.
 - **불확실성 처리.** 분포 밖 가중(Feasibility-Guided Planning의 VAE), 맞춤 분산의 자세 전파(Occlusion-Aware Stability-Oriented Planning), 센서 밖 상상(DreamFlow), 예측 흩어짐으로 보수성 조절(JPPD)이 있다.
