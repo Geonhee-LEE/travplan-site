@@ -2396,6 +2396,7 @@ TP-0150의 CPU 실행 8 에피소드(권장 L1 + plant, bumps_potholes 레벨 3)
 | 폐루프 | TP-0150 `mppi_plant_lag` 8 에피소드(guidance·planner_df, seed 0–3) | 성공·시간·경로 길이·roll·pitch·GT cost·jerk가 모두 같음 |
 
   테스트로 고정했다. `tests/test_gpu_paths.py`는 광선 투사와 플래그 전달을, `tests/test_core.py`는 지도의 비트 단위 동일과 "CPU `sqrt`가 CUDA와 다르다"는 전제를 본다.
+  torch 2.14(2026-12 확인)에서는 CPU `sqrt`도 정확히 반올림되어 이 전제 검사를 건너뛴다. `atan`은 여전히 CPU와 CUDA가 달라(무작위 10만 개 중 약 1만 개) 왕복은 남긴다.
 - **속도(벤치마크 16개를 함께 돌린 부하 상태).** LiDAR 스캔 292 → 26 ms, 지도 생성 276 → 30 ms, 에피소드 약 200 → 57 s다.
   이제 에피소드 시간의 대부분은 CPU에서 도는 Controller다.
 - **판단.** 다음 L1 비교 시리즈부터 `--device cuda`로 돌린다. 결과가 같으므로 따로 결정할 것이 없다.
