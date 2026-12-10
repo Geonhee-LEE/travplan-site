@@ -344,6 +344,12 @@ arXiv가 없어 DOI로 링크했다.
 | OpenVLA | 2024.06 | 공개 7B VLA, 행동을 256구간 토큰으로 | B.6b | [논문](https://arxiv.org/abs/2406.09246) · [코드](https://github.com/openvla/openvla) |
 | Mobility VLA | 2024.07 · CoRL 2024 | 긴 문맥 VLM이 시연 투어에서 목표 프레임만 고르고 위상 그래프가 waypoint를 냄. 계층을 없애면 0% | B.6c | [논문](https://arxiv.org/abs/2407.07775) |
 | π0 | 2024.10 · RSS 2025 | VLM + flow matching 행동 전문가, Euler 10스텝 | B.6b, B.8.0 | [논문](https://arxiv.org/abs/2410.24164) · [코드](https://github.com/Physical-Intelligence/openpi) |
+| π0.5 | 2025.04 | 처음 보는 집에서 이동 조작기의 정리 과제. openpi로 가중치 공개(2025-09) | B.6b | [논문](https://arxiv.org/abs/2504.16054) · [코드](https://github.com/Physical-Intelligence/openpi) |
+| RTC(real-time chunking) | 2025.06 | 추론 지연 동안 실행될 앞부분을 고정하고 나머지를 인페인팅. +200 ms에도 처리량 유지 | B.6b, A.8 | [논문](https://arxiv.org/abs/2506.07339) |
+| π\*0.6 / Recap | 2025.11 | 시연·교정·자율 경험을 advantage 조건으로 학습하는 VLA RL | B.6b | [논문](https://arxiv.org/abs/2511.14759) |
+| MEM | 2026.03 | 영상 단기 기억 + 글 장기 기억, 15분 과제 | B.6b | [논문](https://arxiv.org/abs/2603.03596) |
+| RL Token | 2026.04 | VLA의 압축 토큰 위 작은 actor-critic 온라인 RL, 정밀 구간 최대 3배 빠름 | B.6b | [논문](https://arxiv.org/abs/2604.23073) |
+| π0.7 | 2026.04 | 프롬프트에 메타데이터·제어 방식·부분 목표 영상. 처음 보는 로봇의 빨래 개기. 가중치 없음 | B.6b | [논문](https://arxiv.org/abs/2604.15483) |
 | NaVILA | 2024.12 · RSS 2025 | 언어로 된 중간 행동 + 보행 RL 정책의 두 층 VLA | B.6b, B.16.1 | [논문](https://arxiv.org/abs/2412.04453) · [코드](https://github.com/AnjieCheng/NaVILA) |
 | Uni-NaVid | 2024.12 | 내비 과제 넷을 한 영상 VLA로, 5 Hz | B.6b | [논문](https://arxiv.org/abs/2412.06224) · [코드](https://github.com/jzhzhang/Uni-NaVid) |
 | CityWalker | 2024.11 · CVPR 2025 | 웹 도시 보행 영상 2,000시간 이상으로 학습한 도시 내비 | B.6b | [논문](https://arxiv.org/abs/2411.17820) · [코드](https://github.com/ai4ce/CityWalker) |
@@ -1434,6 +1440,7 @@ TP-0036에 바로 들어간다)다.
 | Niantic Spatial·Flexion·NVIDIA | 360° 카메라 → 3DGS + 충돌 메시 → NuRec USDZ, RGB 내비 정책이 깊이와 대등(2026-07) | A.8.1 | [블로그](https://flexion.ai/news/niantic-spatial-flexion-and-nvidia-closing-the-sim2real-gap-for-humanoids) · [영상](https://www.youtube.com/watch?v=1XtBPY4i780) |
 | RealSense + LimX Dynamics | 깊이 + cuVSLAM 휴머노이드 자율 내비게이션(GTC 2026-03) | A.8.1 | [발표](https://www.realsenseai.com/news-insights/news/realsense-unveils-first-of-its-kind-humanoid-autonomous-navigation-at-nvidia-gtc/) |
 | Dyna Robotics DYNA-2.1 | 2026-09 발표. 조향 바퀴 네 개 바닥의 반휴머노이드 Taku, VL 오케스트레이터 + DYNA-2 정책(5 Hz) + RL 전신 제어기(100 Hz). 호텔 세탁 1시간 연속, 사람 영상 100만 시간 사전학습 | A.8.1 | [블로그](https://www.dyna.co/dyna-2.1) |
+| Physical Intelligence Pi API 베타 | 2026-10 발표. π 모델 미세조정과 호스팅 추론을 API로. 협력 사례 20건(이름 밝힌 회사 18곳) 영상, 정량 비교·가격·문서 없음, 대기자 명단 | B.6b | [블로그](https://www.pi.website/blog/api-beta) |
 
 ### D.12 IROS 2026 수확 (개요 문서 "학회 수확")
 
