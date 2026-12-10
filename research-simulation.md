@@ -464,6 +464,10 @@ $$ M_{\text{run}} = R_{\text{run}} - C_{\text{OPEX,run}}, \qquad N_{\text{BEP}} 
   절차적으로 만든다. 언어 지시 내비와 다중 로봇 협업 과제를 낸다. 지형 비용이 아니라 인지·추론 평가가 목적이다.
 - **NavVerse**([arXiv:2607.19695](https://arxiv.org/abs/2607.19695)) — 건물 안에서 거리로 나가는 연속 내비 벤치마크다. 실내 100, 실외 50,
   실내에서 실외로 50 장면과 에피소드 1만 개를 담는다. 문 찾기와 경계 통과가 약점으로 드러났다.
+- **I2O2I-Nav**([arXiv:2610.18307](https://arxiv.org/abs/2610.18307), 2026-10, HKU·SJTU·NJU·NeoWa Robotics, [프로젝트](https://i2o2i-nav.github.io/)) — 건물을 나와 거리를 지나 다른 건물로 들어가 물체를 찾는 장거리 임무 벤치마크다.
+  실제 장면 20개(약 11.6만 m²)를 복원해 Isaac Sim에 3DGS 관측과 맞춘 충돌 메시로 올렸고, 실외 구역마다 보행 허용 여부를 달았다. 에피소드 1,374개에서 단일 과제는 40.5–76 %인데, 네 단계를 잇는 임무는 1.15 %(정책을 고정 순서로 연결)와 4.02 %(MODULAR-Agent)에 그친다.
+  단계마다 앞 단계가 실제로 멈춘 자리에서 시작하므로 어느 단계에서 실패가 쌓이는지 드러난다. 주행 준수율 DCR(distance compliance rate)도 함께 재서, 성공률이 74 %와 70 %로 비슷한 두 정책의 준수율이 79.39 %와 54.50 %로 갈린다.
+  평가 로봇은 충돌 제약이 있는 운동학 에이전트라 동역학을 보지 않는다. 2026-11-01 기준 저장소에는 논문과 문서만 있고, 평가 코드와 장면은 공개 예정이다. travplan이 가져올 것은 지표다. TP-0027의 평가 틀에 성공률과 보행 구역 준수율을 함께 적으면 잔디와 연석을 가로질러 도달한 성공을 가려낼 수 있다.
 
 #### 사전식 선호로 생성 정책 조종하기 — 연석을 hard 제약으로 둔 Isaac Sim 배달 벤치마크
 
@@ -523,6 +527,7 @@ $$ \mathcal I_{j+1} = \{\, i \in \mathcal I_j :\ c_j(y_i) \le c_j^{\min} + \vare
 | CostNav | Isaac Sim | 200 m × 200 m 보도망 | 밀도 조절 | ✅ Segway E1 SLA | 공개 | 경제성 지표 |
 | SimWorld-Robotics | UE5 | 절차 생성 도시 | 있음 + 교통 | — | 공개 | 쓰지 않음 |
 | 사전식 조종 벤치마크 | Isaac Sim | ViPlanner 주거지(CARLA Town01), 0.10 m 턱 제약 | 없음 | — (시뮬 60쌍) | 확인 못함 | 치명과 비용을 나눈 지표, 안내 표본 |
+| I2O2I-Nav | Isaac Sim + 3DGS | 복원 장면 20개, 약 11.6만 m² | 확인하지 못했다 | — (운동학 에이전트) | 공개 예정 | 보행 구역 준수율 지표 |
 
 ---
 
@@ -1369,6 +1374,7 @@ ROS 2 토픽 위에서 붙여 보는 데는 충분하다. 다른 하나는 **지
 | Planner·Controller 짝 대조 (2026-11, arXiv) | sim-to-real | Gazebo와 실물 트랙, 같은 코드 | Planner 2 × 추종기 3을 두 환경에서 같은 조건으로 | Spearman 순위 상관, bootstrap 효과 구간 | QCar 1/10 실물 30회 + 시뮬 30회 | ✅ Apache-2.0 | S.6.4 |
 | Failure-Boundary Profiles (2026-11, arXiv) | 평가 지표 | CARLA 장면군 7, Isaac Sim 창고 장면군 3 | 요인 하나를 바꾼 변형에 지나감·멈춤을 인증 | commitment·competence 경계, decision accuracy | 주행 에이전트 7, X-Mobility | ✅ MIT | S.6.5 |
 | EmbodiedSplat (2025, ICCV) | sim-to-real | iPhone RGB-D, 3DGS 메시 | Habitat-Sim 장면에서 미세조정 | sim-real 상관 0.87–0.97 | Stretch 실물, 실내 | 프로젝트 | S.6.4 |
+| I2O2I-Nav (2026-10, arXiv) | 실내·실외 임무 평가 | 복원 장면 20개, 3DGS + 충돌 메시 | 네 단계를 초기화 없이 이어 단계별 실패를 찾는다 | 에피소드 1,374개, 성공률과 보행 구역 준수율 | 운동학 에이전트, 임무 성공 1.15→4.02 % | 공개 예정 | S.2.7 |
 
 ### 공통점
 

@@ -2833,6 +2833,7 @@ A.10.3은 사용자 Notion의
 | 2023–2025 | WVN, SALON, STERLING | 현장 경험 | 수 분 안의 온라인 적응(A.7) | [WVN](https://github.com/leggedrobotics/wild_visual_navigation) 0.3k |
 | 2026 | ViTA, CATNAV, PIVOT | 비전 기반 모델·VLM | SAM2 적응, VLM 비용 지도, 물리적 근거 | — |
 | 2026 | SyNeT, GSAT, Long-Horizon Traversability | 접지 궤적 양성 + 합성 음성·이상 탐지·nnPU | 음성 없는 PU 문제를 정면으로 | GSAT [프로젝트](https://sparolab.github.io/research/gsat/) |
+| 2026 | TravSUITE | 사후 지도와 전문가 궤적 | 인페인팅과 IRL로 cost·속도 분포를 함께 학습(A.10.3) | — |
 
 **RELLIS-3D — 오프로드 인식의 공용 벤치마크**([arXiv:2011.12954](https://arxiv.org/abs/2011.12954), ICRA 2021, Texas A&M·ARL). 오프로드 캠퍼스에서
 LiDAR 스캔 13,556개와 영상 6,235장에 사람이 의미 라벨을 달았다. 도시용 분할 모델이 클래스 불균형과 지형 굴곡 때문에 크게 무너진다는 것을
@@ -3297,10 +3298,93 @@ MPPI rollout은 표본마다 속도가 다르므로, 속도 조건 분산은 `Co
 ![Task-Conditioned Costmaps Fig. 5](https://arxiv.org/html/2605.00261v2/planner_new.png)
 *그림 — Task-Conditioned Costmaps (Fig. 5): 불확실성 가중치를 (1)에서 (4)로 키우면 MPPI 계획이 위험을 감수하는 경로에서 보수적인 경로로 바뀐다. 출처: [arXiv:2605.00261](https://arxiv.org/abs/2605.00261)*
 
+#### ProTrav — 고도 불확실성을 지형 표본으로 cost까지 전파해 MPPI에 넣는다
+
+**ProTrav는 고도 GP(Gaussian Process)의 사후분포에서 공간 상관이 있는 지형 표본을 여러 장 뽑고, 표본마다 cost를 계산해 cost의 평균과 표준편차를 얻는다**
+([arXiv:2610.30839](https://arxiv.org/abs/2610.30839), 2026-10, Tampere University·University of Tartu·Volvo Autonomous Solutions, Zuo 등). 학회와 코드 공개는 확인하지 못했다.
+==음의 장애물이 가려진 절벽 두 장면에서 기준선은 10번 중 0–2번 성공했고, ProTrav(계수 1.645)는 9번 성공했다.==
+
+**동작 방식.** 점군으로 SVGP(sparse variational GP)를 맞춰 연속 고도장을 만든다. 칸마다 따로 뽑지 않고 지도 전체의 결합 사후분포에서 지형을 통째로 뽑는다.
+표본마다 경사, 거칠기, 턱 높이를 계산하고 Hill 함수로 묶어 cost를 낸다. 경사와 턱 높이는 비선형이라 평균 고도로 계산한 cost는 cost의 평균과 다르다(Jensen 부등식).
+평균과 표준편차로 UCB(upper confidence bound) 위험을 만들어 MPPI 비용에 더한다. 표본 수는 본문에서 확인하지 못했다.
+
+**결과.** Gazebo의 Husky로 조건마다 10회 돌렸다. MPPI는 10 Hz, 80스텝, 표본 512개다. 초록의 "기준선 40 % 미만"은 RRT* 기준선이고, 같은 cost를 MPPI로 푼 Base-MPPI는 산악 네 쌍에서 100 %다.
+산악에서 얻은 것은 자세다. 한 쌍의 최대 pitch가 36.66°에서 10.87°로 줄었다. 표준편차 계수를 바꿔도 산악 결과는 비슷했는데, 관측이 빽빽해 표준편차가 작기 때문이라고 저자는 설명한다.
+음의 장애물이 일부 가려진 절벽 두 장면에서는 다음과 같이 갈렸다. 장면 2에서는 계수 0이면 표본을 써도 0 %이므로, 이득은 표준편차를 비용에 넣는 데서 나온다.
+
+| 절벽 장면 (10회) | Base-RRT* | Base-MPPI | ProTrav 계수 0 | 계수 0.842 | 계수 1.645 |
+|---|---|---|---|---|---|
+| 장면 1 | 10 % | 20 % | 80 % | 80 % | 90 % |
+| 장면 2 | 10 % | 0 % | 0 % | 20 % | 90 % |
+
+실물은 4륜 차동 로봇, Livox Mid-360, Jetson AGX Orin이다. 지도 4.2 × 4.2 m(0.2 m 칸)를 1 Hz, MPPI를 5 Hz로 돌렸고 약 125 m 경로까지 시연했다. 실물 결과는 시연이고 성공률 표는 없다.
+저자가 적은 한계는 세 가지다. 무른 흙을 기하로 가리지 못하고, 작은 구덩이를 놓치며, 관측이 바뀔 때 cost가 시간에 따라 흔들린다.
+
+**travplan에 주는 의미.** 결과의 모양이 TP-0054와 맞는다. travplan은 cost 민감도 σ(`--sigma-mode sensitivity`)를 넣어도 폐루프가 바뀌지 않아 이진 σ를 기본값으로 뒀다. ProTrav도 관측이 빽빽한 산악에서는 계수가 결과를 바꾸지 않았고, 관측이 없는 구덩이 가장자리에서만 바꿨다.
+그래서 가져올 것은 구조가 아니라 시험 장면이다. σ 비교를 4 지형 평균이 아니라 가림이 있는 포트홀 가장자리에서 따로 재면 TP-0054의 결론을 그 조건까지 확인할 수 있다.
+그 조건은 지금 그림자 상한과 깊이 prior가 40/40으로 막고 있으므로, 잴 값은 그것을 대신할 수 있는지다. 실물 구성은 Orin에서 21 × 21칸을 1 Hz로 돌렸으므로, 같은 계산을 travplan의 지도 크기와 주기에 쓸 수 있는지는 따로 재야 한다.
+장면마다 10회라 한 번이 10점이다. travplan의 잡음 바닥 기준으로 보면 80 %와 90 %의 차이는 근거가 되지 못한다.
+
+![ProTrav Fig. 1](https://arxiv.org/html/2610.30839v1/method_compare.png)
+*그림 — ProTrav (Fig. 1): 평균 고도만 쓰면 관측이 없는 음의 장애물 위가 평평하고 안전해 보인다(a). 표본을 여러 장 쓰면 불확실한 자리의 지형 법선이 흩어져 위험이 드러난다(b). 출처: [arXiv:2610.30839](https://arxiv.org/abs/2610.30839)*
+
+![ProTrav Fig. 2](https://arxiv.org/html/2610.30839v1/system_framework.png)
+*그림 — ProTrav (Fig. 2): 점군에서 SVGP, 함수 공간 표본, 표본별 기하 특징과 cost, 모멘트와 UCB를 거쳐 MPPI 비용으로 들어가는 전체 흐름. 출처: [arXiv:2610.30839](https://arxiv.org/abs/2610.30839)*
+
+<details markdown="1">
+<summary>자세히: ProTrav의 cost 분포와 UCB 위험</summary>
+
+**표본.** 지도 칸 $\mathbf X_*$의 결합 사후분포에서 $M$장을 뽑는다. 전체 공분산 $\boldsymbol\Sigma_*$를 쓰므로 한 표본 안에서 이웃 칸의 상관이 유지된다.
+
+$$ f^{(m)}(\mathbf X_*) \sim \mathcal N(\boldsymbol\mu_*, \boldsymbol\Sigma_*), \qquad m = 1, \dots, M $$
+
+**cost.** 표본마다 경사 $s$, 거칠기 $r$, 턱 높이 $h$를 임계값 $\boldsymbol\tau$로 정규화해 가중합 $c_g$를 만들고 Hill 함수($\gamma = 3$)로 묶는다.
+
+$$ c = \frac{2\, c_g^{\gamma}}{1 + c_g^{\gamma}} $$
+
+**위험.** 표본 cost의 평균 $\mu_c$와 표준편차 $\sigma_c$로 UCB를 만들어 MPPI rollout의 각 스텝에 더한다. 신뢰 수준 95 %이면 $\kappa_\delta = 1.645$다.
+
+$$ c_{\mathrm{UCB}}(\mathbf x) = \mu_c(\mathbf x) + \kappa_\delta\, \sigma_c(\mathbf x) $$
+
+**travplan에 주는 것.** `RiskCost`는 이미 cost에 $\beta\,\sigma$를 더한 뒤 CVaR를 취한다. 다른 점은 σ의 출처다. ProTrav의 σ는 cost의 표준편차이고, 칸 독립이 아니라 이웃과의 상관을 품는다. 경사와 턱 높이는 이웃 칸의 차이이므로 칸 독립 분산으로는 이 값을 얻지 못한다.
+
+</details>
+
+#### TravSUITE — 인페인팅과 역강화학습으로 라벨 없이 cost·속도 분포를 배운다
+
+**TravSUITE는 카메라 특징을 담은 복셀 지도에서 BEV(bird's-eye view)의 기하, 의미, 속도, cost를 망 하나로 함께 예측하고, 학습은 사람 라벨 없이 지도 인페인팅과 IRL(inverse reinforcement learning)로 한다**
+([arXiv:2610.32130](https://arxiv.org/abs/2610.32130), 2026-10, CMU Robotics Institute·Field AI, Triest 등). 학회와 코드 공개는 확인하지 못했다.
+
+**동작 방식.** 복셀 지도는 기하와 비전 기반 모델 특징을 로봇 둘레 고정 부피에 모은다. 학습 때는 과거와 미래 관측을 함께 모은 지도를 정답으로 삼아, 현재 지도에서 못 본 칸을 채우게 한다.
+같은 잠재 표현에서 cost와 속도를 범주형 분포로 내고 IRL로 시연 경로에 맞춘다. 분포가 있으므로 칸마다 CVaR를 계산할 수 있다.
+
+**결과.** 데이터는 사계절 전문가 주행 약 4시간이다. 인페인팅을 켜면 시연과 계획 경로의 거리(MHD, modified Hausdorff distance)가 시험 집합 1에서 1.77에서 1.39로, 집합 2에서 1.54에서 1.40으로 줄었다.
+실물은 눈 덮인 약 1.4 km 코스의 ATV다. 계산은 노트북 GPU(4090)에서 약 5 Hz다. 표에는 방법마다 한 값만 있어 반복 횟수를 확인하지 못했다.
+
+| 방법 | 충돌 | 개입 | 평균 속도 |
+|---|---|---|---|
+| Parallel Trav. | 2 | 2 | 4.79 m/s |
+| TerrainNet 변형 | 1 | 1 | 5.23 m/s |
+| FCN(인페인팅 없음) | 1 | 4 | 4.33 m/s |
+| Parallel Trav. + CVaR | 0 | 1 | 4.49 m/s |
+
+CVaR를 켠 판만 사람이 놓은 장애물을 모두 피했다. 그 대신 CVaR 없는 같은 망보다 평균 속도가 6 % 느렸다. 저자는 불확실성 추정을 초보적이라고 적었고, 다른 환경과 다른 로봇으로의 일반화는 추가 실험이 필요하다고 밝혔다.
+
+**travplan에 주는 의미.** TravNet은 라벨 없는 칸을 손실에서 빼므로 못 본 칸의 표현을 배울 신호가 없다. 인페인팅 보조 과제는 그 신호를 추가 라벨 없이 주며, 같은 데이터로 미래 관측만 더 쓴다. 다만 이 효과는 실제 주행 로그가 있어야 잴 수 있고, travplan에는 아직 그런 로그가 없다.
+그래서 지금 할 일은 A.14의 결론 그대로 `log_var`가 오차 순위를 맞히는지 재는 것이다. 칸별 cost 분포에 CVaR를 씌우는 구조는 `RiskCost`와 같은 자리에 들어간다.
+
+![TravSUITE Fig. 2](https://arxiv.org/html/2610.32130v1/figs/supervision_fig_v6.png)
+*그림 — TravSUITE (Fig. 2): 학습 신호의 구성. 모든 지도 신호를 사후 데이터(궤적과 지도)에서 얻는다. 출처: [arXiv:2610.32130](https://arxiv.org/abs/2610.32130)*
+
+![TravSUITE Fig. 8](https://arxiv.org/html/2610.32130v1/figs/nav_trial_cones_v3.png)
+*그림 — TravSUITE (Fig. 8): 길 위에 놓인 고깔 앞의 비교. CVaR 없는 망(왼쪽)은 고깔을 가로질러 계획한다. 출처: [arXiv:2610.32130](https://arxiv.org/abs/2610.32130)*
+
 | 연구(2026 추가) | 입력 | 라벨·학습 | 불확실성 처리 | travplan 적용 |
 |---|---|---|---|---|
 | Experience-Driven CL | RGB(DINOv3 고정) | 접지 후 측정 성질 5개, 연속 학습 + 관문 | evidential epistemic 분산, 평균에서 빼는 보수 점수 | 실물 단계 온라인 학습, epistemic `TravMap.SIGMA` 후보 |
 | Task-Conditioned Costmaps | 높이 스캔 + 명령 속도 | 시뮬 평지 발 디딤 회귀 | 앙상블 + MC dropout, 보정 손실 | 속도 조건 MPPI 비용 항(낮은 우선순위) |
+| ProTrav | LiDAR 점군 | 라벨 없음, 점군에 SVGP 적합 | 함수 공간 지형 표본으로 cost 분포, UCB | 가림이 있는 포트홀 가장자리에서 σ 효과를 따로 측정 |
+| TravSUITE | LiDAR + 카메라(복셀 지도, 기반 모델 특징) | 사후 지도 인페인팅 + IRL | 범주형 cost·속도 분포의 CVaR | 실제 로그가 생기면 TravNet 보조 과제, `RiskCost`와 같은 자리 |
 
 ---
 
@@ -9112,6 +9196,8 @@ travplan은 이 가운데 상당 부분을 이미 다른 방식으로 피하고 
 | Conformal 예측 + 제약 RL (2025, CoRL) | 보행자 궤적 | 적응형 conformal 범위를 관측에 추가 | 제약 강화학습 | conformal 범위 | 학습 분포 안 성공 96.93% | 미확인 | A.12.4 |
 | Calibrated Gaussian Predictors (2026, arXiv) | 보행자 궤적 | Mahalanobis 거리를 카이제곱에 맞추는 손실 | KDE 누적분포 정합 + MSE | 보정한 가우시안 | ETH/UCY, 충돌률 10조합 감소·5조합 증가 | 공개 | A.12.4 |
 | CoCoNav (2026, arXiv) | 카메라 + LiDAR 보행자 | 수평선별 conformal PI, 소프트 MPC 뒤 검사 | 온라인 conformal 보정 | 보정 오차 범위 | MATRiX 시뮬 12명: 정면 100%, 교차 80%(충돌 10%), 4족 실물 | 공개 예정 | A.12.4 |
+| ProTrav (2026-10, arXiv) | 점군, SVGP 고도장 | 결합 사후분포 표본마다 기하 특징과 cost를 계산 | 라벨 없음, MPPI에 UCB 비용 | 공간 상관 표본에서 나온 cost 평균·표준편차 | Gazebo Husky 조건당 10회, 절벽 장면 0–20 %에서 90 %, 실물 4륜 시연 | 확인하지 못했다 | A.10.3 |
+| TravSUITE (2026-10, arXiv) | LiDAR + 카메라 복셀 지도, BEV 출력 | 인페인팅 보조 과제와 IRL로 기하·의미·속도·cost 공동 예측 | 사후 지도 + 전문가 궤적 | 범주형 분포의 칸별 CVaR | ATV 1.4 km 눈길, CVaR 판 충돌 0·개입 1 | 확인하지 못했다 | A.10.3 |
 
 ### 공통점
 

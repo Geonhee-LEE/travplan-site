@@ -963,6 +963,8 @@ Isaac Lab 폐루프(Go2, 0.5 m/s 상한, Cluttered-Easy·Hard 각 750 에피소�
 | 2025 | GoalFlow | E2E 주행 | 목표점을 먼저 고르고 flow matching 한 스텝 | [YvanYin/GoalFlow](https://github.com/YvanYin/GoalFlow) 0.4k |
 | 2025 | **Flow Planner** | 자율주행(nuPlan) | 궤적을 잘게 토큰화하고 시공간 융합 + CFG. ==nuPlan Val14 **90.43**(refinement 없이)== | [DiffusionAD/Flow-Planner](https://github.com/DiffusionAD/Flow-Planner) 0.3k, **MIT** |
 | 2026 | Diffusion ReRoll | 계획·조작·실물 내비 | 지평 일부를 다시 잡음으로 되돌려 앞뒤가 서로 고친다. LIBERO-10에서 Diffusion Policy보다 상대 56.5 % 높다 | 공개 코드 확인 못 함([프로젝트](https://seonsoo-p1.github.io/DiffusionReRoll/)) |
+| 2026 | Flow matching + 경로 추종 MPC | 모바일 로봇(시뮬) | 생성 경로를 MPC가 제약 아래 따라가고, 재계획은 MPC 해에서 적분 2스텝으로 시작한다(B.8.2) | — |
+| 2026 | Flow matching 1스텝 연구 | 큰 VLA | 같은 체크포인트의 짝 비교, 시뮬 36칸 중 23칸 동등. 작은 모델은 예외(B.8.2) | [데이터](https://huggingface.co/datasets/lucanunz/flowsteps) |
 
 **학습 로컬 Planner 탭과 무엇이 다른가.** 두 탭은 기준이 다르다. 학습 로컬 Planner는 **역할**(로봇 주변만 보고 가까운 경로를 내는 학습 모듈)로
 묶었고, 생성형 궤적은 **방법**(생성 모델에서 궤적을 샘플한다)으로 묶었다. 그래서 로컬 내비에 diffusion을 쓴 연구는 학습 로컬 Planner 탭에 있고,
@@ -1419,6 +1421,37 @@ IPOPT 5.47 s로 **46–69배**가 된다. CoDiG도 warm start 없이는 4090에�
 과정 안에 barrier를 넣는 방식(CoDiG, GuideFlow, JPPD의 DSPG)과 스텝마다 해를 고쳐 넣는 방식(PC-Diffuser, 최적화 guidance)으로 갈린다.
 ==travplan Planner D는 (c)로 기구학을 해결했지만, 지도 제약은 아직 비용으로만 다룬다.== Controller·안전 문서 E.5·E.6은 같은 질문을
 제어기 쪽에서 본 것이다.
+
+#### Flow matching + 경로 추종 MPC: 생성 경로를 MPC가 고쳐 따라가고, 그 해에서 다시 생성한다
+
+**이 연구는 flow matching 계획기가 낸 경로를 경로 추종 MPC(MPPFC, model predictive path-following control)가 제약을 지키며 따라가게 하고, 다시 계획할 때는 잡음이 아니라 MPC 해에서 생성을 시작한다**
+([arXiv:2610.29377](https://arxiv.org/abs/2610.29377), 2026-10, TU Darmstadt, Holzmann 등). 학회와 코드 공개는 확인하지 못했다.
+==MPC 해에 잡음을 얹어 시작하면 적분 2스텝으로 쓸 만한 경로가 나온다.==
+
+**동작 방식.** 사람 시연 약 1800개로 shortcut model(한 번에 멀리 가는 flow matching 변형)을 학습한다. 경로를 여러 개 뽑아 아는 장애물과 부딪히지 않는 것을 고른다. MPPFC 여러 개를 지평만 다르게 병렬로 풀고, 풀리는 것 가운데 지평이 가장 짧은 해를 실행한다.
+새 장애물은 MPC의 hard 제약으로 바로 넣는다. 로봇이 피한 장애물 둘레를 벗어나면 재계획하는데(P3), 이때 MPC 해에 잡음을 얹은 중간 상태($\bar\lambda = 0.75$)에서 생성을 시작한다.
+
+**결과.** MuJoCo에서 유니사이클 모델 로봇으로 모르는 정적 장애물 배치 네 개(C1–C4)를 조건마다 10번 돌렸다. 실물은 없다. 표본 기반 MPC는 입력이 거칠어 CasADi 기울기 기반으로 바꿨다고 적었다.
+최대 지평 3.8 s(병렬 15개)에서는 모든 조합이 100 %이고 P2의 C4만 90 %다. 1.8 s(병렬 5개)에서는 풀리지 않는 경우가 생긴다. 사건 기반 재계획 P3는 2.2 s와 3.8 s에서 모두 100 %이고 계획기 호출도 더 적다. 계산 시간은 본문에서 확인하지 못했다.
+
+**travplan에 주는 의미.** 구조가 `planner_d+mpc`와 같아 비교 항목으로 바로 쓸 수 있다. 가져올 것은 재계획의 시작점이다. Planner D는 지금 매번 잡음에서 Euler 10스텝을 돈다. 계획 시간은 4.1 ms로 병목이 아니므로 목적은 속도가 아니라 경로의 연속성이다.
+Controller가 지금 따라가는 궤적에서 시작하면 재계획마다 경로가 뒤집히는 일을 줄일 수 있다. 지금 `PlanRequest`에는 이전 궤적이 없으므로, 시험하려면 공유 타입에 필드를 하나 더해야 한다. 근거는 동적 장애물과 지형이 없는 시뮬레이션이라, 판정은 2층 짝 비교로만 할 수 있다.
+
+![Flow matching + MPC Fig. 1](https://arxiv.org/html/2610.29377v1/scheme_1.png)
+*그림 — Flow matching + 경로 추종 MPC (Fig. 1): 생성 모델이 경로를 여럿 내면 충돌 없는 하나를 골라 지평이 다른 MPC 여러 개에 준다. 풀리는 것 가운데 지평이 가장 짧은 해를 실행한다. 출처: [arXiv:2610.29377](https://arxiv.org/abs/2610.29377)*
+
+#### Flow matching 1스텝 연구: 큰 VLA는 Euler 1스텝으로 줄여도 성공률이 거의 같다
+
+**이 연구는 flow matching VLA(vision-language-action) 여섯을 같은 체크포인트로 Euler 1스텝과 원래 스텝 수에서 짝지어 비교했고, 시뮬레이션 36칸 가운데 23칸이 통계적으로 같았다**
+([arXiv:2610.30735](https://arxiv.org/abs/2610.30735), CoRL 2026 채택, Araya Inc., Sujit·Nunziante 등, [프로젝트](https://onestepflow.github.io), [데이터](https://huggingface.co/datasets/lucanunz/flowsteps)). 평가 코드 공개는 확인하지 못했다.
+
+**동작 방식.** 재학습 없이 추론 스텝만 바꾼다. 대상은 4.5억에서 47억 파라미터까지의 여섯 모델이다(SmolVLA, FLOWER, X-VLA, π0.5, LAP, XR-0). 시뮬레이션 벤치마크 넷과 Franka 실물 과제 넷(과제당 100회)을 돌렸다. 판정은 동등성 검정(TOST)과 실물의 McNemar로 한다.
+
+**결과.** 시뮬레이션 36칸은 동등 23, 여러 스텝이 나음 4, 1스텝이 나음 2, 판정 불가 7이다. 실물 합산 차이는 많아야 3.7점이지만, 실물 예산으로는 미리 정한 동등성을 확인하지 못했다고 저자가 밝혔다. 지연은 1.6–4.8배 줄었다.
+예외가 중요하다. 작은 두 모델(FLOWER, SmolVLA)은 긴 과제에서 차이가 남고, 학습 초기에는 두 방식의 차이가 더 크다(FLOWER는 여러 스텝이 낫고, X-VLA는 오히려 나쁘다). 차이는 미세 조정이 길어질수록 줄어든다. 1스텝은 궤적의 엔트로피도 줄여 더 적은 전략으로 모인다.
+
+**travplan에 주는 의미.** 이 결론을 Planner D로 옮기면 안 된다. Planner D는 Playground로 옮길 만큼 작은 망이고, 논문의 예외인 작은 모델 쪽이다. TP-0157에서도 조인트 플래너의 Euler 4스텝 크기는 64스텝의 80–81 %로 재었다. 배경 문서의 "Euler 1스텝은 회귀와 같아 모드를 섞는다"도 이 논문의 엔트로피 감소와 맞는다.
+가져올 것은 절차다. 같은 체크포인트에서 `sample_steps`만 바꿔 `scripts/paired_success.py`로 짝 비교하면 학습 없이 답이 나온다. 계획 시간이 병목은 아니므로 급하지 않다.
 
 #### B.8.3 travplan의 Planner D: 학습 기반 시간 인덱스 궤적 생성기
 
@@ -2560,6 +2593,33 @@ RGB만 쓰는 사전학습 내비 정책에 재학습 없이 붙이는 충돌 �
 가져올 것은 "후보를 버리지 않고 밀어서 고친다"는 점이다. 지금 `planner_df`는 치명 비율이 높으면 Guidance로 바꾼다. 치명 셀 근처의 후보를 cost 기울기로 조금 밀어 살리는 판을 폴백 앞에 둘 수 있다.
 다만 TP-0143에서 cost 안내 샘플링(`planner_dg`)은 3/30으로 무너졌다. 미는 힘은 생성 중이 아니라 생성 뒤 한 번만 걸어야 한다.
 
+#### DRIP: 보행자를 추적하지 않고, 후보 궤적마다 최소 간격의 분포를 예측해 위험을 매긴다
+
+**DRIP는 LiDAR 점유 격자 이력만 받아 미래 점유를 예측하고, 후보 제어열마다 로봇과 장애물의 최소 간격 분포를 내서 충돌 위험으로 바꾼다**
+([arXiv:2610.40050](https://arxiv.org/abs/2610.40050), 2026-10, IIIT Hyderabad·University of Tartu·Inria, Pulicken 등, [프로젝트](https://dont-risk-it-planner.github.io), [코드](https://github.com/dont-risk-it-planner/drip)). 학회는 확인하지 못했다. 저장소에 라이선스 파일은 없다.
+==보행자 45명에서 성공률 85 %이고, LiDAR에 0.05 m 잡음을 넣어도 86 %로 유지한다.==
+
+**동작 방식.** 자세로 맞춘 BEV 점유 격자 이력을 공유 CNN과 시공간 Transformer로 묶어 장면 표현 하나를 만든다. 한 갈래는 미래 점유 20스텝을 예측한다. 다른 갈래는 후보 궤적을 질의로 받아 스텝별 간격의 평균과 분산을 낸다. 위험은 안전 여유 위반의 분포가 위반 없는 경우에서 얼마나 먼지를 MMD(maximum mean discrepancy)로 잰다.
+학습에서 분산은 안전, 불안전 궤적 라벨로 직접 지도한다. 점유 예측의 정확도가 아니라 궤적 선택에 영향을 주는 간격의 분산을 맞추는 것이 핵심이다. 벽 같은 정적 장애물은 다음 스텝 예측과의 겹침 비용으로 따로 막는다.
+
+**결과.** PEDSIM의 Lobby에서 TurtleBot2로 쟀다. 학습 데이터는 합성 약 50만 개와 실제 약 75만 개(HuRoN, SCAND)다. DRL-VO는 보행자 상태를 특권으로 받는다. 잡음 판은 DRL-VO를 뺐다.
+
+| 플래너 | 35명 성공 (100회) | 45명 성공 (100회) | 45명 시간 | 45명 + 잡음 성공 (50회) | 45명 + 잡음 시간 |
+|---|---|---|---|---|---|
+| DWA | 79 % | 74 % | 14.7 s | 52 % | 28.8 s |
+| TEB | 71 % | 76 % | 12.5 s | 20 % | 46.5 s |
+| DRL-VO | 74 % | 82 % | 11.5 s | 없음 | 없음 |
+| SCOPE | 80 % | 78 % | 15.2 s | 64 % | 27.0 s |
+| DRIP | 87 % | 85 % | 13.0 s | 86 % | 13.4 s |
+
+초록은 충돌이 줄었다고 쓰지만 표에는 성공률만 있어 충돌 수는 확인하지 못했다. 45명에서 특권 DRL-VO와의 차이는 100회 중 3회다. 판단 주기는 RTX 3060 노트북에서 약 70 ms다. 실물은 Pioneer 3-DX와 스마트 휠체어로 실내 15–35 m를 20회 돌려 17회 성공했다. 실외와 고르지 않은 지형은 다루지 않았다.
+
+**travplan에 주는 의미.** 병목과 직접 닿는 것은 위험의 모양이다. TP-0160에서 충돌 8건 직전에는 MPPI 표본 전부가 보행자 hard 벌점에 걸렸고, 벌점이 상수가 되자 MPPI가 참조를 따라 전진했다. 후보마다 연속 값인 간격 분포를 쓰면 전부 위험한 장면에서도 후보 사이의 차이가 남는다.
+등급화 벌점 `mppi_plant_lag_pg`(충돌 8에서 4)도 같은 문제를 다른 방식으로 푼다. 그래서 이 학습 모델을 들이기 전에 비학습 판인 연속 최소 간격 항과 먼저 짝 비교한다. 표현은 평면 점유이므로 지형 cost를 대신하지 않고, travplan에 넣는다면 Planner가 아니라 Controller의 `CostTerm` 자리다.
+
+![DRIP Fig. 2](https://arxiv.org/html/2610.40050v1/arch_updated.png)
+*그림 — DRIP (Fig. 2): 점유 격자 이력과 자기 속도를 묶은 장면 표현에서 미래 점유와 후보 궤적별 간격 분포를 함께 예측한다. 그 분포가 궤적의 MMD 위험이 된다. 출처: [arXiv:2610.40050](https://arxiv.org/abs/2610.40050)*
+
 #### Passage-Conditioned Navigation: 충돌이 없어도 진입 자세가 틀리면 계단에서 넘어진다
 
 **Passage-Conditioned Navigation**([arXiv:2611.25788](https://arxiv.org/abs/2611.25788), 2026-11, Columbia University·Tsinghua University)은 바퀴-다리 로봇이 계단·턱을 넘기 직전 0.7 m의 "진입 관문"에서
@@ -2593,6 +2653,7 @@ RGB만 쓰는 사전학습 내비 정책에 재학습 없이 붙이는 충돌 �
 | Feasibility-Guided Planning | 전역 경로(학습 비용 + Dijkstra) | 정책마다 높이 지도 → 추종 보상 회귀, 8방향 텐서, VAE 분포 밖 가중 | Guidance 간선에 Controller 실행 가능성을 곱한다(TP-0151을 다시 열 경우) |
 | Occlusion-Aware Stability-Oriented Planning | 궤적 계획(CEM, 비학습) | 지형 맞춤 불확실성 → 자세·접촉 분산 벌점 | 위험 항을 자세 단위로 두는 후보(상세는 인식 A.2b.7) |
 | CARE | 학습 Planner 뒤 안전 층(비학습) | 추정 깊이 척력장으로 궤적을 밀어낸다 | 폴백 전에 치명 근처 후보를 밀어 고치는 판 |
+| DRIP | 로컬 계획(학습, 표본 후보 평가) | LiDAR 점유 이력에서 후보 궤적별 최소 간격 분포를 예측, MMD 위험 | 보행자 벌점 포화(TP-0160) 대안의 근거, 먼저 비학습 연속 간격 항과 비교 |
 | Passage-Conditioned Navigation | 경로 추종 위 진입 규칙(비학습) | 계단·턱 앞 0.7 m 관문에서 옆 어긋남·방향 검사, 벗어나면 물러나 재접근 | 경사로 진입 관문(TP-0151을 다시 열 경우) |
 
 ---
@@ -10419,6 +10480,9 @@ NavDP에서 출발한 X-NavDP는 RL 후학습으로 시뮬 성공률을 23점 �
 | Feasibility-Guided Planning (2026-02, ICRA 2026(arXiv 주석)) | 높이 지도 조각 + 속도 명령 | 정책별 실행 가능성 8방향 텐서 → Dijkstra | rollout 추종 보상 회귀 | A1 실물 혼합 지형 70% | 미확인 | B.9 |
 | Occlusion-Aware Stability-Oriented Planning (2026-09, 프리프린트) | LiDAR·깊이 → 푸리에 지형 | 맞춤 불확실성을 자세·접촉으로 전파, CEM | 비학습 최적화 | Gazebo, Husky·Jackal 실외 6곳 | 미확인 | B.9, 인식 A.2b.7 |
 | CARE (2025-06, CoRL 2025) | RGB → 추정 깊이 | 사전학습 정책 궤적을 척력장으로 밀어냄 | 비학습 부착 층 | 여러 실물 로봇 | 프로젝트 페이지 | B.9 |
+| Flow matching + MPC (2026-10, 프리프린트) | 시작·목표, 근거리 장애물 | shortcut model 경로를 병렬 지평 MPC가 수정, MPC 해에서 재생성 | 시연 약 1800개, CasADi | MuJoCo 조건당 10회, P3 100 %, 실물 없음 | 확인하지 못했다 | B.8.2 |
+| Flow matching 1스텝 연구 (2026-10, CoRL 2026) | 큰 VLA 여섯 | 같은 체크포인트로 1스텝과 기준 스텝 짝 비교 | TOST, McNemar | 시뮬 36칸 중 동등 23, Franka 실물 합산 차이 3.7점 이하 | 데이터 공개 | B.8.2 |
+| DRIP (2026-10, 프리프린트) | LiDAR 점유 격자 이력 | 후보 궤적별 최소 간격 분포, MMD 위험 | 안전·불안전 라벨 + 점유 예측 | 시뮬 45명 85 %, 잡음 86 %, 실물 실내 17/20 | 공개(라이선스 없음) | B.9 |
 | LiteNWM (2026-10, 프리프린트) | RGB 이력 + 목표 영상 | NoMaD 후보 16개를 잠재 world model로 굴려 채점, 수락 게이트 | 얼린 제안기 + 학습 예측기·채점기 | Go2 실물 30회 43→83 % | 확인하지 못했다 | B.6 |
 | VLA 이동 내비 벤치마크 (2026-11, 프리프린트) | RGB(+깊이·LiDAR) + 지시 | 조작용 VLA 넷 + ACT를 속도 명령으로 미세 조정 | 모방(미세 조정) | Gazebo, 실물 정성 3회 | 확인하지 못했다 | B.6b |
 | HumiAct (2026-11, 프리프린트) | RGB + 하위 과제 문장 | LLM Planner → 공유 VLA 전신 동작 묶음 → 동작 추종기 | 모방 + 학습 때만 V-JEPA 2 증류 | Isaac Lab 15경로, 휴머노이드 실물 | 확인하지 못했다 | B.6b |

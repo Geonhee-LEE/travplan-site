@@ -118,6 +118,8 @@ D.12 IROS 2026 수확 · D.11 기타
 | SceneSense | 2025.06 | 못 본 voxel을 확산 모델로 생성해 확률로 합침, Spot FID 24.44%·75.59% 개선. 포트홀을 평평하게 덮을 위험 | A.2b.7 | [논문](https://arxiv.org/abs/2506.20049) |
 | 단일 보드 깊이(DANIEL) | 2026.11 · arXiv | Pi 5 + Hailo-8L에서 ViT 깊이를 합성곱 학생으로 증류, 27.1 FPS. 바닥 접점 스캔이라 5 cm 아래 밑동은 못 봄 | H.4 | [논문](https://arxiv.org/abs/2611.32718) · [코드](https://github.com/itaim18/DANIEL) |
 | CODEI | 2025.03 · T-RO 2025 | 센서·장착 위치·검출기·연산 장치를 ILP로 공동 선택, 카메라는 가격·질량, LiDAR는 전력·연산 | H.2 | [논문](https://arxiv.org/abs/2503.10296) |
+| ProTrav | 2026.10 · arXiv | 고도 GP 사후 표본으로 cost 분포를 얻어 UCB로 MPPI에. 절벽 장면 0–20 %에서 90 %(Gazebo, 조건당 10회), 실물은 시연 | A.10.3, A.14 | [논문](https://arxiv.org/abs/2610.30839) |
+| TravSUITE | 2026.10 · arXiv | 복셀 지도 + 인페인팅 + IRL로 BEV 기하·의미·속도·cost 공동 예측, 칸별 CVaR. ATV 1.4 km | A.10.3, A.14 | [논문](https://arxiv.org/abs/2610.32130) |
 
 ### D.2 인식 — Occupancy
 
@@ -290,6 +292,7 @@ A.2·A.2b(지형 지도 계보), A.10.1–A.10.2(traversability 계보와 2026 S
 | DCLP++ | 2026.09 | 발자국 여유를 상대 운동 특징으로 쓰는 DRL 로컬 내비(EIT Ningbo) | B.4 | [논문](https://arxiv.org/abs/2609.08711) |
 | DODGER | 2026.09 | CBF 안내를 학습 때만 쓰는 동적 장애물 RL 내비, LiDAR 휴머노이드 | B.4 | [논문](https://arxiv.org/abs/2609.38873) · [코드](https://github.com/psh0823/dodger) |
 | Student-Informed Teacher Training | 2024.12 · ICLR 2025 | 학생이 흉내 낼 수 있게 교사를 학습한다 | B.4 | [논문](https://arxiv.org/abs/2412.09149) · [코드](https://github.com/uzh-rpg/sitt) |
+| DRIP | 2026.10 · 프리프린트 | LiDAR 점유 이력에서 후보 궤적별 최소 간격 분포를 예측하는 추적 없는 군중 내비. 시뮬 45명 85 %, 실내 실물 17/20 | B.9, B.17 | [논문](https://arxiv.org/abs/2610.40050) · [코드](https://github.com/dont-risk-it-planner/drip) |
 | LiteNWM | 2026.10 | 얼린 NoMaD 후보 16개를 DINOv3 잠재 world model로 굴려 채점하고 수락 게이트로 고른다. Go2 실물 30회 43.3→83.3 %, Orin 2.2 s/회 | B.6, B.17 | [논문](https://arxiv.org/abs/2610.12368) |
 | Differentiable Motion Prediction | 2026.12 | 얼린 실행 응답 예측기(SE(2) + 학습 잔차)를 거쳐 4족 속도 명령 정책을 미분 학습. 시뮬 예측 오차 −86 %, 어려운 장면 도달 +2.27점·충돌 41→31 | B.4b, B.17 | [논문](https://arxiv.org/abs/2612.04842) |
 
@@ -325,6 +328,8 @@ A.2·A.2b(지형 지도 계보), A.10.1–A.10.2(traversability 계보와 2026 S
 | 최적화 guidance (OGD) | 2026.06 | 역방향 스텝의 노이즈를 최적화 변수로 치환, 재학습 없이 hard 제약. 제약 solver는 46–69배 | B.8.2 | [논문](https://arxiv.org/abs/2606.24208) |
 | OT-CFM(미니배치 OT) | 2023.02 · TMLR 2024 | 배치 안에서 노이즈↔데이터 짝을 OT로 골라 경로를 곧게 만든다. `flow_model.py`의 독립 짝짓기를 바꿀 후보 | 0.2b ④ | [논문](https://arxiv.org/abs/2302.00482) · [코드](https://github.com/atong01/conditional-flow-matching) |
 | Multisample Flow Matching | 2023.04 · ICML 2023 | 위와 같은 발상의 다른 판. 주변 분포를 보존하면서 결합만 바꾼다 | 0.2b ④ | [논문](https://arxiv.org/abs/2304.14772) |
+| Flow matching + 경로 추종 MPC | 2026.10 · 프리프린트 | 생성 경로를 병렬 지평 MPC가 고쳐 따라가고, MPC 해에서 적분 2스텝으로 재생성. MuJoCo 시뮬뿐 | B.8.2, B.17 | [논문](https://arxiv.org/abs/2610.29377) |
+| Flow matching 1스텝 연구 | 2026.10 · CoRL 2026 | VLA 여섯의 1스텝 대 기준 스텝 짝 비교, 시뮬 36칸 중 동등 23. 작은 모델은 예외 | B.8.2, B.17 | [논문](https://arxiv.org/abs/2610.30735) · [데이터](https://huggingface.co/datasets/lucanunz/flowsteps) |
 | DifiNav | 2026.12 | 깊이 BEV 기억에서 ESDF를 예측해 확산 B-스플라인 Planner의 조건으로, 학습 때만 충돌 에너지 손실(전북대). Isaac Sim Hard 89.0 % | B.3, B.17 | [논문](https://arxiv.org/abs/2612.04982) |
 
 ### D.5b Planner — 고전 기준선, 마일스톤, VLA, E2E 주행
@@ -604,6 +609,10 @@ B.19(교착, 계획 공유, 병목 조정)에서 다룬 연구다. 창고 MAPF �
 | 에너지 정규화 신경망 잔차 MPC (Kübel 외) | 2026.04 · 프리프린트 | MLP 잔차에 에너지 증가 벌점을 걸어 acados RTI NMPC에. 정규화 없는 쪽보다 MAE 최대 15 % 낮음(원 궤적 0.107 대 0.127 m), 틸트 쿼드로터 실물 | MPC M.1.3, M.4 | [논문](https://arxiv.org/abs/2604.14678) · [코드](https://github.com/johanneskbl/jsk_aerial_robot/tree/develop/neural_MPC) |
 | Delay-aware Robust Control (Kalaria·Lin·Dolan) | 2022.08 · IEEE TIV 투고 | 지연을 상태 확장으로 다루는 강건 MPC(자율주행·레이싱). 지연 보상의 고전 기준점 | MPC M.4 | [논문](https://arxiv.org/abs/2208.13856) |
 | 신경 연산자 예측기 지연 적응 제어 (Bhan·Krstic·Shi) | 2025.08 · 프리프린트 | 근사 신경 연산자 예측기로 비선형 지연 시스템을 제어하는 이론 | MPC M.4 | [논문](https://arxiv.org/abs/2508.20367) |
+| VF-MPPI | 2026.10 · arXiv | MPPI 비용을 RL 추종기의 가치 함수로. BeamNG 64회 55 %에서 86 %, 시뮬뿐. 온라인 적응은 81 % | E.1, E.16 | [논문](https://arxiv.org/abs/2610.38731) |
+| SpatialBEV | 2026.10 · CoRL 2026 | 예측한 자리의 BEV 특징을 스텝마다 읽는 동역학. 오프라인 오차 −17.1 %, 실차 평균 CTE는 개선 없음 | E.4, E.16 | [논문](https://arxiv.org/abs/2610.22900) · [프로젝트](https://theairlab.org/spatial-bev-dynamics) |
+| RACER | 2026.10 · arXiv | 바퀴 4족 명령 층 잔차, 시뮬 1,000만 전이 + 실물 약 400 전이 저랭크 조정(LoRRA). 본문 계획기는 DIAL-MPC | E.4, E.16 | [논문](https://arxiv.org/abs/2610.07409) |
+| LLA-MPPI | 2026.10 · arXiv | 시뮬레이터 묶음에서 최근 예측 오차로 rollout 모델을 고른다. Go2 시뮬 97.5 %(oracle 98.5 %), 실물 시연 | E.4, E.16 | [논문](https://arxiv.org/abs/2610.10465) · [프로젝트](https://lla-control.github.io) |
 | Laguerre-MPPI | 2026.11 | 제어열을 Laguerre 기저 계수로 뽑아 탐색 차원을 mT에서 md로. 입력 변화 −38 %, MPPI와만 비교(Keio·Mazda) | E.1, E.16 | [논문](https://arxiv.org/abs/2611.24106) |
 | SS-MPPI (Exploration as Feedback) | 2026.11 · L4DC 2027 투고 | 웜 스타트 MPPI의 탐색 공분산이 되먹임 이득임을 보이고, 안정화 부분공간은 표본 없이 푼다. Genesis Go2 표본 16에서 4.77 m 대 2.56 m | E.1, E.16 | [논문](https://arxiv.org/abs/2611.19252) |
 | MPPI 반전역 수렴·유한 표본 오차 | 2026.11 | 역온도가 크면 평균장 MPPI가 전역 최솟값 둘레에서 수축, 보장에 드는 표본 수 상한은 역온도에 지수로 증가(TUM). 이론뿐 | E.1 | [논문](https://arxiv.org/abs/2611.26406) |
@@ -1429,6 +1438,7 @@ TP-0036에 바로 들어간다)다.
 | NaviTrace | 1인칭 이미지 + 언어 + 로봇형태 → 2D 경로(sidewalk 포함) | B.6 | [HF](https://huggingface.co/datasets/leggedrobotics/navitrace) |
 | humanoid-everyday | 휴머노이드 RGB + 깊이 + LiDAR + 촉각 + IMU | A.8 | [HF](https://huggingface.co/datasets/USC-GVL/humanoid-everyday) |
 | egocentric-video | 사람 착용 스테레오 1인칭 영상 | A.8 | [HF](https://huggingface.co/datasets/UniDataPro/egocentric-video) |
+| I2O2I-Nav | 실내·실외·실내 장거리 임무 벤치마크, 복원 장면 20개, Isaac Sim + 3DGS, 보행 구역 준수율. 코드·장면 공개 예정 | S.2.7, S.10 | [논문](https://arxiv.org/abs/2610.18307) · [프로젝트](https://i2o2i-nav.github.io/) |
 
 ### D.10 벤더·산업 자료 (PR 색채 주의)
 

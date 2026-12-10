@@ -1,9 +1,10 @@
 {
  "title": "travplan 리서치 — 월간 리서치",
  "label": "월간 리서치",
- "n": 4,
+ "n": 6,
  "tabs": [
-  "2026-11"
+  "2026-11",
+  "2026-10"
  ],
  "order": 7,
  "source": "docs/research-monthly.md"

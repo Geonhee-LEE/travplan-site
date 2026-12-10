@@ -20,7 +20,7 @@ acados NMPC 두 갈래를 함께 개발하고 같은 벤치마크에서 비교�
 | 2015–2018 | MPPI, 정보이론적 MPC, Tube-MPPI | PETS | CBF-QP, HJ 도달 가능성, 예측 안전 필터 |
 | 2019–2021 | Robust MPPI | IKD, RMA | CBF 튜토리얼, 이산 CBF + MPC, safe-control-gym |
 | 2022–2023 | log-MPPI, SMPPI, Nav2 MPPI, RA-MPPI | PENN, TOAST, 지형 인지 운동 모델, 확률 앙상블 능동 탐색, TD-MPC2 | 안전 필터 통합 관점 |
-| 2024–2026 | MPPI-Generic, π-MPPI, DRA-MPPI, ProxPI, OT-MPC, Feedback-MPPI, CLIS-MPPI | 잠재 문맥 온라인 적응, 범용 모델 특화(OptCar), 계수 RLS 적응 | CVaR-BF, OcclusionCBF, Predictive Semantic Safety, 표본 안전 필터, Exact-Safe MPPI |
+| 2024–2026 | MPPI-Generic, π-MPPI, DRA-MPPI, ProxPI, OT-MPC, Feedback-MPPI, CLIS-MPPI, VF-MPPI, LLA-MPPI, RACER | 잠재 문맥 온라인 적응, 범용 모델 특화(OptCar), 계수 RLS 적응 | CVaR-BF, OcclusionCBF, Predictive Semantic Safety, 표본 안전 필터, Exact-Safe MPPI |
 
 **공개 코드.** GitHub 별 순이다(2026-09).
 
@@ -61,6 +61,8 @@ MPPI), 샘플링 분포를 바꾼 판(log-MPPI, SMPPI), 범용 라이브러리(N
 | 2024 | MPPI-Generic | MPPI, Tube-MPPI, Robust MPPI의 C++/CUDA 템플릿 라이브러리 | [ACDSLab/MPPI-Generic](https://github.com/ACDSLab/MPPI-Generic) 0.3k |
 | 2025–2026 | Feedback-MPPI | rollout 미분으로 국소 되먹임 이득을 얻어 풀이 사이를 메운다 | [feedback-mppi.github.io](https://feedback-mppi.github.io) (JAX) |
 | 2026 | CLIS-MPPI | 실행 지연을 초기 상태 분포로 두고, rollout 회귀로 되먹임 이득을 얻는다 | — |
+| 2026 | VF-MPPI | 하위 RL 추종기의 가치 함수를 경유점별 비용으로 쓴다 | — |
+| 2026 | LLA-MPPI | 시뮬레이터 여러 벌에서 최근 예측 오차로 rollout 모델을 고른다 | [프로젝트](https://lla-control.github.io)(코드 공개 예정) |
 | 2026 | Laguerre-MPPI | 제어열을 Laguerre 기저 몇 개의 계수로 뽑아 탐색 차원을 줄인다 | — |
 | 2026 | SS-MPPI | 탐색 공분산이 되먹임 이득이라는 분석, 안정화 부분공간은 표본 없이 푼다 | — |
 | 2024–2025 | DIAL-MPC | 반복마다 잡음을 줄이는 확산식 담금질로 샘플 분포를 좁힌다, 4족 관절 토크(Planner 문서 B.16.4) | [LeCAR-Lab/dial-mpc](https://github.com/LeCAR-Lab/dial-mpc) |
@@ -220,6 +222,50 @@ $$ \frac{\partial u^\star}{\partial x_0} = -\frac{1}{\lambda} \sum_k \omega_k\, 
 
 **travplan에 주는 것.** 기울기 $\partial J_k / \partial x_0$가 필요하다. travplan의 `CostTerm`은 TravMap 조회와 문턱 함수가 많아 이 값이
 거의 0이다. 그래서 그대로는 쓰지 않는다.
+
+</details>
+
+#### VF-MPPI: 지도 cost 대신 하위 RL 추종기의 가치 함수를 MPPI 비용으로 쓴다
+
+**이 연구는 MPPI식 상위 계획기가 경유점을 내고 사전학습한 RL 추종기가 따라가게 하면서, 비용 지도 대신 그 추종기의 가치 함수를 경유점별 비용으로 쓴다**
+([arXiv:2610.38731](https://arxiv.org/abs/2610.38731), 2026-10, CMU, Alavilli·Song·Shi·Schneider). 학회와 코드 공개는 확인하지 못했다.
+==지형의 비용은 지형만의 값이 아니라 그 지형을 지나는 제어기에 달렸다는 것이 출발점이다.==
+
+**동작 방식.** PPO로 경유점 추종 정책을 학습한다. 입력은 다음 경유점 셋, 속도, 앞쪽 6 × 6 m 고도 지도(3 × 3으로 축소)다. 보상은 진행에 상을 주고 손상, 수직 가속, 수직 jerk에 벌을 준다.
+경유점 하나를 따라가는 과제로 critic을 따로 학습하고, 몬테카를로 수익으로 값 크기를 다시 맞춘다. 계획기는 표본 100개를 운동학 자전거 모델로 굴리고 40 m 지평 안의 경유점마다 목표 거리와 음의 가치를 더한다.
+온라인 변형은 2초마다 재생 버퍼로 critic을 100 epoch 다시 맞춘다.
+
+**결과.** BeamNG의 Johnson Valley에서 처음 보는 출발점·목표 64쌍을 50초 안에 가게 했다. 시뮬레이션뿐이고 실물은 앞으로의 일로 남겼다.
+
+| 지표 (64회) | 기준 MPPI | VF-MPPI | 온라인 적응 |
+|---|---|---|---|
+| 성공 | 35 (55 %) | 55 (86 %) | 52 (81 %) |
+| 멈춤 | 28 | 7 | 6 |
+| 시간 초과 | 1 | 2 | 6 |
+
+표의 온라인 적응 52회를 본문은 54회로 적어 원문 안에서 어긋난다. 어느 쪽이든 온라인 적응의 성공 수는 적응 없는 판보다 적다. 결론 절은 처음 보는 지형에서 강건성이 나아졌다고 쓰지만, 수직 jerk와 가속이 줄어든 대신 경로가 길어져 시간 초과가 2회에서 6회로 늘었다.
+기준 MPPI는 목표와 pitch 비용만 쓰고 전복 비용을 뺐으므로 약한 기준선이다. 입력 고도 지도는 시뮬레이터 깊이에서 만들어 모르는 칸이 없다.
+
+**travplan에 주는 의미.** 방향은 맞지만 그대로 들이지는 않는다. travplan은 plant 레벨 3의 시간 초과(curb_ramp 86/90)를 설계 한계로 정리했다. 그 판단의 기준이 "이 Controller로 지날 수 있는가"이므로, 비용이 제어기에 달렸다는 관점이 그대로 들어맞는다.
+다만 지금의 `mppi_plant_lag`에는 가치 함수를 줄 RL 추종기가 없다. 가림이 있는 지도에서 치명 셀을 가치 함수로 대신할 근거도 이 논문에 없다. 저자도 장애물에는 치명 비용을 따로 붙이겠다고 적었다.
+학습 Controller를 다시 다룰 때 치명 항은 그대로 두고 `CostTerm` 하나를 더하는 형태로 시험한다.
+
+![VF-MPPI Fig. 1](https://arxiv.org/html/2610.38731v1/figures/algorithm_figure.png)
+*그림 — VF-MPPI (Fig. 1): RL로 정책과 가치 함수를 학습하고, MPPI가 후보 궤적을 목표 진행과 음의 가치로 평가한다. 실행 경험으로 가치 함수를 온라인으로 고칠 수 있다. 출처: [arXiv:2610.38731](https://arxiv.org/abs/2610.38731)*
+
+![VF-MPPI Fig. 2](https://arxiv.org/html/2610.38731v1/figures/trajs_comparison.png)
+*그림 — VF-MPPI (Fig. 2): 처음 보는 경로에서 기준 MPPI, VF-MPPI, 온라인 적응을 비교했다. 기준 MPPI는 직선에 가까이 가다 (A)(B)(E)에서 멈추고, 온라인 적응은 (D)에서 시간을 넘긴다. 출처: [arXiv:2610.38731](https://arxiv.org/abs/2610.38731)*
+
+<details markdown="1">
+<summary>자세히: VF-MPPI의 경유점 비용</summary>
+
+**비용.** 후보 궤적의 경유점 $w_i$마다 목표 거리와 음의 가치를 더한다. 관측 $o_i$는 속도와 경유점 간격을 고정하고 그 자리의 고도 조각만 바꿔 만든다. 그래서 후보 사이의 차이는 지형에서만 나온다.
+
+$$ c(w_i, o_i) = \lambda_{\text{goal}} \lVert w_i - g \rVert_2 + \lambda_{\text{res}}\, \alpha_i \left(-V_{\text{ppo}}(o_i)\right) $$
+
+$\alpha_i$는 목표가 지평 40 m 안에 들어오면 0이 된다. 목표 바로 앞에서 가치 항이 도착을 막지 못하게 하려는 장치다. 값은 $\lambda_{\text{goal}} = 10^{-3}$, $\lambda_{\text{res}} = 1$이다.
+
+**travplan에 주는 것.** 값을 고정한 관측으로 critic을 지형 함수처럼 쓰는 절차는 `CostTerm` 안에서 그대로 재현할 수 있다. 속도를 고정했으므로 "빠르게 지날 때만 위험한 지형"은 이 비용으로 드러나지 않는다.
 
 </details>
 
@@ -1061,6 +1107,110 @@ $$ K_t = \frac{P_{t-1}\phi_t}{\gamma + \phi_t^\top P_{t-1}\phi_t}, \qquad c_t = 
 **travplan에 주는 것.** 잊음 인자는 노면이 바뀌는 속도를 정한다. 보도와 경사로가 몇 초 단위로 바뀌는 travplan 레벨 3에서는 $\gamma$를 작게 둬야 한다.
 
 </details>
+
+#### SpatialBEV: 예측한 자리의 BEV 특징을 스텝마다 물어 학습 동역학을 고친다
+
+**SpatialBEV는 BEV(bird's-eye view) 특징을 rollout 시작에 한 번 넣는 대신, 스텝마다 예측한 자리 둘레에서 다시 읽어 다음 상태 예측에 넣는 오프로드 동역학 모델이다**
+([arXiv:2610.22900](https://arxiv.org/abs/2610.22900), CoRL 2026 채택, CMU·Penn State, Nye 등, [프로젝트](https://theairlab.org/spatial-bev-dynamics)). 코드 공개는 확인하지 못했다.
+==오프라인 예측 오차는 17.1 % 줄었지만, 실차의 평균 추종 오차는 상태만 쓰는 모델보다 나아지지 않았다.==
+
+**동작 방식.** 이력과 행동을 받는 LSTM이 5초를 0.1초 간격으로 예측한다. 예측기 셀 사이에 지도 읽기를 끼워, 지금 예측한 위치 둘레의 고도와 시각 특징을 다음 스텝의 입력으로 쓴다. 고속에서는 로봇이 멀리 가므로 시작 자리의 특징이 금세 맞지 않게 된다는 판단이다.
+
+**결과.** 사계절 16.3시간 주행을 썼다. 빽빽한 지도로 가장 나은 기준선보다 위치 오차가 눈 17.1 %, 경사 8.5 %, 고속 19.9 %, 전체 17.1 % 줄었다. 듬성한 지도에서는 눈과 경사에서 FPV(first-person view) 영상 조건 모델이 더 낫다.
+실차는 Yamaha Viking ATV이고 MPPI 표본 825개를 10 Hz로 돌렸다. 빽빽한 지도는 실차에서 돌리지 못해 듬성한 지도로 쟀다. 지표는 추종 오차 CTE(cross-track error)와 안전 요원 개입 수다.
+
+| 실차 코스 | 지표 | 운동학 자전거 | State | FPV | Vanilla BEV | SpatialBEV |
+|---|---|---|---|---|---|---|
+| 고속 739 m, 목표 10 m/s (1회) | 평균 CTE (m) | 0.73 | 0.42 | 0.80 | 0.47 | 0.51 |
+| 고속 739 m, 목표 10 m/s (1회) | 최대 CTE (m) | 5.04 | 2.29 | 3.41 | 3.26 | 2.62 |
+| 고속 739 m, 목표 10 m/s (1회) | 개입 평균 | 3.00 | 0.00 | 0.00 | 0.00 | 1.00 |
+| 기하 524 m, 목표 8 m/s (4회) | 평균 CTE (m) | 0.81 | 0.45 | 0.65 | 0.43 | 0.60 |
+| 기하 524 m, 목표 8 m/s (4회) | 최대 CTE (m) | 5.51 | 3.35 | 4.90 | 3.67 | 2.74 |
+| 기하 524 m, 목표 8 m/s (4회) | 개입 평균 | 3.75 | 0.00 | 0.75 | 0.00 | 0.00 |
+
+초록의 "최대 CTE 25.3 % 감소"는 이 표로 계산하면 기하 코스에서 Vanilla BEV와 비교한 값이다. 가장 나은 기준선인 State와 비교하면 18 %다. 평균 CTE는 State와 Vanilla BEV보다 크고, 고속 코스의 학습 모델 가운데 개입이 난 것은 SpatialBEV뿐이다. 표본 825개를 굴리는 데 12.9 ms 대신 28.3 ms가 들어 더 많은 표본을 쓸 여유도 줄었다.
+
+**travplan에 주는 의미.** `LagSlipSwerveModel`은 rollout 자세마다 belief 지도에서 slip을 읽으므로, 구조는 이미 이 논문과 같다. 그 값을 학습하느냐만 다르다. 그런데 TP-0150에서 미끄럼까지 예측한 판은 포트홀 앞에서 멈춰 버렸고, 이 논문도 오프라인 이득이 폐루프로 그대로 옮겨 가지 않았다.
+두 결과가 같은 쪽을 가리킨다. 예측 오차는 동역학 모델의 채택 기준이 될 수 없고, 비교는 폐루프 짝 비교로 해야 한다. 이 논문의 어려운 장면 추리기(비슷한 행동을 묶어 결과의 분산이 큰 묶음을 고르기)는 실물 plant 로그가 생기면 평가에 바로 쓸 수 있다.
+
+![SpatialBEV Fig. 2](https://arxiv.org/html/2610.22900v1/figures/arch.png)
+*그림 — SpatialBEV (Fig. 2): 이전 위치나 예측한 위치마다 BEV 지도를 읽어 기하와 의미 특징을 다음 스텝에 넣는 구조. 출처: [arXiv:2610.22900](https://arxiv.org/abs/2610.22900)*
+
+![SpatialBEV Fig. 8](https://arxiv.org/html/2610.22900v1/figures/online-qual-fig8-wfig8-fpv.jpg)
+*그림 — SpatialBEV (Fig. 8): 실차 두 코스의 주행. 운동학 기준선은 회전에서 크게 밀려 개입이 잦고, 학습 모델도 급회전에서는 밀린다. 출처: [arXiv:2610.22900](https://arxiv.org/abs/2610.22900)*
+
+#### RACER: 명령 층 잔차를 시뮬레이션으로 넓게 배우고 실물 400 전이로 저랭크 미세 조정한다
+
+**RACER는 바퀴 4족의 속도 추종 RL 위에 샘플링 계획기를 얹고, 계획기의 단순 운동학 모델에 추종 오차를 담은 신경망 잔차를 더한다**
+([arXiv:2610.07409](https://arxiv.org/abs/2610.07409), 2026-10, UC Berkeley·Caltech, Liu 등). 학회와 코드 공개는 확인하지 못했다. 초록은 계획기를 MPPI라고 쓰지만 본문의 구현은 DIAL-MPC다.
+
+**동작 방식.** 계획기는 10 Hz, 추종기는 50 Hz다. 잔차 망은 5층 MLP이고, 관절 상태가 아니라 계획기가 보는 상태와 속도 명령을 입력으로 받는다. 학습은 두 단계다. 시뮬레이션 전이 1,000만 개로 사전학습하고, 실물 전이 약 400개로 미세 조정한다. 미세 조정은 얼린 가중치 위의 랭크 6 갱신으로만 한다(LoRRA, Low-Rank Residual Adaptation). 데이터가 적을 때 시뮬레이션에서 배운 범위를 잊지 않게 하려는 장치다.
+
+**결과.** Go2-W 실물에서 속도 상한을 바꿔 3번씩 돌렸다. 잔차가 없으면 상한 1.5 m/s에서는 오히려 약간 빠르지만, 2.0 m/s부터 한 바퀴도 못 돈다. 잔차가 있으면 3.2 m/s 상한까지 모두 돈다.
+
+| 속도 상한 | RACER 깨끗한 바퀴 (3 중) | RACER 평균 속도 | 잔차 없음 깨끗한 바퀴 | 잔차 없음 평균 속도 |
+|---|---|---|---|---|
+| 1.5 m/s | 3.0 | 1.21 m/s | 2.3 | 1.49 m/s |
+| 2.0 m/s | 3.0 | 1.41 m/s | 0.0 | 0.00 m/s |
+| 3.2 m/s | 3.0 | 1.95 m/s | 0.0 | 0.00 m/s |
+
+학습 방법 비교는 관절 이득을 시뮬레이션과 다르게 두어 실물에서 쟀다(시드 3개). 이득 차이 0, 30, 50에서 LoRRA는 3.00, 2.33, 2.33바퀴이고, 전체 미세 조정은 2.67, 1.00, 0.00바퀴, 실물 데이터만 쓴 학습은 0.33, 0.00, 1.00바퀴다.
+
+**travplan에 주는 의미.** 첫째, 데이터의 모양을 정해 준다. 실물 스워브 로그가 적을 때는 실물만으로 맞추지 말고 plant 시뮬레이션으로 넓게 배운 뒤 얇게 고친다. `control/acados_mpc/gp.py`의 잔차 GP를 실물로 옮길 때의 비교 후보다.
+둘째, 잔차를 두는 층이 다르다. RACER는 추종기 전체를 묶은 명령 층에서 잔차를 잡는다. travplan의 Controller와 plant 사이도 명령 층이라 맞는 위치다.
+셋째, 이 논문의 이득은 고속 회전에서 나왔다. 낮은 상한에서는 잔차가 없어도 돌았다. travplan의 전진 한계 1.5 m/s는 RACER에서 잔차 없이도 돌던 가장 낮은 상한과 같으므로, 같은 크기의 이득을 기대할 근거는 없다. 수치도 3회씩이라 방향만 본다.
+
+![RACER Fig. 2](https://arxiv.org/html/2610.07409v1/figures/system_overview.png)
+*그림 — RACER (Fig. 2): DIAL-MPC가 운동학 모델과 잔차로 속도 명령을 10 Hz로 고르고, RL 추종기가 50 Hz로 관절 목표를 낸다. 실물 적응은 잔차만 고친다. 출처: [arXiv:2610.07409](https://arxiv.org/abs/2610.07409)*
+
+![RACER Fig. 7](https://arxiv.org/html/2610.07409v1/figures/domain_gap_friction.png)
+*그림 — RACER (Fig. 7): 마찰 차이가 커질수록 LoRRA의 이점이 커진다. 시뮬레이션 안에서 잰 결과다. 출처: [arXiv:2610.07409](https://arxiv.org/abs/2610.07409)*
+
+<details markdown="1">
+<summary>자세히: RACER의 잔차 모델과 저랭크 미세 조정</summary>
+
+**모델.** 상태는 위치, yaw, 전진 속도, yaw 속도이고 행동은 추종기에 주는 속도 명령이다.
+
+$$ s_{t+1} = f_{\text{uni}}(s_t, a_t) + g_\phi(s_t, a_t) $$
+
+**손실.** 두 단계 모두 같은 손실이다. 사전학습은 시뮬레이션 데이터로, 미세 조정은 실물 데이터로 최소화한다.
+
+$$ \mathcal L(\phi, \mathcal D) = \mathbb E_{(s, a, s') \sim \mathcal D} \left\lVert g_\phi(s, a) - \left(s' - f_{\text{uni}}(s, a)\right) \right\rVert_2^2 $$
+
+**저랭크 제약.** 사전학습 가중치를 얼리고 층마다 랭크 $r$의 갱신만 학습한다. 저자는 $r \in \{2, 4, 6, 8, 10, 12\}$에서 시뮬레이션 간 적응으로 $r = 6$을 골랐고 $\alpha = 0.35$로 고정했다.
+
+**travplan에 주는 것.** `LagSlipSwerveModel`을 $f_{\text{uni}}$ 자리에 두면 지연을 아는 명목 모델 위에 남은 오차만 잔차로 배울 수 있다. 잔차가 지연까지 다시 배울 필요가 없다.
+
+</details>
+
+#### LLA-MPPI: 시뮬레이터 여러 벌 가운데 최근 움직임을 가장 잘 설명하는 것을 골라 rollout에 쓴다
+
+**LLA-MPPI는 물리 파라미터가 다른 접촉 시뮬레이터를 GPU에 1만 개까지 두고, 최근 한 스텝 예측 오차가 가장 작은 모델을 MPPI rollout 모델로 바꿔 끼운다**
+([arXiv:2610.10465](https://arxiv.org/abs/2610.10465), 2026-10, CMU·MIT, Jung·AL-Sunni 등, [프로젝트](https://lla-control.github.io)). 프로젝트 페이지에 코드는 "coming soon"으로 적혀 있다.
+==사전 학습 없이 네 과제 성공률 97.5 %로, 참 모델을 준 oracle 98.5 %에 1점 차이다.==
+
+**동작 방식.** 파라미터 범위를 나눠 후보 $K$개를 MJWarp 세계로 한꺼번에 둔다. 다리 고장 같은 구조 변화도 후보로 넣는다. GPU의 뒤돌아보기 단계가 측정한 전이를 모든 후보에 넣어 창 안의 예측 오차로 하나를 고른다. CPU의 내다보기 단계는 고른 모델로 전신 MPPI를 푼다. 두 단계는 비동기로 돌기 때문에 식별이 계획 주기를 막지 않는다. 모델을 맞추지 않고 고르기만 하므로 선형화와 대리 모델이 필요 없다.
+
+**결과.** Go2 모델로 네 과제(비대칭 짐, 다리 잠김, 질량이 바뀌는 상자 밀기, 경사와 마찰 동시 변화)를 50회씩 돌렸다.
+
+| 방법 | 성공률 (200회) | 넘어짐 | 풀이 시간 |
+|---|---|---|---|
+| 명목 MPPI | 25.5 % | 65.3 % | 16.57 ms |
+| DOB(외란 관측기) | 42.5 % | 33.3 % | 15.43 ms |
+| CPE(연속 파라미터 추정) | 74.0 % | 21.3 % | 18.54 ms |
+| LLA-MPPI | 97.5 % | 0.0 % | 17.60 ms |
+| 참 모델을 준 MPPI | 98.5 % | 0.0 % | 17.77 ms |
+
+창 길이에는 U자 관계가 있다. 짧으면 측정 잡음에 흔들리고, 길면 변화 전의 데이터가 판단을 늦춘다. 실물 Go2에서는 짐 2.3 kg을 옆에 얹거나 다리 하나를 끄면 LLA-MPPI만 목표에 닿았고, 상자 밀기는 74초 대 166초였다. 실물의 자세와 속도는 OptiTrack으로 쟀다.
+
+**travplan에 주는 의미.** 실물 스워브에서 travplan이 모르는 값이 바로 이 구조에 맞는다. 조향 한계는 모터 사양 56.2°, URDF 90°, 컨트롤러 60°로 어긋나고(TP-0163), plant(`robot/plant.py`의 `PlantConfig`)의 지연 0.2 s와 slip 계수(`slip_slope` 0.35, `slip_rough` 0.6)도 시뮬레이션의 가정이다. `mppi_plant_lag`는 그중 지연만 rollout에 넣는다. 접촉 시뮬레이터 대신 `LagSlipSwerveModel`의 파라미터 묶음을 후보로 두면 후보 평가는 배치 연산 한 번이다.
+운동학 벤치마크에서 먼저 잴 수 있다. 에피소드마다 plant의 지연과 조향 한계를 무작위로 두고 고정 모델과 고른 모델을 짝 비교한다. 다만 저속 평지 주행에서 파라미터를 구별할 만큼 움직임이 드러나는지가 관건이며, 이 논문은 그것을 다리 로봇의 큰 변화로만 보였다.
+
+![LLA-MPPI Fig. 2](https://arxiv.org/html/2610.10465v1/llamppi_pipeline.png)
+*그림 — LLA-MPPI (Fig. 2): GPU의 뒤돌아보기 단계가 최근 전이를 가장 잘 설명하는 모델을 고르고, CPU의 내다보기 단계가 그 모델로 MPPI를 푼다. 두 단계는 비동기로 돈다. 출처: [arXiv:2610.10465](https://arxiv.org/abs/2610.10465)*
+
+![LLA-MPPI Fig. 1](https://arxiv.org/html/2610.10465v1/Hardware_experiments.png)
+*그림 — LLA-MPPI (Fig. 1): Go2 실물의 세 실험. 상자에 무게 더하기, 옆에 2.3 kg 얹기, 뒤 왼쪽 다리 끄기. 출처: [arXiv:2610.10465](https://arxiv.org/abs/2610.10465)*
 
 ### E.5 모르는 것 위에서의 보장: 학습 MPC의 세 갈래
 
@@ -3371,6 +3521,10 @@ travplan이 `mppi_plant_lag`로 얻은 교훈과 같은 방향이다. rollout이
 | Poisson 안전 함수 (2025) | 외부 안전 필터 | 점유 지도 | Poisson 방정식으로 h를 만든 CBF-QP | QP | Go2·G1 실물 | 확인하지 못했다 | C.4 |
 | 표본 안전 필터 (2026) | 외부 안전 필터 | 없음 | 안전 표본이 없을 때만 백업, 시나리오 상한 | Stein 변분 MPC | 시뮬뿐 | 확인하지 못했다 | C.4 |
 | Exact-Safe MPPI (2026, ACC 2027 투고) | MPPI 안의 안전 | 없음 | 정확한 최솟값과 δ-활성 CBF-QP | MPPI + 샘플별 QP | 이중 적분기 시뮬 | 공개 | C.4 |
+| VF-MPPI (2026-10, arXiv) | MPPI 비용 | 고도 지도, 모르는 칸 없음 | 지도 cost 대신 RL 추종기의 가치 함수 | MPPI + PPO, 몬테카를로로 critic 보정 | BeamNG 64회 55→86 %, 시뮬뿐 | 확인하지 못했다 | E.1 |
+| SpatialBEV (2026-10, CoRL 2026) | 동역학 모델 | BEV 기하·시각 특징 | 예측한 자리의 BEV 특징을 스텝마다 다시 읽는다 | LSTM 궤적 회귀 | ATV 실차 8–10 m/s, 오프라인 오차 −17.1 %, 평균 CTE는 개선 없음 | 확인하지 못했다 | E.4 |
+| RACER (2026-10, arXiv) | 동역학 잔차 | 없음 | 명령 층 잔차, 시뮬 사전학습 + 실물 약 400 전이 저랭크 조정 | DIAL-MPC, MSE | Go2-W 실물 조건당 3회, 2.0 m/s 이상 0→3바퀴 | 확인하지 못했다 | E.4 |
+| LLA-MPPI (2026-10, arXiv) | 동역학 선택 | 후보 시뮬레이터 묶음 | 창 안 예측 오차로 rollout 모델을 고른다 | MPPI, 사전 학습 없음 | Go2 시뮬 200회 25.5→97.5 %, 실물 시연 | 공개 예정 | E.4 |
 | Laguerre-MPPI (2026, 프리프린트) | MPPI 샘플링 | 없음 | 제어열을 Laguerre 기저 계수로 뽑아 탐색 차원을 줄인다 | MPPI | 이중 적분기·진동자 시뮬 | 확인하지 못했다 | E.1 |
 | SS-MPPI (2026, L4DC 2027 투고) | MPPI 샘플링 | 없음 | 탐색 공분산 = 되먹임 이득, 안정화 부분공간은 표본 없이 푼다 | MPPI + 국소 최소화 | 진자 시뮬, Genesis Go2 | 확인하지 못했다 | E.1 |
 | 신뢰도 조절 안전 필터 (2026, 프리프린트) | 외부 안전 필터 | 정책 신뢰도(관측 재구성 오차) | 오토인코더 재구성 오차로 백업 CBF의 γ를 조절 | 백업 CBF | F1TENTH 시뮬 | 확인하지 못했다 | C.4 |

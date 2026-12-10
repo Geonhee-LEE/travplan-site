@@ -27,3 +27,29 @@
 
 **코드.** 2026-12-01 기준으로 코드가 공개된 것은 Planner·Controller 짝 대조(Apache-2.0), Failure-Boundary Profiles(MIT), 단일 보드 깊이(MIT, 모델과 데이터는 CC BY-NC 4.0)다. ROAM도 저장소가 공개되어 있다(MIT, 2026-12-10 확인).
 WayTrace와 PlanNudge는 공개 예정이고, 나머지는 공개를 확인하지 못했다. 고른 열 편 모두 arXiv에 2026-11에 처음 올라왔다. ROAM은 Science Robotics 게재본이 있지만 발행일은 확인하지 못했다.
+
+<!-- tab: 2026-10 -->
+
+## 2026-10 새 연구
+
+**2026-10에는 열 편을 골랐다. 가장 먼저 쓸 수 있는 것은 LLA-MPPI의 "후보 모델 묶음에서 고르기"다.** 실물 스워브의 조향 한계와 지연을 모르는 travplan의 문제에 구조가 맞고, 후보를 `LagSlipSwerveModel`의 파라미터 묶음으로 두면 운동학 벤치마크에서 바로 짝 비교할 수 있다.
+나머지 아홉 편은 지금의 판단을 확인하거나 시험 조건을 정해 준다. 보행자 충돌 쪽은 DRIP가 벌점 포화(TP-0160)의 대안을 보여 주지만, 학습 모델을 들이기 전에 비학습 연속 간격 항과 먼저 비교한다.
+
+| 이름 | 한 줄 요약 | 실험 | 넣은 절 | 링크 |
+|---|---|---|---|---|
+| ProTrav | 고도 GP의 지형 표본으로 cost 분포를 얻어 UCB로 MPPI에 넣는다 | Gazebo, 실물 시연 | 인식 A.10.3 | [논문](https://arxiv.org/abs/2610.30839) |
+| TravSUITE | 인페인팅과 IRL로 BEV 기하·의미·속도·cost를 라벨 없이 함께 배운다 | ATV 실차 | 인식 A.10.3 | [논문](https://arxiv.org/abs/2610.32130) |
+| VF-MPPI | 비용 지도 대신 RL 추종기의 가치 함수를 MPPI 비용으로 쓴다 | BeamNG 시뮬뿐 | Controller E.1 | [논문](https://arxiv.org/abs/2610.38731) |
+| SpatialBEV | 예측한 자리의 BEV 특징을 스텝마다 읽는 학습 동역학 | ATV 실차, CoRL 2026 | Controller E.4 | [논문](https://arxiv.org/abs/2610.22900) |
+| RACER | 명령 층 잔차를 시뮬레이션으로 배우고 실물 약 400 전이로 저랭크 조정한다 | Go2-W 실물 | Controller E.4 | [논문](https://arxiv.org/abs/2610.07409) |
+| LLA-MPPI | 시뮬레이터 묶음에서 최근 예측 오차로 rollout 모델을 고른다 | Go2 시뮬, 실물 시연 | Controller E.4 | [논문](https://arxiv.org/abs/2610.10465) |
+| Flow matching + 경로 추종 MPC | 생성 경로를 MPC가 고쳐 따라가고, MPC 해에서 다시 생성한다 | MuJoCo 시뮬뿐 | Planner B.8.2 | [논문](https://arxiv.org/abs/2610.29377) |
+| Flow matching 1스텝 연구 | 큰 VLA는 Euler 1스텝으로도 성공률이 거의 같고, 작은 모델은 예외다 | 시뮬, Franka 실물, CoRL 2026 | Planner B.8.2 | [논문](https://arxiv.org/abs/2610.30735) |
+| DRIP | 추적 없이 후보 궤적별 최소 간격 분포로 군중 위험을 매긴다 | PEDSIM, 실내 실물 | Planner B.9 | [논문](https://arxiv.org/abs/2610.40050) · [코드](https://github.com/dont-risk-it-planner/drip) |
+| I2O2I-Nav | 실내·실외·실내 장거리 임무를 단계별 실패로 평가한다 | Isaac Sim, 운동학 에이전트 | 시뮬레이션 S.2.7 | [논문](https://arxiv.org/abs/2610.18307) |
+
+**이번 달의 흐름.** 첫째, 비용을 지형만의 값으로 보지 않는 연구가 늘었다. VF-MPPI는 비용을 제어기의 가치로 바꿨고, ProTrav와 TravSUITE는 비용을 값 하나가 아니라 분포로 다룬다. ProTrav의 위험은 cost의 평균과 표준편차로 만든 $\mu_c + \kappa_\delta \sigma_c$다.
+둘째, 샘플링 Controller의 개선은 rollout 모델 쪽에 몰렸다. RACER와 SpatialBEV는 모델을 배우고, LLA-MPPI는 후보 가운데 고른다. 이 흐름은 `mppi_plant_lag`가 얻은 결과와 같은 쪽이다. 다만 SpatialBEV는 예측 오차가 줄어도 실차 평균 추종 오차가 나아지지 않았으므로, 채택 기준은 여전히 폐루프 짝 비교다.
+셋째, 초록의 숫자는 조건을 함께 봐야 한다. ProTrav의 "기준선 40 % 미만"은 RRT*이고 같은 cost의 MPPI는 산악에서 100 %다. SpatialBEV의 "25.3 %"는 가장 나은 기준선이 아니라 Vanilla BEV와 비교한 값이다.
+
+**코드.** 2026-11-01 기준 코드가 있는 것은 DRIP 하나다(라이선스 없음). LLA-MPPI와 I2O2I-Nav는 공개 예정이고, 1스텝 연구는 데이터를 공개했다. 나머지는 공개를 확인하지 못했다. 고른 열 편 모두 arXiv에 2026-10에 처음 올라왔다.
