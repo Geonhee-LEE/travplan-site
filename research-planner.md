@@ -439,6 +439,37 @@ travplan 보상의 치명 항은 치명 셀을 밟았을 때만 걸린다. 치�
 **travplan에 주는 것.** Planner D는 확산이 아니라 flow matching이다. 그래서 X-NavDP의 재가중 score matching보다 ReinFlow가 Planner D의 손실과 그대로 맞는다.
 X-NavDP의 Q critic과 ReinFlow의 정책 기울기는 서로 바꿔 끼울 수 있다. Q critic으로 다단계 보상을 만들고, 그 이점으로 ReinFlow의 정확한 가능도 기울기를 주는 조합이 Planner D에 가장 가깝다.
 
+#### PlanNudge: 확산 Planner는 얼리고, 속도와 곡률을 조금 미는 작은 정책만 RL로 배운다
+
+**PlanNudge는 사전학습한 확산 Planner를 얼리고, 그 계획의 속도와 곡률을 조금 바꾸는 2차원 조정(nudge)만 off-policy RL로 배운다**
+([arXiv:2611.29123](https://arxiv.org/abs/2611.29123), 2026-11, Oxford·Motional·NTU·TU Delft, Wang 등, [프로젝트](https://zerlinwang.github.io/plannudge/)). 학회는 확인하지 못했다. 코드는 프로젝트 페이지에 "곧 공개"로만 적혀 있다.
+==폐루프 실패의 상당수는 계획 전체를 바꾸지 않고 속도와 곡률의 작은 조정으로 막을 수 있다.==
+
+**동작 방식.** 얼린 Planner는 자율주행의 Diffusion Planner(B.8.1)이고, DDIM 5스텝으로 8 s 계획을 낸다. nudge 정책은 MLP 하나다. 입력은 얼린 장면 인코더의 풀링 특징, 자차 상태, 계획의 앞 2 s다.
+출력은 속도 조정과 곡률 조정 두 값이다. 속도 조정은 남은 계획 전체의 속도를 최대 1.0 m/s 옮기고, 곡률 조정은 앞쪽 구간을 최대 0.05 1/m 굽힌다. nudge가 0이면 원래 계획이 그대로 나온다.
+출력층은 0으로 초기화하고, 큰 nudge에는 벌점을 준다. 학습은 TD3에 REDQ식 critic 앙상블(10개)을 쓴다. 보상은 nuPlan 닫힌 루프 점수에, 충돌까지 시간과 횡 여유와 도로 경계까지 시간이 줄 때의 작은 벌점을 더한 것이다.
+수집 에피소드의 절반에는 몇 초 동안 밀거나 세우는 "속도 사건"을 넣는다. 앞차가 떠났는데 계속 기다리는 멈춤이 반응 교통 실패의 약 4분의 1이라, 그 멈춤을 푸는 동작을 critic이 배우게 하려는 것이다.
+
+**결과.** nuPlan 여섯 설정 모두에서 이전 최고 RL 미세조정(PlannerRFT)과 같거나 높고, 환경 스텝은 약 6분의 1이다. PlanNudge 행은 여섯 번 학습한 평균이다.
+
+| 방법 | Val14 비반응 | Val14 반응 | Test14-hard 비반응 | Test14-hard 반응 | RL 환경 스텝 |
+|---|---|---|---|---|---|
+| Diffusion Planner(얼림, DDIM) | 90.00 | 83.22 | 75.74 | 68.93 | 없음 |
+| 기록 데이터로 개루프 미세조정 | 90.09 | 84.35 | 76.39 | 70.42 | 없음 |
+| PlannerRFT | 89.96 | 84.46 | 77.16 | 72.21 | 4,000만 |
+| PlanNudge | 91.07 | 85.00 | 77.16 | 73.44 | 620만 |
+
+가장 큰 이득은 Test14-hard 반응 설정의 +4.51점이다. 저자의 자체 시뮬레이터에서 속도 사건을 빼면 이 설정의 이득이 +4.55점에서 +3.25점으로 줄고, 풀린 멈춤은 29 %에서 9 %로 준다.
+평가는 시뮬레이션뿐이다. 저자는 nudge가 작고 묶여 있으므로 큰 수정이 필요한 계획은 고치지 못한다고 밝혔다.
+
+**travplan에 주는 의미.** Planner D의 RL 후학습은 TP-0066 1단계를 넘지 못했다. TP-0138에서는 더 돌려도 curb_ramp 레벨 3이 늘지 않았고, TP-0143의 DAgger도 단독 성적을 올리지 못했다(B.15.5, B.15.6).
+지금까지의 시도는 모두 생성 망 자체를 고쳤다. PlanNudge는 생성 망을 그대로 두고 그 뒤에 작은 정책을 얹으므로, TP-0066의 Planner D 체크포인트를 잃지 않고 시험할 수 있다.
+다만 travplan의 남은 실패 가운데 하나는 작은 조정으로 고칠 종류가 아니다. 경사로를 지나쳐 돌아오지 못하는 실패(TP-0143)는 계획을 크게 바꿔야 하고, 이것은 저자가 밝힌 한계 그대로다.
+반대로 plant 레벨 3의 시간 초과와 목표 앞 맴돌기(TP-0140)는 속도 쪽 실패다. 속도 사건으로 멈춤을 푼 결과가 이쪽에 맞는다. 시험한다면 nudge를 Planner D 궤적의 속도 배율과 곡률 오프셋 둘로 두고, 판정은 2층 짝 비교로 한다.
+
+![PlanNudge Fig. 3](https://arxiv.org/html/2611.29123v1/method_v4.png)
+*그림 — PlanNudge (Fig. 3): 얼린 Planner의 계획을 nudge 정책이 받아 2차원 조정을 내고, 계획 변환을 거친 궤적을 시뮬레이터에서 실행한다. 출처: [arXiv:2611.29123](https://arxiv.org/abs/2611.29123)*
+
 #### LoGoPlanner: 위치 추정 모듈 없이 기하 백본이 자세와 장면을 함께 낸다
 
 **LoGoPlanner**([arXiv:2512.19629](https://arxiv.org/abs/2512.19629), 2025-12, Shanghai AI Lab 등,
@@ -456,6 +487,34 @@ LoGoPlanner는 이 문제를 학습 안으로 넣었지만, travplan은 기하�
 
 ![LoGoPlanner Fig. 2](https://arxiv.org/html/2512.19629v2/graph.png)
 *그림 — LoGoPlanner (Fig. 2): ViT 패치에 깊이 스케일 prior를 넣어 영상 기하 모델을 미터 스케일로 맞추고, query 기반 계획 문맥이 diffusion 행동 머리로 이어진다. 출처: [arXiv:2512.19629](https://arxiv.org/abs/2512.19629)*
+
+#### BEV-Diffusion: 카메라 두 프레임에서 BEV traversability, 불확실성, 경로를 한 망으로 낸다
+
+**BEV-Diffusion은 RGB 두 프레임으로 BEV traversability 지도와 그 불확실성과 경로를 한 망에서 함께 배우고, 경로를 지도가 믿을 만한 곳까지만 낸다**
+([arXiv:2611.24155](https://arxiv.org/abs/2611.24155), 2026-11, Skoltech, Zhura·Tsetserukou 등). 학회와 코드 공개는 확인하지 못했다.
+==경로를 지도가 불확실해지는 곳에서 자르면 더 자주 멈추지만, 개입은 줄어든다.==
+
+**동작 방식.** 얼린 DINOv2 ViT-B/14가 0.1 s 간격의 두 프레임을 인코딩하고, 마지막 여섯 블록의 어댑터만 학습한다. 평지 가정으로 특징을 극좌표 BEV(64×128 칸)에 옮기고, 프레임 사이를 Bayes log-odds로 합친다.
+학습 라벨은 학습 때만 쓰는 LiDAR 20회 누적에서 만든다. 턱 높이와 경사, CLIPSeg 의미 가중(아스팔트 1.0, 잔디 0.7), IMU 안정성, 거칠기를 곱한다.
+라벨 차가 0.15를 넘는 칸 쌍에는 순위 손실을 걸어 traversability를 이진이 아닌 등급으로 유지한다. 4층 Transformer denoiser(2,600만 파라미터)가 극좌표 waypoint 50개를 DDIM 5스텝으로 만든다.
+그 뒤 traversability와 불확실성의 기울기로 waypoint를 다듬고, 신뢰도가 0.5 아래로 떨어지는 곳에서 경로를 자른다.
+배치 때는 자기 운동으로 옮기는 BEV 기억이 시야를 벗어난 장애물을 남긴다. 기억은 denoiser에 들어가지 않는다. 대신 직전 경로를 자기 운동만큼 옮기고 확산 시간 35 %까지 잡음을 얹어, 거기서 생성을 시작한다(warm start).
+
+**결과.** 처음 보는 안뜰에서 41 kg 바퀴 4족(Agibot D1 Max)이 목표 없이 120 m를 달렸다(여섯 세션, 넷은 해 진 뒤). 개입 없이 달린 경로의 비율은 96 %이고, 기준선(BEVFormer + A\*, BEVFormer + 확산, TG-Diff)은 75–88 %다.
+기준선은 5–7 m 앞까지 계획하고, 그 경로의 42–100 %가 이 모델이 불확실하다고 칠한 곳을 지난다. 이 모델의 경로는 1.5–2.8 m에서 끝난다. 그래서 한 장면에서는 앞이 비어 있는 프레임의 17 %에서 멈췄다(기준선 0–2 %).
+계획 한 번은 RTX 5090에서 42 ms(약 20 Hz)다. BEV 머리(학습 파라미터의 약 3 %)만 2.3분 다시 학습해 작은 4족(Dogzilla S2)으로 옮겼다. 실내 미로에서는 시야 밖 장애물의 62–66 %를 기억했고, 기준선은 많아야 3 %였다.
+저자는 평지 역투영 때문에 대체로 평평한 지형에만 쓸 수 있다고 밝혔다.
+
+**travplan에 주는 의미.** travplan은 카메라에서 기하를 추정하지 않고 TravMap을 쓰므로 인식 부분은 가져올 것이 적다. 평지 역투영은 연석과 포트홀의 높이 차를 표현하지 못한다.
+가져올 것은 둘이다. 첫째는 불확실한 곳에서 궤적을 자르는 규칙이다. Planner D는 지금 지평 끝까지 궤적을 내고, 미관측 칸은 `--unknown-near`와 그림자 상한으로 막는다.
+σ 채널이 높아지는 첫 스텝에서 궤적을 자르고 그 뒤는 Controller가 감속해 멈추게 하는 판을 비교할 수 있다. 대가는 이 논문이 보인 잦은 멈춤이고, travplan plant의 병목도 시간 초과다. 그래서 판정은 치명과 시간 초과를 함께 보는 2층 짝 비교로 한다.
+둘째는 직전 경로에서 생성을 시작하는 warm start다. Flow matching + 경로 추종 MPC([arXiv:2610.29377](https://arxiv.org/abs/2610.29377))도 MPC 해에서 생성을 다시 시작했다. 두 연구가 같은 처방을 냈으므로, `PlanRequest`에 직전 궤적을 넣는 시험의 우선순위가 올라간다.
+
+![BEV-Diffusion Fig. 2](https://arxiv.org/html/2611.24155v1/horizondiffusion_architecture_v4.png)
+*그림 — BEV-Diffusion (Fig. 2): 얼린 DINOv2 인코더, 극좌표 BEV 머리, Transformer denoiser로 이루어진 한 망이 지도와 불확실성과 경로를 함께 낸다. 출처: [arXiv:2611.24155](https://arxiv.org/abs/2611.24155)*
+
+![BEV-Diffusion Fig. 3](https://arxiv.org/html/2611.24155v1/images/wheeled_overlay_s2.png)
+*그림 — BEV-Diffusion (Fig. 3): 낮의 Scene 2. 기준선의 경로는 불확실한 영역과 장애물로 들어가고, 이 모델의 경로만 피해 간다. 출처: [arXiv:2611.24155](https://arxiv.org/abs/2611.24155)*
 
 #### DifiNav: 깊이 영상에서 거리장을 예측해 확산 Planner의 공간 표현으로 쓴다
 
@@ -1466,7 +1525,7 @@ $$ c_t = f\big(\psi(o_i),\ \phi(o_t, o_g),\ m\big) $$
 
 **NaviTrace**([데이터셋](https://huggingface.co/datasets/leggedrobotics/navitrace), [평가 코드](https://github.com/leggedrobotics/navitrace_evaluation)) — 1인칭 이미지, 언어 지시, 로봇 형태를 받아 2D 경로를 내는
 벤치마크로, 보도 지형과 사회 규범 상황을 포함한다. 학습 Planner를 평가하거나 다시 학습할 때 바로 쓸 수 있다.
-같은 RSL의 WayTrace(B.14.3)는 이 데이터를 궤적 예측기 학습에 넣고, 사람이 그린 시험 세트에서 NaviTrace 점수 83.2를 냈다(CityWalker 57.0).
+같은 RSL의 WayTrace(B.14.3)는 이 데이터를 궤적 예측기 학습에 넣고, 사람이 그린 시험 세트에서 NaviTrace 점수 83.2를 냈다(CityWalker 57.0, WayTrace가 예측한 목표점을 받은 값).
 
 **Robostral Navigate**([논문](https://huggingface.co/papers/2607.20785)) — 8B VLM(0.5 Hz)과 121M diffusion(10 Hz)을 묶었다. 임베디드 지연을
 보고하지 않았고 홍보성이 짙어 보수적으로 본다.
@@ -1949,6 +2008,11 @@ HTL처럼 학습 때 경로에 잡음을 넣고 다시 뽑는 것은 B.9 Path-co
 
 ![UrbanVLA Fig. 1](https://arxiv.org/html/2510.23576v2/UrbanVLA-Pipeline.png)
 *그림 — UrbanVLA (Fig. 1): 시뮬과 웹 영상으로 지도 학습한 뒤, 시뮬과 실물을 섞은 자료로 오프라인 RL 미세 조정을 하는 두 단계 파이프라인. 출처: [arXiv:2510.23576](https://arxiv.org/abs/2510.23576)*
+
+#### WayTrace: 웹 지도 길 안내를 한 마디 명령으로 바꾸고, 영상 위에 그린 길을 RL 정책이 따라간다
+
+**WayTrace는 웹 지도의 길 안내를 VLM이 한 마디 명령으로 바꾸고, 학습한 예측기가 그 길을 카메라 영상 위에 그리면, RL 정책이 그 길을 따라간다**([arXiv:2611.05129](https://arxiv.org/abs/2611.05129), 2026-11, ETH RSL). 카드는 ETH RSL 계보의 B.14.3에 있다.
+UrbanVLA(위)가 경로점 잡음을 학습으로 견딘다면, WayTrace는 경로를 좌표로 주지 않는 쪽이다.
 
 #### 조작용 VLA 넷과 ACT를 이동 내비에 미세 조정했다: 영상만으로는 안전 과제를 거의 못 푼다
 
@@ -4828,7 +4892,7 @@ travplan의 지형 시나리오에는 도로와 횡단보도가 없어서, "보�
 - 2·5·7 m RMS의 흐르는 GNSS 오차를 넣으면 두 기준선은 7 m에서 23.3%와 10.0%로 떨어졌다. 밀린 waypoint를 따라 연석·강둑에서 넘어지거나, 목적지 앞뒤에서 멈췄다.
 - WayTrace는 83.3%에서 63.3%로 줄었고, 모든 잡음 수준에서 횡단보도 위반 6% 미만, 도로 위반 1% 미만이었다.
 
-**결과 3: 개루프 궤적 예측(Table III).** Human-Test(332장에 사람이 그린 궤적 953개)에서 NaviTrace 점수는 WayTrace 83.2, CityWalker 57.0, VAMOS 56.6, Foresight 50.5, VENTURA 45.2, TIC-VLA 22.6이다.
+**결과 3: 개루프 궤적 예측(Table III).** Human-Test(332장에 사람이 그린 궤적 953개)에서 NaviTrace 점수는 WayTrace 83.2, CityWalker 57.0, VAMOS 56.6(두 값은 WayTrace가 예측한 목표점을 받았다), Foresight 50.5, VENTURA 45.2, TIC-VLA 22.6이다.
 회전 방향을 맞힌 비율은 WayTrace 97.9%였다. TIC-VLA, Foresight, VENTURA는 회전의 4분의 1에서 3분의 1을 반대쪽으로 골랐다.
 과거 영상의 효과는 폐루프에서 컸다. 명령 하나짜리 에피소드 50개(seed 3)에서 과거 영상이 있으면 94.7%, 지금 영상만 보면 74.7%였다. 차이는 회전을 마친 뒤에도 계속 도는 실패에서 나왔다.
 
@@ -4856,7 +4920,7 @@ travplan의 지형 시나리오에는 도로와 횡단보도가 없어서, "보�
 - 원격 서버 연결과 웹 지도의 품질에 기댄다. GNSS가 오래 끊기면 다음 동작까지의 거리가 낡는다.
 
 우리가 보기에:
-- 프로젝트 페이지와 arXiv에 코드·모델·데이터 링크가 없다. 궤적 예측기 데모는 "곧 공개"로 적혀 있다(2026-11-04 확인).
+- 원문은 시뮬 환경, 벤치마크, 데이터, 모델, 코드의 공개를 약속했지만(Sec. I), 프로젝트 페이지와 arXiv에 아직 링크가 없다. 궤적 예측기 데모는 "곧 공개"로 적혀 있다(2026-12-10 확인).
 - 실물 표는 미션마다 한 줄이고, 같은 경로를 몇 번 갔는지와 실패한 시도는 적지 않았다.
 - 기준선은 모두 다른 로봇과 자료로 학습된 공개 모델이다. 같은 RL 아래 층을 얹은 비교(결과 2)가 경로 예측끼리의 더 공정한 비교다.
 
@@ -4871,6 +4935,27 @@ travplan의 지형 시나리오에는 도로와 횡단보도가 없어서, "보�
   명령은 약 3 s 늦게 효력이 생기므로, 지연을 아는 rollout(TP-0150)처럼 실행 층이 그 지연을 메워야 한다.
 
 </details>
+
+**ROAM — VLM이 매긴 의미 위험을 높이 지도의 층으로 넣고, RL 내비 정책과 보행 정책이 그 층을 함께 본다**([arXiv:2611.25215](https://arxiv.org/abs/2611.25215),
+Science Robotics, Miki·Schmid·Patel·Tuna·Richter·Nubert·Lee·Müller·Hutter, [프로젝트](https://roam-hiking.github.io), [코드](https://github.com/leggedrobotics/roam)).
+arXiv에는 2026-11-18에 처음 올라왔다. 게재본의 발행일과 코드 저장소의 내용은 확인하지 못했다. 현장 실험은 2024년 여름에 했다.
+==VLM은 경로를 내지 않고 무엇이 위험한지만 말하고, 그 말을 지도 층으로 바꾸면 RL 정책이 그대로 쓸 수 있다.==
+
+**동작 방식.** 약 10 s마다 앞뒤 카메라 영상을 클라우드 VLM(gpt-4-vision-preview)에 보낸다. VLM은 보이는 물체와 지형의 이름에 위험, 밟을 수 있음, 선호 영역 값을 붙인 목록을 돌려준다.
+개방 어휘 분할 모델이 이 이름들로 영상을 6 Hz로 칠하고, 픽셀값은 이름별 확률로 가중한 값이 된다. 이 위험 영상을 2.5D 높이 지도(20 Hz)에 위험, 밟을 수 있음, 선호 층으로 투영한다.
+RL 로컬 내비 정책(10 Hz)은 높이 지도와 위험·선호 층을 관측으로 받아 속도 명령을 낸다. RL 보행 정책(50 Hz)은 밟을 수 있음 층을 보고 발 디딤을 고른다. 로봇은 ANYmal D다.
+
+**결과.** 체르마트 10.1 km 하이킹(고도 차 1,220 m)에서 시간 기준 자율 비율은 96.7 %였고, 공사 구간에서 개입이 두 번 있었다. Seealpsee 2.38 km에서는 97.5 %였다.
+저자는 두 하이킹의 개입 다섯 번 가운데 넷을 분할 오류, 하나를 물리 요인으로 분류했다. VLM의 의미 판단이나 RL 정책이 주된 원인인 개입은 없었다.
+바닥에 누운 마네킹 실험(조건당 10회)에서는 고정 자세일 때 매번 피해 목표에 닿았다. 자세를 무작위로 바꾸면 30 %에서 다리 같은 얇은 부분을 살짝 쳤다. 현장 실험은 방법마다 한 번씩이라 기준선 비교는 정성적이다.
+
+**travplan에 주는 의미.** ROAM의 구조는 TravMap에 채널을 더하는 것과 같다. 위험을 경로로 바꾸는 일은 VLM이 아니라 지도를 보는 정책이 한다. 그래서 VLM이 10 s에 한 번 답해도 내비는 10 Hz로 돈다.
+travplan에 옮기면 VLM 의미 위험은 TravMap cost에 더하는 항이 되고, 보도와 잔디 같은 선호 층은 Guidance의 비용표가 된다(위 ViPlanner의 비용표와 같은 자리).
+개입의 주원인이 분할 오류였다는 결과가 중요하다. 의미 층은 기하 층을 덮어쓰지 않고 더하기만 해야 하고, 치명 셀 판정은 기하로만 한다. 그래야 분할이 틀려도 포트홀로 들어가지 않는다.
+같은 연구실의 WayTrace(위)도 VLM을 위층에, 학습한 RL 내비 정책을 아래층에 두는 같은 짜임이다.
+
+![ROAM Fig. 1](https://arxiv.org/html/2611.25215v1/fig1-overview.png)
+*그림 — ROAM (Fig. 1): 카메라 영상에서 VLM과 개방 어휘 분할을 거쳐 위험 층을 높이 지도에 얹고, RL 내비 정책과 보행 정책이 그 지도를 본다. 출처: [arXiv:2611.25215](https://arxiv.org/abs/2611.25215)*
 
 #### B.14.4 바퀴·다리 로봇과 상용화 (2018–2026)
 
@@ -10318,13 +10403,17 @@ NavDP에서 출발한 X-NavDP는 RL 후학습으로 시뮬 성공률을 23점 �
 | X-NavDP (2026-07, 프리프린트) | RGB-D 이력 | NavDP + 그룹 안 Q 정규화 재가중 score matching, 몸체 임베딩 | 폐루프 RL(twin critic, 3초 전이) | Dingo·Go2·G1 실물, 시뮬 SR 61→84% | NavDP 저장소 `baselines/x-navdp` | B.3 |
 | Beyond Imitation (2026-03, 프리프린트) | RGB-D 이력 | NavDP 뒤쪽 DiT 층만 미세 조정 | 에피소드 보상 GRPO | Go2 실물 20회 10→14 | 미확인 | B.3 |
 | ReinFlow (2025-05, NeurIPS 2025) | 상태·영상 | flow 경로에 학습 잡음, 정확한 가능도 | 온라인 정책 기울기 | 시뮬 보행·조작 | 미확인 | B.3, R.13 |
+| PlanNudge (2026-11, 프리프린트) | 얼린 확산 Planner의 장면 특징 + 계획 앞 2 s | 계획의 속도·곡률을 미는 2차원 MLP, 생성 망은 얼림 | off-policy RL(TD3 + REDQ), 닫힌 루프 점수 | nuPlan 시뮬, PlannerRFT의 약 6분의 1 스텝 | 공개 예정 | B.3 |
 | LoGoPlanner (2025-12, 프리프린트) | RGB-D 영상 | 미터 스케일 기하 백본 + 확산 행동 머리, 위치 추정 내장 | 시뮬 시연 모방 | TurtleBot·Go2·G1 실물 | NavDP 저장소 `baselines/logoplanner` | B.3 |
+| BEV-Diffusion (2026-11, 프리프린트) | RGB 두 프레임(얼린 DINOv2) | BEV traversability·불확실성·경로를 한 망에서, 불확실한 곳에서 경로를 자름 | LiDAR·IMU·CLIPSeg 라벨 + 순위 손실, 확산 모방 | 바퀴 4족 120 m 96 %, 작은 4족 실내 | 미확인 | B.3 |
 | S2E (2025-07, ICLR 2026(저자 저장소 표기)) | RGB + 목표점 | K-means 앵커 GMM + 0 초기화 잔차 attention | 영상 약 100시간 모방 뒤 PPO | 바퀴 로봇·Go2 실물, NavBench-GS (v2) | [VAIL-UCLA/S2E](https://github.com/VAIL-UCLA/S2E) | B.6d |
 | MIMIC (2026-03) | 어안 RGB + GPS 목표 | 다중 지평 앵커 + 교정 행동 확장 | 배달로봇 원격조종 로그 모방 | 배달로봇 실물 400 m | 미확인 | B.6d |
 | LogoNav (2025-05, RA-L 2025) | 영상 + 영상 목표 또는 GPS | 모델 전문가로 행동 라벨을 다시 매김(MBRA) | 재라벨한 수동 수집 자료 모방 | 3개 대륙 6개 도시, 300 m 이상 | 미확인 | B.6d |
 | Slow Brain, Fast Planner (2026-06, 프리프린트) | RGB + 목표 | 앵커 Planner 후보 + 지연 VLM 선택을 점수에 융합 | 학습 Planner + zero-shot VLM | 4륜 배달로봇 보도 5경로 | 미확인 | B.6d |
 | UrbanVLA (2025-10, ICRA 2026(저자 저장소 표기)) | 카메라 4대 + 지도 경로점 | NavFoM 기반 VLA, 어긋난 경로점을 영상과 정렬 | 지도 학습 뒤 오프라인 RL(IQL) | Go2 실물 500 m 이상 | [GalaxyGeneralRobotics/UrbanVLA](https://github.com/GalaxyGeneralRobotics/UrbanVLA) | B.6b |
+| WayTrace (2026-11, IEEE 투고) | RGB 이력 + 웹 지도 길 안내 + 위성 지도 | VLM이 한 마디 명령, 학습 예측기가 영상 위에 길을 그림 | 자동 라벨 119만 개 미세조정, 아래층은 RL 정책 | B2W 실물 최장 1.37 km, Isaac 취리히 83.3 % | 공개 예정 | B.14.3 |
 | VAMOS (2025-10) | RGB + 목표 문장, 높이 지도 | VLM 후보 + 로봇별 affordance 선택 | 모방 + 시뮬 성공 라벨 | Spot·Hound 실물 코스 6곳 90% | 공개 | B.6b |
+| ROAM (2026-11, Science Robotics) | 앞뒤 RGB, 높이 지도 + 의미 위험 층 | VLM 라벨을 분할로 위험 층에 칠하고 RL 정책이 봄 | 시뮬 RL(내비, 보행) + zero-shot VLM | ANYmal D 하이킹 10.1 km, 자율 96.7 % | 공개(MIT) | B.14.3 |
 | JPPD (2026-06) | 상태·보행자 이력·지도 | 예측·계획 공동 flow matching + 안전 포텐셜 guidance | 모방 + 추론 guidance | 메카넘 실물, Isaac Sim | 게재 후 공개 예정 | B.8.2 |
 | DreamFlow (2026-03, ICRA 2026) | 높이 지도 잠재 | 센서 밖 지형 잠재를 flow matching으로 상상 | PPO 내비 정책 | Go2 실물 | 프로젝트 페이지 | B.9 |
 | Feasibility-Guided Planning (2026-02, ICRA 2026(arXiv 주석)) | 높이 지도 조각 + 속도 명령 | 정책별 실행 가능성 8방향 텐서 → Dijkstra | rollout 추종 보상 회귀 | A1 실물 혼합 지형 70% | 미확인 | B.9 |

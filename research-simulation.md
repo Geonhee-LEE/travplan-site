@@ -1190,6 +1190,28 @@ travplan은 같은 장소의 실측 장면에서 스택 여러 개의 순위를 
 ![EmbodiedSplat Fig. 2](https://arxiv.org/html/2509.17430v2/figs_2/EmbodiedSplat_Architecture.png)
 *그림 — EmbodiedSplat (Fig. 2): 휴대폰 촬영, 3DGS 재구성과 메시 추출, Habitat-Sim 학습, 실물 배치의 네 단계. 출처: [arXiv:2509.17430](https://arxiv.org/abs/2509.17430)*
 
+#### Planner·Controller 짝 대조 — Controller 순위는 시뮬에서 실물로 옮겨 가고, Planner 효과는 옮겨 가지 않았다
+
+**이 연구는 Planner 둘과 경로 추종기 셋의 여섯 조합을 1/10 축척 Ackermann 차량(Quanser QCar)과 맞춘 Gazebo에서 같은 코드로 돌려, 시뮬 순위가 실물 순위를 맞히는지 쟀다**
+([arXiv:2611.24800](https://arxiv.org/abs/2611.24800), 2026-11, Heriot-Watt University Dubai, Saeed 등, [코드](https://github.com/HWUD-AIMBeyonD/qcar), [시뮬](https://github.com/HWUD-AIMBeyonD/QCarSim)). 학회는 확인하지 못했다. 하드웨어 저장소의 라이선스는 Apache-2.0이다.
+==Controller 순위가 시뮬과 실물에서 같아도, 특정 Planner와 Controller 짝의 실물 성능까지 맞는다는 보장은 없다.==
+
+**동작 방식.** Planner는 Hybrid A\*와 NavFn이고, 추종기는 Regulated Pure Pursuit, Stanley, Vector Pursuit다. 조합마다 시뮬과 실물을 5회씩, 모두 60회 돌렸다.
+두 환경은 같은 경로 기하와 목표, 같은 소스의 Planner와 추종기, 20 Hz 제어, 재계획 없는 한 번의 계획을 쓴다. 자세는 시뮬 참값과 실물 모션 캡처로 재서 상태 추정 오차를 뺐다.
+남긴 차이는 종방향 응답이다. 시뮬은 명령 속도를 그대로 따르고, 실물은 개루프 스로틀이라 명령보다 빨리 달렸다. 지표마다 여섯 조합 평균의 Spearman 순위 상관으로 두 환경을 비교했다.
+
+**결과.** 횡추종과 명령 부드러움의 순위는 잘 옮겨 갔다. Spearman ρ는 횡오차 RMS와 최대 횡오차가 0.89, 선가속 RMS가 0.94, 각가속 RMS가 0.77이다.
+종방향이 걸린 지표는 그렇지 않았다. 임무 시간과 평균 속도는 0.60, 헤딩 오차는 0.37, 최종 목표 오차는 0.03, 경로 효율은 −0.71이다.
+Planner 효과가 가장 크게 어긋났다. 시뮬에서는 Planner를 바꿔도 각가속 RMS가 0.030 rad/s² 이하로 변했지만, 실물에서는 Hybrid A\*가 0.141–0.843 rad/s²를 늘렸다.
+실물에서 Hybrid A\* 조합이 0.05–0.17 m/s 더 빨리 달렸고, 같은 곡률을 빨리 돌면 각가속이 속도의 제곱으로 커진다. 저자는 조합당 5회, 차량·트랙·속도가 하나씩이라는 한계와, 속도 차이의 원인을 따로 가리지 못했다는 점을 적었다.
+
+**travplan에 주는 의미.** travplan의 비교 단위가 바로 `planner+controller` 스택이다. 이 결과는 SRCC를 잴 때(TP-0043) Controller 순위만 볼 것이 아니라 Planner와 Controller의 상호작용까지 봐야 한다는 뜻이다.
+같은 원인이 travplan에도 있다. 운동학 시뮬 L0는 명령 속도를 그대로 따르고, plant(`--plant`)는 지연을 넣는다. plant를 켜자 `mppi`가 치명 55로 무너지고 `mppi_plant_lag`가 4로 돌아온 것(TP-0149·0150)이 "종방향 응답이 짝 성능을 바꾼다"와 같은 현상이다.
+그래서 실물 단계의 첫 측정은 스택 순위와 함께, Planner를 바꿨을 때 효과의 방향이 시뮬과 실물에서 같은지를 본다. 실물 차량에서 명령 속도와 실제 속도의 차이를 먼저 재 두면, 이 논문이 가리지 못한 원인을 가를 수 있다.
+
+![Planner·Controller 짝 대조 Fig. 6](https://arxiv.org/html/2611.24800v1/figA.png)
+*그림 — Planner·Controller 짝 대조 (Fig. 6): 환경(행)과 Planner(열)별로 그린 모든 실행의 궤적. 색과 선 모양이 추종기를 가른다. 출처: [arXiv:2611.24800](https://arxiv.org/abs/2611.24800)*
+
 ### S.6.5 시뮬레이터의 허점: travplan L0의 낙관적 가정
 
 **Habitat의 벽 미끄러짐처럼, 시뮬의 허점은 학습 정책이 가장 먼저 찾아낸다.** travplan L0(`sim/kinematic_sim.py`)에는 아래 가정이 있다. 각
@@ -1210,6 +1232,28 @@ travplan은 같은 장소의 실측 장면에서 스택 여러 개의 순위를 
 39/40에서 38/40으로 내려갔다. 실패는 모두 포트홀 둘레였다. 센서가 0.3 m로 낮으면 포트홀 앞쪽 턱이 바닥을 가려, 음의 장애물이
 얕은 오목으로만 보인다. 센서를 0.8 m 이상으로 올리면 bumps_potholes 실패가 10번 중 1번 수준으로 줄었다. L0의 허점 하나가 실제로
 벤치마크를 낙관적으로 만들고 있었다는 뜻이다. R-F-010의 옵션과 스워브 plant의 세 부분을 하나씩 켠 측정은 S.11.1(TP-0081)에 있다. 가장 큰 것은 plant의 0.2 s 바퀴 지연이다.
+
+#### Failure-Boundary Profiles — 점수는 멈춘 에이전트와 밀고 지나간 에이전트를 가르지 못한다
+
+**이 연구는 장면 요인 하나(통로 폭, 맞은편 차량의 시간 간격)만 바꾼 변형마다 "지나가야 함"과 "멈춰야 함"을 측정으로 인증한다. 그리고 에이전트가 지나가려 한 확률(commitment)과 접촉 없이 지나간 확률(competence)을 따로 그린다**
+([arXiv:2611.06453](https://arxiv.org/abs/2611.06453), 2026-11, Social Chaos Lab·valeo.ai, Bulat·Ardelean·Kirby, [코드](https://github.com/speedym/failure-boundary-profiles), [데이터](https://doi.org/10.57967/hf/11195)). 학회는 확인하지 못했다. 코드는 MIT, 데이터는 CC BY 4.0이다.
+==막힌 통로를 접촉하며 밀고 지나간 에이전트가 앞에서 멈춘 에이전트보다 높은 점수를 받는다.==
+
+**동작 방식.** CARLA 장면군 일곱과 Isaac Sim 창고 장면군 셋을 만들었다. 장면군마다 요인 하나만 바꾸고, 변형마다 지나갈 수 있는지를 측정으로 정한다. 통로는 차폭에 여유를 더한 2.30 m를, 맞은편 차량은 쓸 수 있는 시간 창을 문턱으로 쓴다.
+두 곡선이 0.5를 지나는 요인 값을 실패 경계로 잡고, 같은 변형 안의 실행을 다시 뽑는 bootstrap으로 구간을 낸다. 요약 지표 decision accuracy는 지나갈 수 있는 변형에서 깨끗이 지나간 비율과 막힌 변형에서 멈춘 비율의 평균이다.
+변형마다 seed 0–2를 돌리는데, CARLA는 seed를 고정해도 재현되지 않기 때문이다. 같은 변형과 seed를 다섯 번 돌리자 점수가 53.7과 32.2로 갈렸다. 두 실행은 충돌 순간까지 같다가 물리 엔진에서 갈라졌다.
+
+**결과.** Charger 장면군의 막힌 폭(0–2.07 m)에서 접촉하며 지나간 SimLingo가 평균 52.2점이고, 막힌 실행마다 멈춘 TF++, TFv6, 규칙 전문가는 37.8–40.6점이다. decision accuracy는 규칙 전문가가 0.74, 점수가 가장 높은 학습 에이전트 TFv6이 0.60이다.
+점수가 비슷한 에이전트도 실패하는 방식이 달랐다. 창고의 X-Mobility 정책은 0.34이고, 장면군 셋 가운데 하나에서만 막힌 틈 앞에 멈췄다. 이 정책을 미세조정한 두 판은 깨끗이 지나간 틈은 늘었지만, 막힌 틈 앞에서는 한 번도 멈추지 않았다.
+저자는 인증 문턱이 규약이고, 변형당 seed 셋이라 가까운 경계는 구별되지 않는다고 밝혔다.
+
+**travplan에 주는 의미.** travplan의 1층 스모크는 같은 설정에서 12 에피소드가 모두 같게 재현되므로 CARLA의 문제가 없다. 2층 혼돈 조건에는 같은 문제가 있어서, 같은 설정을 다시 돌리면 curb_ramp L3가 10개 중 6개 뒤집힌다.
+이 논문이 변형마다 seed를 모아 bootstrap하는 것은 travplan이 seed 10 × 오프셋 3으로 짝 비교하는 것과 같은 처방이다.
+새로 가져올 것은 "멈춤이 맞는 장면"을 따로 두는 것이다. travplan 벤치마크는 시간 초과를 실패로만 세므로, 막힌 곳 앞에서 멈춘 것과 길을 찾지 못해 맴돈 것을 구별하지 못한다.
+plant 레벨 3의 경사로 시간 초과는 사용자 결정(TP-0151)으로 설계 한계로 보았다. 그 판단을 측정으로 바꾸려면 경사로 폭을 요인 하나로 바꾼 장면군을 만들고, commitment와 competence의 경계를 따로 재면 된다.
+
+![Failure-Boundary Profiles Fig. 3](https://arxiv.org/html/2611.06453v1/SF.png)
+*그림 — Failure-Boundary Profiles (Fig. 3): 장면군마다 한 장. CARLA 장면군은 TFv6 전면 카메라, 창고 장면군은 위에서 본 모습이다. 출처: [arXiv:2611.06453](https://arxiv.org/abs/2611.06453)*
 
 ---
 
@@ -1322,6 +1366,8 @@ ROS 2 토픽 위에서 붙여 보는 데는 충분하다. 다른 하나는 **지
 | Verti-WM (2026-09, arXiv) | 지형·바퀴 | 높이·의미 지도 128×128 패치 | 얼린 두 전문가 + GRU 게이트 | 지도 조건 자기회귀 예측, 그 안에서 PPO | Verti-4-Wheeler 실물 4/5 | 확인 못함 | S.5.3c |
 | Sim2Dust (2025-08, arXiv) | 변형 지면 | Isaac Lab 절차 지형(단단한 면) | 지형 다양성 + 지연·잡음 무작위화 | DreamerV3, 입자 미세조정 비교 | Leo Rover 자갈 3.6 cm | ✅ | S.5.4 |
 | Chrono::CRM (2025-07, arXiv) | 변형 지면 | SPH 연속체 흙 | GPU SPH + 다물체 바퀴·도구 결합 | 물리 모델, 실물 실험 셋과 DEM 비교 | NASA MGRU3 rover 등 | ✅ BSD-3 | S.5.4 |
+| Planner·Controller 짝 대조 (2026-11, arXiv) | sim-to-real | Gazebo와 실물 트랙, 같은 코드 | Planner 2 × 추종기 3을 두 환경에서 같은 조건으로 | Spearman 순위 상관, bootstrap 효과 구간 | QCar 1/10 실물 30회 + 시뮬 30회 | ✅ Apache-2.0 | S.6.4 |
+| Failure-Boundary Profiles (2026-11, arXiv) | 평가 지표 | CARLA 장면군 7, Isaac Sim 창고 장면군 3 | 요인 하나를 바꾼 변형에 지나감·멈춤을 인증 | commitment·competence 경계, decision accuracy | 주행 에이전트 7, X-Mobility | ✅ MIT | S.6.5 |
 | EmbodiedSplat (2025, ICCV) | sim-to-real | iPhone RGB-D, 3DGS 메시 | Habitat-Sim 장면에서 미세조정 | sim-real 상관 0.87–0.97 | Stretch 실물, 실내 | 프로젝트 | S.6.4 |
 
 ### 공통점

@@ -140,6 +140,29 @@ H.1의 다섯 배치를 감으로 비교하는 대신, travplan 시뮬에서 "Pl
 - **카메라 인터페이스.** USB 카메라 다섯 대는 대역폭과 케이블 신뢰성이 문제다. GMSL2 카메라와 역직렬화 캐리어 보드를 권한다.
 - **Orin에서 elevation mapping 시간은 아직 모른다.** 실측이 필요하다(TP-0053의 매퍼를 Orin에서 돌린다).
 
+### 단일 보드 깊이 — 정수 NPU에서는 ViT 깊이 모델을 양자화하지 말고 합성곱 학생으로 증류한다
+
+**이 연구는 Raspberry Pi 5와 13 TOPS NPU(Hailo-8L) 한 장으로 카메라 하나를 거리 센서로 바꾸고, 지도와 Hybrid A\*와 SLAM을 Pi의 CPU에서 돌렸다**
+([arXiv:2611.32718](https://arxiv.org/abs/2611.32718), 2026-11, Ariel University, Mizlish·Ben-Moshe, [코드 DANIEL](https://github.com/itaim18/DANIEL)). 학회는 확인하지 못했다. 코드는 MIT, 모델과 데이터는 CC BY-NC 4.0이다.
+==모든 층을 int8로 도는 NPU에서는 attention의 작은 가중치가 사라져, ViT 깊이 모델을 양자화하면 장면의 큰 부분을 잃는다.==
+
+**동작 방식.** Depth Anything V2-Small을 int8로 내보내면, 토큰 449개에서 softmax 가중치의 91 %가 int8 한 칸(1/255)보다 작아진다. 그 가중치들이 각 query의 attention 질량 17–33 %를 나른다.
+그래서 양자화 대신 증류했다. 교사는 Depth Anything V2-Large이고, 학생은 attention이 없는 ResNet-34 U-Net(2,450만 파라미터)이다. 학습 영상은 실제 마당을 Gaussian splat으로 재구성한 Isaac Sim 장면과 실물 영상이다.
+거리는 카메라 높이로 정한다. 열마다 바닥에서 5 cm 이상 솟은 첫 화소 묶음을 장애물이 바닥에 닿은 점으로 보고, 시야 69°, 거리 4 m의 "레이저 스캔"을 만든다.
+이 스캔을 5 cm 격자 지도에 쌓고, Hybrid A\*, pure pursuit, 바닥 특징 SLAM이 Pi의 CPU에서 돈다. 로봇은 RealSense D435의 컬러 영상만 쓰는 Traxxas 크롤러다.
+
+**결과.** 학생은 NPU에서 27.1 FPS이고, int8 출력이 float 쌍둥이와 Pearson 0.99993으로 같다. 시뮬 마당의 보류 장면에서는 칩 위 깊이 망 가운데 가장 정확하다(AbsRel 0.269, 다른 망 0.354–0.530).
+실물 주행의 스테레오 검증점 1,000개에서는 제조사의 DAv2-Small 빌드와 구별되지 않으면서 더 빠르다(27.1 대 21.6 FPS).
+Gaussian splat 마당의 실시간 hardware-in-the-loop 시험에서, 장면 10개 중 접촉 없이 도달한 수는 참 장애물일 때 9.2 ± 0.4(seed 5개), 이 깊이로 7.9 ± 1.1, 자기 위치 추정까지 쓰면 7.7 ± 0.7이다(seed 10개). 실제 Pi와 NPU를 루프에 넣으면 8.2 ± 0.4다(seed 5개).
+NPU 전력은 측정하지 못했다(정격 약 1.5 W). 저자는 실물 자율 주행을 아직 재지 않았고, 밑동이 5 cm보다 낮은 장애물은 스캔에 잡히지 않는다고 밝혔다.
+
+**travplan에 주는 의미.** 위 연산 표는 AGX Orin을 기준으로 했다. 이 연구는 그 아래인 Pi와 NPU 조합에서 무엇이 되고 무엇이 안 되는지를 보여 준다.
+첫째, 정수 NPU를 쓰는 배치라면 ViT 기반 모델(깊이, DINO 특징)을 그대로 양자화하지 말고 합성곱 학생으로 증류해야 한다. 이 결론은 Hailo 같은 int8 전용 가속기에 해당하고, Orin의 GPU에는 해당하지 않는다.
+둘째, 바닥 접점으로 거리를 재는 방식은 travplan 대상과 맞지 않는다. 바닥보다 솟은 것만 보이므로 포트홀 같은 음의 장애물이 보이지 않고, 낮은 턱도 놓친다. 그래서 이 방식은 보조 장애물 센서로만 쓸 수 있고, TravMap의 높이 채널은 깊이를 직접 재는 센서가 맡아야 한다.
+
+![단일 보드 깊이 Fig. 7](https://arxiv.org/html/2611.32718v1/figures/fig_qual_real.png)
+*그림 — 단일 보드 깊이 (Fig. 7): Hailo-8L 위에서 돌린 실물 프레임 넷의 깊이. 학생은 교사의 구조를 지키고, int8 Transformer는 덩어리진다. 출처: [arXiv:2611.32718](https://arxiv.org/abs/2611.32718)*
+
 <!-- tab: 주기·지연 -->
 
 ## H.5 센서·지도·계획·제어 주기

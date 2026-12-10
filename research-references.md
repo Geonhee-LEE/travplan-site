@@ -112,9 +112,11 @@ D.12 IROS 2026 수확 · D.11 기타
 | Long-Horizon Traversability | 2026.07 | 위성·항공 LiDAR·OSM에서 GPS 궤적 양성 nnPU, Warthog 개입 14→2회 | A.10.1 | [논문](https://arxiv.org/abs/2607.23743) · [프로젝트](https://unmannedlab.org/research/long-horizon-traversability) |
 | Experience-Driven CL (Go2) | 2026.09 | DINOv3 고정 특징에서 접지 성질 5개 + evidential epistemic 분산, 검증 관문 연속 학습 | A.10.3 | [논문](https://arxiv.org/abs/2609.39755) |
 | Task-Conditioned Costmaps | 2026.04 | 높이 스캔 + 명령 속도 조건 발 디딤 epistemic 분산을 MPPI 비용 지도로, 10회 중 8회 최저 | A.10.3 | [논문](https://arxiv.org/abs/2605.00261) |
+| EGT | 2026.11 · arXiv | 차량·Controller 쌍의 실행 궤적 분포를 잠재 flow matching으로 예측해 경로 실행 확률로. 시뮬 650회 정확도 97.4 %, 안전 경로 거부 2.2 % | A.10.1, A.14 | [논문](https://arxiv.org/abs/2611.09270) |
 | ProTerrain | 2025.10 · ICRA 2026 투고 | 공간 상관 높이 공분산을 합성곱으로, 미분 물리로 궤적 분포 전파 | A.2b.7 | [논문](https://arxiv.org/abs/2510.19364) |
 | Occlusion-Aware Planning | 2026.09 | 가림을 Fourier 지형 계수의 역 Hessian 분산으로, 자세 분산까지 전파해 CEM, 합성 지형 실패 18.9%, 실외 6곳 정성 | A.2b.7, B.9 | [논문](https://arxiv.org/abs/2609.39105) |
 | SceneSense | 2025.06 | 못 본 voxel을 확산 모델로 생성해 확률로 합침, Spot FID 24.44%·75.59% 개선. 포트홀을 평평하게 덮을 위험 | A.2b.7 | [논문](https://arxiv.org/abs/2506.20049) |
+| 단일 보드 깊이(DANIEL) | 2026.11 · arXiv | Pi 5 + Hailo-8L에서 ViT 깊이를 합성곱 학생으로 증류, 27.1 FPS. 바닥 접점 스캔이라 5 cm 아래 밑동은 못 봄 | H.4 | [논문](https://arxiv.org/abs/2611.32718) · [코드](https://github.com/itaim18/DANIEL) |
 | CODEI | 2025.03 · T-RO 2025 | 센서·장착 위치·검출기·연산 장치를 ILP로 공동 선택, 카메라는 가격·질량, LiDAR는 전력·연산 | H.2 | [논문](https://arxiv.org/abs/2503.10296) |
 
 ### D.2 인식 — Occupancy
@@ -266,13 +268,16 @@ A.2·A.2b(지형 지도 계보), A.10.1–A.10.2(traversability 계보와 2026 S
 | 학습 전방 동역학 모델 FDM | 2025.04 · RSS 2025 | 높이 스캔·proprioception·명령열 → 앞 자세와 실패 확률, MPPI 채점, Orin 7 Hz (ETH RSL) | B.14.3 | [논문](https://arxiv.org/abs/2504.19322) · [코드](https://github.com/leggedrobotics/fdm) |
 | 바퀴·다리 로봇 도시 내비게이션 | 2024.05 · Science Robotics 9(89) 2024 | 전역 그래프 + 학습 내비 정책 + 학습 보행 정책 3층, 취리히·세비야 km 단위 (ETH RSL) | B.14.4 | [논문](https://arxiv.org/abs/2405.01792) · [프로젝트](https://junja94.github.io/learning_robust_autonomous_navigation_and_locomotion_for_wheeled_legged_robots/) |
 | Spatially-Enhanced Recurrent Memory for Long-Range Mapless Navigation via End-to-End Reinforcement Learning(SRU, 공간 강화 순환 유닛) | 2025.06 · IJRR 45(11) 2026(온라인 2025-12) | 원소별 곱으로 RNN에 공간 변환을 넣어 지도 없는 장거리 내비 (ETH RSL) | B.14.3 | [논문](https://arxiv.org/abs/2506.05997) · [프로젝트](https://michaelfyang.github.io/sru-project-website/) · [코드](https://github.com/leggedrobotics/sru-pytorch-spatial-learning) · [영상](https://www.youtube.com/watch?v=iG41e0yQIjg) |
-| WayTrace | 2026.11 · 프리프린트(IEEE 투고) | 웹 지도 길 안내 → 오케스트레이터 VLM의 말 명령 → 영상 위 궤적 → SRU RL 정책, 시뮬 취리히 SR 83.3%·실물 B2W 2.35 km (ETH RSL) | B.14.3 | [논문](https://arxiv.org/abs/2611.05129) · [프로젝트](https://way-trace.github.io/) |
+| WayTrace | 2026.11 · 프리프린트(IEEE 투고) | 웹 지도 길 안내 → 오케스트레이터 VLM의 말 명령 → 영상 위 궤적 → SRU RL 정책, 시뮬 취리히 SR 83.3%·실물 B2W 2.35 km (ETH RSL) | B.14.3, B.17 | [논문](https://arxiv.org/abs/2611.05129) · [프로젝트](https://way-trace.github.io/) |
 | CLUE | 2026.05 | LLM 상식으로 방·물체 단서를 가중한 통합 시맨틱 가치 지도, zero-shot object-goal | B.6 | [논문](https://arxiv.org/abs/2605.19206) |
 | DreamFlow `E2E▸플래너` | 2026.03 · ICRA 2026 | 관측 + 상상 잠재 DRL 로컬 내비, Go2 실험 | B.9 | [논문](https://arxiv.org/abs/2603.02976) · [프로젝트](https://dreamflow-icra.github.io) |
 | Robostral Navigate `E2E▸플래너` | 2026.07 | 8B VLM, 이미지 공간 waypoint, R2R-CE 77.4% | B.6 | [논문](https://huggingface.co/papers/2607.20785) |
 | X-NavDP `E2E▸플래너` | 2026.07 | NavDP를 같은 상태 그룹 Q 정규화 재가중 score matching으로 폐루프 RL 후학습, Dingo·Go2·G1 | B.3 | [논문](https://arxiv.org/abs/2607.28560) · [코드](https://github.com/InternRobotics/NavDP/tree/main/baselines/x-navdp) (NavDP와 같은 코드베이스) · [프로젝트](https://yty-sky.github.io/x-navdp-project-page/) |
 | Beyond Imitation (확산 내비 정책 RL 미세 조정) `E2E▸플래너` | 2026.03 | NavDP 뒤쪽 DiT 층만 에피소드 보상 GRPO로 미세 조정, Go2 실물 | B.3 | [논문](https://arxiv.org/abs/2603.12868) |
+| PlanNudge | 2026.11 · arXiv | 얼린 Diffusion Planner 뒤에 속도·곡률 2차원 조정 MLP를 off-policy RL로, nuPlan 여섯 설정에서 PlannerRFT 이상, 환경 스텝 약 6분의 1 | B.3, B.17 | [논문](https://arxiv.org/abs/2611.29123) · [프로젝트](https://zerlinwang.github.io/plannudge/) |
 | LoGoPlanner `E2E▸플래너` | 2025.12 | 미터 스케일 영상 기하 백본 + 확산 행동 머리, 위치 추정 모듈 없음 | B.3 | [논문](https://arxiv.org/abs/2512.19629) · [코드](https://github.com/InternRobotics/NavDP/tree/main/baselines/logoplanner) (NavDP와 같은 코드베이스) · [프로젝트](https://steinate.github.io/logoplanner.github.io/) |
+| BEV-Diffusion `E2E▸플래너` | 2026.11 · arXiv | 카메라 두 프레임에서 BEV traversability·불확실성·경로를 한 망으로, 불확실한 곳에서 경로를 자름. 바퀴 4족 120 m 96 % | B.3, B.17 | [논문](https://arxiv.org/abs/2611.24155) |
+| ROAM | 2026.11 · Science Robotics | VLM 의미 위험을 높이 지도 층으로 넣어 RL 내비·보행 정책이 봄(ETH RSL). ANYmal D 10.1 km 하이킹 자율 96.7 % | B.14.3, B.17 | [논문](https://arxiv.org/abs/2611.25215) · [프로젝트](https://roam-hiking.github.io) · [코드](https://github.com/leggedrobotics/roam) |
 | UrbanVLA `E2E▸플래너` | 2025.10 · ICRA 2026(저자 저장소 표기) | 길 안내 경로점을 영상과 정렬하는 도시 VLA, SFT 뒤 IQL | B.6b | [논문](https://arxiv.org/abs/2510.23576) · [코드](https://github.com/GalaxyGeneralRobotics/UrbanVLA) · [프로젝트](https://pku-epic.github.io/UrbanVLA-Web/) |
 | S2E `E2E▸플래너` | 2025.07 · ICLR 2026(저자 저장소 표기) | 영상 약 100시간 사전학습 K-means 앵커 GMM + 0 초기화 잔차 attention을 PPO로(v2 기준), NavBench-GS | B.6d | [논문](https://arxiv.org/abs/2507.22028) · [코드](https://github.com/VAIL-UCLA/S2E) · [프로젝트](https://vail-ucla.github.io/S2E) |
 | Slow Brain, Fast Planner | 2026.06 | 앵커 Planner 후보에 지연된 클라우드 VLM 선택을 점수 융합, 배달로봇 100 m당 개입 0.87 | B.6d | [논문](https://arxiv.org/abs/2606.20458) |
@@ -612,6 +617,8 @@ B.19(교착, 계획 공유, 병목 조정)에서 다룬 연구다. 창고 MAPF �
 | OcclusionCBF | — | 가려진 영역 reachable occupancy 인증, Gurobi 필요(보류) | C.2 | [프로젝트](https://www.taekyung.me/occlusion-cbf) · [코드](https://github.com/tkkim-robot/occlusion-cbf) |
 | Predictive Semantic Safety | 2026 | VLM 물리 사건 예측 → conformal 미래 점유 → 백업 보존 QP 안전 필터 | E | [프로젝트](https://www.taekyung.me/3e218d5c-31e3-8088-ac70-fee275314177) |
 | DUCCT-MPPI | 2026.05 · IROS 2026 투고 | UT 위치 튜브 + 몬테카를로 보행자 위험의 확률 제약 MPPI, Brier·로그 손실로 위험 보정 평가, TurtleBot3 시뮬 | C.2, E.16 | [논문](https://arxiv.org/abs/2605.28330) |
+| DR2-MPPI | 2026.11 · IEEE 투고 | 장애물 자세 표본의 CVaR에 Wasserstein 반경의 닫힌 형태 여유를 더한 MPPI. 지상 차량 충돌 0/100이지만 여유를 맞춘 RA-MPPI도 0/100 | C.2, C.3, E.16 | [논문](https://arxiv.org/abs/2611.37322) |
+| 예측 오차로 조인 MPC | 2026.11 · ECC 2027 투고 | Koopman 예측 잔차의 2차 모멘트로 Markov 여유를 정해 군중 MPC 제약을 조임. 짝 300 seed 접촉 30에서 4 | C.2, C.3, E.16 | [논문](https://arxiv.org/abs/2611.15781) |
 | GS-MPPI | 2024.10 · ACC 2025 투고 | 여러 제약을 합성 CBF 하나로 묶고 닫힌 형태 안전 제어를 rollout 동역학에 넣는다, soft-min 합성 | C.4 | [논문](https://arxiv.org/abs/2410.02154) |
 | Exact-Safe MPPI | 2026.10 · ACC 2027 투고 | GS-MPPI의 soft-min barrier 합성을 정확한 최솟값 + δ-활성 집합 QP로, 좁은 틈 보존 | C.4, E.16 | [논문](https://arxiv.org/abs/2610.07369) · [코드](https://github.com/lc-lab25/Exact-Safe-MPPI) |
 | 표본 안전 필터 (SV-MPC) | 2026.04 | 안전 표본이 없을 때만 백업 개입, 시나리오 기법으로 괜한 개입에 확률 상한 (KAIST) | C.4, E.16 | [논문](https://arxiv.org/abs/2604.22149) |
@@ -1186,6 +1193,8 @@ TP-0036에 바로 들어간다)다.
 | Actuator net | 2019.01 · Science Robotics 2019 | 실물 데이터로 학습한 액추에이터 모델 | S.6.2, B.14.1 | [arXiv:1901.08652](https://arxiv.org/abs/1901.08652) |
 | Sim2Real Predictivity | 2019.12 | SRCC, Habitat 미끄러짐 허점 | S.6.4 | [arXiv:1912.06321](https://arxiv.org/abs/1912.06321) |
 | GPS·IMU sim2real 격차 | 2024.03 | 판정자 기반 센서 격차, Wasserstein | S.6.4 | [arXiv:2403.11000](https://arxiv.org/abs/2403.11000) |
+| Planner·Controller 짝 대조 | 2026.11 | QCar 실물과 Gazebo에서 Planner 2 × 추종기 3, 추종기 순위 ρ 0.77–0.94, Planner에 따른 각가속도 변화는 실물에서만 큼(시뮬 ≤ 0.030 rad/s²) | S.6.4, S.10 | [arXiv:2611.24800](https://arxiv.org/abs/2611.24800) · [코드](https://github.com/HWUD-AIMBeyonD/qcar) |
+| Failure-Boundary Profiles | 2026.11 | 요인 하나를 바꾼 장면군에서 지나감·멈춤을 인증하고 commitment·competence 경계를 잰 평가, CARLA·Isaac Sim | S.6.5, S.10 | [arXiv:2611.06453](https://arxiv.org/abs/2611.06453) · [코드](https://github.com/speedym/failure-boundary-profiles) |
 | ART/ATK | 2022.11 | Chrono 디지털 트윈 차량 sim-to-real 연구 플랫폼 | S.1.6 | [arXiv:2211.04886](https://arxiv.org/abs/2211.04886) |
 | Verti-WM | 2026.09 | 지도 패치 조건 학습 시뮬, 해석·학습 두 전문가 + GRU 게이트, 실물 약 70분으로 게이트 학습, 실물 4/5 | S.5.3c, S.10 | [arXiv:2609.23118](https://arxiv.org/abs/2609.23118) |
 | Sim2Dust | 2025.08 | 절차 지형 + 지연 무작위화로 자갈 위 스키드 스티어 rover에 zero-shot, 입자 미세조정 이득 작음 | S.5.4, S.10 | [arXiv:2508.11503](https://arxiv.org/abs/2508.11503) · [코드](https://github.com/AndrejOrsula/space_robotics_bench) |
