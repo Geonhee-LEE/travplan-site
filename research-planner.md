@@ -1530,6 +1530,7 @@ travplan은 TravMap 위의 cost와 치명 검사로 후보를 채점하므로 �
 | 2025 | VAMOS | 영상 + 목표 좌표 문장 → 영상 위 2D 경로 후보. 로봇별 affordance 모델이 후보를 고른다 | PaliGemma 2 3B, 공개 자료 3종 + Spot 29.8시간 | [vamos-vla/vamos](https://github.com/vamos-vla/vamos) 0.1k(추론·배포만, 라이선스 표기 없음) |
 | 2026 | π0.7 · Pi API 베타 | 영상 + 지시 + 메타데이터·부분 목표 영상 → 행동 묶음. 미세조정과 추론을 API로 | 비공개(협력 사례 20건) | 가중치 없음, API 대기자 명단 |
 | 2026 | Can VFMs Navigate? | GNM, ViNT, NoMaD, NaviBridger, CrossFormer 실측 평가 | 로봇 2종, 실내외 환경 5곳 | 공개 예정 |
+| 2026 | TacitVLA | 영상 + 지시(+ 장부) → 행동 묶음. 추론 문장은 학습 목표로만 쓰고 행동은 기다리지 않는다 | 2.5–3.9B, 조작 3종 + 주행, 폐루프는 시뮬만 | 공개 없음 |
 | 2026 | VLA 이동 내비 벤치마크 | 조작용 VLA 넷과 ACT를 RGB(+깊이·LiDAR) → 선·각속도로 미세 조정 | Gazebo 다섯 범주, 실물은 정성 3회 | 확인하지 못했다 |
 | 2026 | HumiAct | 영상 + 하위 과제 문장 → 전신 동작 묶음(GR00T 구조) → BeyondMimic 추종기 | Isaac Lab 15경로, 33자유도 휴머노이드 실물 | 확인하지 못했다 |
 | 2026 | GR00T 2 | 영상 + 지시 → 미래 영상과 행동 묶음을 함께 denoise(world action model) | 사람 영상 40만 시간 + 로봇 2.35만 시간, Turbo 2B | 코드 12월 공개 예정(연구 페이지), 가중치 미확인 |
@@ -1802,6 +1803,122 @@ $$ L^\tau(\theta) = \mathbb E\, \big\lVert \mathbf v_\theta(\mathbf A^\tau_t, \m
 **travplan에 주는 것.** Planner D는 π0와 같은 flow matching 규칙(속도장 $\mathbf x_1 - \mathbf x_0$, Euler 10스텝)을 쓴다. 차이는 조건이다.
 π0는 VLM 토큰을, Planner D는 TravMap 크롭, subgoal, 현재 속도를 조건으로 받는다. π0의 50스텝 행동 묶음은 Planner D의 4초(40스텝) 제어
 변화율 열에 해당한다. 잡음이 큰 $\tau$를 강조하는 샘플링은 Planner D 학습에 바로 시험할 수 있는 요령이다.
+
+</details>
+
+**TacitVLA — 추론 문장은 학습 목표로만 쓰고, 행동은 그 문장을 기다리지 않는다**([arXiv:2610.17540](https://arxiv.org/abs/2610.17540), 2026-10, NVIDIA·NYU·UC Berkeley·JHU·Stanford, [프로젝트](https://tacitvla.github.io/), 코드 공개 없음).
+행동 전에 장면 설명이나 계획을 문장으로 쓰는 추론 VLA는 성능이 좋지만, 행동이 그 문장의 자기회귀 생성을 기다려야 한다. 이 논문의 LIBERO와 주행 정책에서는 이 생성이 호출당 지연의 53–70 %였다.
+==TacitVLA는 행동 전문가가 추론 문장을 보지 못하게 attention 칸 하나만 가린다. 그래도 문장을 보는 모델과 성공률이 같고, 지연은 추론 없는 모델과 같다.==
+추론의 이득이 "생성된 문장을 읽어서"가 아니라 "문장을 맞히도록 학습해 backbone 표현이 좋아져서" 온다는 뜻이다.
+조작 벤치마크 셋(RoboMME, RMBench, LIBERO)과 자율주행 폐루프(PhysicalAI-AV, AlpaSim)에서 같은 결론을 냈다. 모두 시뮬레이션이고 실물 로봇 실험은 없다.
+
+![TacitVLA 개념도](https://tacitvla.github.io/static/images/concept.webp)
+*그림 — TacitVLA (Fig. 1 왼쪽): 시각-언어 backbone이 추론 문장 $r_t$를 내고 flow matching 행동 전문가가 행동 묶음 $a_t$를 낸다. Explicit Reasoning은 행동 전문가가 $r_t$를 보고, TacitVLA는 그 칸을 가린다(초록 ×). 기억 과제에서는 $r_t$가 다음 호출의 장부 $M_{t+1}$에 들어간다. 출처: [arXiv:2610.17540](https://arxiv.org/abs/2610.17540)*
+
+<details markdown="1">
+<summary>자세히: TacitVLA의 마스크·지연 식·결과와 한계, 장부·주행 예시, 추론 VLA 관련 연구 표, travplan에 주는 것</summary>
+
+**구조.** 최근 추론 VLA가 쓰는 꼴(π0.5, Alpamayo-R1)을 그대로 쓴다. 시각-언어 backbone과 flow matching 행동 전문가가 무게는 따로 두고 attention 하나를 나눠 쓴다(Mixture-of-Transformers). 둘을 함께 학습한다.
+
+$$ \mathcal L = \mathcal L_\text{flow-matching}(a_t) + \lambda\, \mathcal L_\text{cross-entropy}(r_t, \tilde a_t) \tag{1} $$
+
+$r_t$는 추론 문장이고, $\tilde a_t$는 같은 행동 묶음을 토큰으로 바꾼 보조 목표다(조작은 FAST+, 주행은 궤적 토큰). 행동은 flow matching 쪽만 낸다(π0.5와 같은 방식). $\lambda$는 0.001–1.0이다.
+
+**세 정책은 attention 마스크 칸 하나만 다르다.** 학습 순서, 데이터, 프롬프트, 최적화기를 모두 고정했다.
+
+| 정책 | 행동 전문가가 보는 것 | 배포 때 |
+|---|---|---|
+| No Reasoning | 맥락 $c_t$ (추론 문장 없이 학습) | 문장 생성 없음 |
+| Explicit Reasoning | $c_t$와 $r_t$: $\pi(a_t \mid c_t, r_t)$ | $r_t$를 다 생성한 뒤 행동 |
+| TacitVLA | $c_t$만: $\pi(a_t \mid c_t)$ | 기억 과제가 아니면 생성 안 함. 기억 과제면 실행 중에 생성 |
+
+TacitVLA와 No Reasoning을 비교하면 "추론 지도가 표현을 바꾼 효과"가 나온다. TacitVLA와 Explicit을 비교하면 "생성된 문장을 읽는 효과"가 나온다.
+배포 때 Explicit의 $r_t$도 $c_t$에서만 생성되므로, 문장을 읽는 경로는 정보가 아니라 계산만 더한다.
+
+![TacitVLA Fig. 2](assets/figs/tacit_fig2.webp)
+*그림 — TacitVLA (Fig. 2): (a) 학습 순서. backbone은 추론 문장과 토큰화한 행동을 cross-entropy로, 행동 전문가는 행동 묶음을 flow matching으로 배운다. (b) attention 마스크. 두 정책은 행동 행이 $r_t$ 열을 보느냐 하나만 다르다. (c) 배포. 기억 과제에서 TacitVLA는 행동을 먼저 내고 장부 문장은 실행하는 동안 만든다. 출처: [arXiv:2610.17540](https://arxiv.org/abs/2610.17540)*
+
+**지연 식.** $T_\text{action}$은 영상 인코딩, 프롬프트 prefill, 잡음 제거를 합한 시간이다. $T_\text{reason}$은 문장 생성 시간이고, $T_\text{exec}$는 받은 행동 묶음을 다 실행하는 데 걸리는 실행 창이다.
+호출당 지연은 No Reasoning이 $T_\text{action}$, Explicit이 $T_\text{action} + T_\text{reason}$이다. 기억 과제에서 TacitVLA는 다음과 같다.
+
+$$ T_\text{action} + \max(0,\ T_\text{reason} - T_\text{exec}) \tag{4} $$
+
+==문장 생성이 실행 창 안에 끝나면 지연이 늘지 않는다.== 실험에서는 모든 호출에서 창 안에 끝났다. 생성에는 창의 최대 23 %가 들었다.
+
+**결과**(성공률 %, 평가 seed 3개의 평균 ± 표준편차, H100 한 장에서 잰 지연).
+
+| 벤치마크(종류) | No Reasoning | Explicit | TacitVLA | 지연 ms(No / Explicit / Tacit) |
+|---|---|---|---|---|
+| RoboMME Counting만 학습(기억) | 79.0 ± 1.0 | 86.7 ± 2.0 | **89.5 ± 1.3** | 127 / 220 / 127(16과제 정책으로 잰 값) |
+| RoboMME 16과제 전체(기억) | 46.5 ± 0.9 | 45.8 ± 1.5 | **48.1 ± 1.0** | — |
+| RMBench 4과제 평균(기억) | 60.4 ± 1.5 | 77.0 ± 1.9 | **77.5 ± 1.1** | 162–170 / 236–294 / 169–171 |
+| LIBERO 표준(비기억) | 98.5 ± 0.3 | 98.1 ± 0.4 | 98.6 ± 0.3 | 147 / 495 / 147 |
+| LIBERO-Plus 교란(비기억) | 67.6 ± 0.4 | **73.5 ± 0.3** | 72.9 ± 0.3 | 147 / 497 / 147 |
+| AlpaSim 폐루프 장면 점수(주행) | 46.4 ± 2.2 | 52.3 ± 1.4 | **52.5 ± 0.3** | 127 / 269 / 127 |
+
+- 이전 공개 최고와 비교하면 RoboMME 전체 48.1(이전 44.5), Counting 82.7(이전 66.8), RMBench 77.5(이전 WLA-0 56.5)다.
+- AlpaSim 52.5는 Alpamayo-R1(10B, 카메라 4대)의 55.0에 2.5점 모자란다. TacitVLA는 3.9B에 앞 카메라 2대다.
+- LIBERO-Plus에서 추론 지도의 이득이 가장 큰 교란은 로봇 초기 자세 변화였다(+10.2점).
+- 주행 정책은 가속도와 곡률을 내고, unicycle 모델로 적분해 6.4 s 궤적을 만든다. AlpaSim은 100 ms마다 다시 계획한다.
+
+![TacitVLA Fig. 1 오른쪽](assets/figs/tacit_fig1r.webp)
+*그림 — TacitVLA (Fig. 1 오른쪽): 가로축은 호출당 지연(ms), 세로축은 성공률(%)이다. 회색은 No Reasoning, 파랑은 Explicit Reasoning, 초록은 TacitVLA다. 위는 RoboMME Counting 과제, 아래는 LIBERO-Plus다. 초록 점은 회색 점과 같은 가로 위치(같은 지연)에서 파랑 점의 높이(같은 성공률)까지 올라가 있다. 출처: [arXiv:2610.17540](https://arxiv.org/abs/2610.17540)*
+
+![TacitVLA Fig. 3](assets/figs/tacit_fig3.webp)
+*그림 — TacitVLA (Fig. 3): 벤치마크별 호출당 지연. 회색은 No Reasoning, 파랑과 노랑은 Explicit Reasoning의 행동 경로와 문장 생성, 초록은 TacitVLA다. Explicit은 1.4–3.4배 늦고, TacitVLA는 모든 곳에서 No Reasoning과 같다. 출처: [arXiv:2610.17540](https://arxiv.org/abs/2610.17540)*
+
+**읽는 법.**
+- **기억 과제의 큰 이득은 장부에서 온다.** RMBench Press Button은 No Reasoning 7.7, TacitVLA 74.3이다. 몇 번 눌렀는지가 장부에만 있기 때문이다. 다른 세 과제는 세 정책이 1점 안이다.
+  즉 RMBench에서 "추론 지도가 표현을 바꾼 효과"와 "장부를 가진 효과"가 섞여 있다. 논문도 기억 과제의 No Reasoning이 둘을 함께 잰다고 적었다.
+
+![TacitVLA Fig. 5](assets/figs/tacit_fig5.webp)
+*그림 — TacitVLA (Fig. 5 위쪽): RMBench Press Button에서 TacitVLA가 만든 장부다. 지시는 "탁자의 왼쪽 숫자만큼 왼쪽 버튼을, 오른쪽 숫자만큼 가운데 버튼을 누른 뒤 오른쪽 버튼으로 확정하라"다. 칸마다 아래 글이 그 호출에서 장부에 더한 문장이다. 윗줄(1, 3)은 '왼쪽 1번, 가운데 1·2·3번, 확정'으로 성공했다. 아랫줄(3, 4)은 장부에 가운데 버튼 세 번째 항목이 빠져 있고, call 9와 call 46에서 확정 버튼을 거듭 누르지만 눌림이 인식되지 않아 실패했다(원문은 이 실패를 실행 오류로 분류한다). 누른 횟수가 화면에는 남지 않고 장부에만 있다는 것이 보인다. 출처: [arXiv:2610.17540](https://arxiv.org/abs/2610.17540)*
+- **표현 효과만 보이는 곳은 비기억 과제다.** LIBERO-Plus(+5.3)와 AlpaSim(+6.1)이다. LIBERO 표준은 98 %대로 포화돼 차이가 없다.
+- **RoboMME의 $\lambda$는 정책마다 세 값 중 가장 좋은 것으로 보고했다.** 별도 검증 셋으로 고른 것이 아니다. 대신 여섯 설정 모두에서 TacitVLA가 No Reasoning보다 높았다(Table 11).
+- **안전 지표는 한쪽으로 기울지 않는다.** AlpaSim의 자기 과실 충돌은 Explicit 5.5 ± 0.5, TacitVLA 6.7 ± 0.3, No Reasoning 6.9 ± 1.6이다. 장면 점수는 같아도 TacitVLA의 과실 충돌이 Explicit보다 1.2점 많다.
+- **127 ms는 AlpaSim의 계획 주기 100 ms보다 길다.** 이 논문의 지연은 H100 한 장, bf16, CUDA graph 기준이다.
+- 주행은 비공개 데이터(추론 라벨이 붙은 380만 사건)로 학습했다. 코드와 가중치는 공개하지 않았다.
+- **배포 때 생성하지 않는 문장도 해석에 쓸 수 있다.** TacitVLA는 행동이 문장을 기다리지 않을 뿐, 같은 backbone으로 문장을 따로 생성할 수 있다. 아래 그림은 그렇게 뽑은 주행 문장이다.
+
+![TacitVLA Fig. 8](assets/figs/tacit_fig8.webp)
+*그림 — TacitVLA (Fig. 8 위쪽): PhysicalAI-AV 공개 분할의 폐루프 두 장면에서 TacitVLA가 호출마다 낸 인과 사슬 문장이다. 윗줄(성공)은 고속도로에서 느린 트럭을 앞질러 차로를 바꾸고 앞차와 거리를 둔다. 아랫줄(실패)은 주차 차량으로 좁아진 시내 도로에서 차로를 바꾸고, 횡단 차량에 속도를 줄이고, 정지 뒤 우회전한다. 마지막 칸은 직진 적신호에 속도를 줄인다는 문장이다. 출처: [arXiv:2610.17540](https://arxiv.org/abs/2610.17540)*
+
+**관련 연구: 추론 문장을 어디에 두는가.** 추론 VLA는 세 갈래로 나뉜다. 행동 전에 문장을 생성하고 행동이 그것을 읽는 갈래, 그 지연을 줄이는 갈래, 문장을 학습 목표로만 쓰는 갈래다. TacitVLA는 셋째 갈래다.
+아래 표의 내용은 각 논문의 초록과 TacitVLA 2절에서 확인했다. 지연 수치는 논문마다 GPU와 기준이 달라 서로 비교할 수 없다.
+
+| 연구 | 추론 문장을 어떻게 쓰나 | 배포 때 행동이 문장을 기다리나 | 보고한 속도·지연 | 공개 |
+|---|---|---|---|---|
+| ECoT([arXiv:2407.08693](https://arxiv.org/abs/2407.08693), CoRL 2024) | 계획, 부분 과제, 동작, 물체 상자, 말단 위치를 차례로 쓴 뒤 행동 | 예 | ECoT-Lite가 잰 값으로 추론 정책 0.3–0.5 Hz, 같은 구조의 추론 없는 정책 3–4 Hz(같은 GPU) | 프로젝트 페이지 |
+| π0.5([arXiv:2504.16054](https://arxiv.org/abs/2504.16054), CoRL 2025) | 부분 과제 문장을 먼저 예측하고 행동 전문가가 그것을 본다 | 예. TacitVLA는 부분 과제 추론을 끄고 돌린 π0.5를 셋째 갈래의 예로 든다(문장을 보도록 학습한 체크포인트에서 끔) | 확인하지 못했다 | openpi(B.6b의 π0 카드) |
+| Alpamayo-R1([arXiv:2511.00088](https://arxiv.org/abs/2511.00088)) | 주행 인과 사슬(Chain of Causation) 문장 뒤 diffusion 궤적 디코더 | 예 | 차량 시험 99 ms | 가중치·추론 코드(B.12.1) |
+| DeepThinkVLA([arXiv:2511.15669](https://arxiv.org/abs/2511.15669), COLM 2026) | 문장과 행동을 서로 다른 디코딩으로 내고 결과 기반 최적화 | 예 | TacitVLA 인용으로 추론 없는 구조와의 차이를 1.4배로 줄임 | [코드](https://github.com/OpenBMB/DeepThinkVLA). TacitVLA의 LIBERO 추론 라벨이 이 논문 것이다 |
+| WLA([arXiv:2606.05979](https://arxiv.org/abs/2606.05979)) | 부분 과제 문장, 부분 목표 영상, 행동을 함께 예측. 부분 과제가 장부가 된다 | 예(TacitVLA 표현으로 "행동이 장부를 기다린다") | 확인하지 못했다 | RMBench 이전 최고 56.5 % |
+| OneTwoVLA([arXiv:2505.11917](https://arxiv.org/abs/2505.11917), ICLR 2026) | 중요한 순간에만 명시적으로 추론하고, 그 밖에는 가장 최근 추론을 조건으로 행동 | 추론할 때만 | 확인하지 못했다 | 확인하지 못했다 |
+| Fast ECoT([arXiv:2506.07639](https://arxiv.org/abs/2506.07639), ICRA 2026) | 재학습 없이 고수준 추론을 캐시해 재사용하고, 단계를 병렬로 생성하고, 비동기 스케줄러로 행동과 분리 | 일부. 낡은 추론을 쓸 수 있다 | 초록 기준 지연 최대 7.5 % 감소 | 확인하지 못했다 |
+| ThinkAct([arXiv:2507.16815](https://arxiv.org/abs/2507.16815), NeurIPS 2025), Fast-ThinkAct([arXiv:2601.09708](https://arxiv.org/abs/2601.09708), CVPR 2026) | 추론 계획을 시각 계획 잠재로 압축해 행동 모델에 준다. Fast-ThinkAct는 교사에서 증류한 짧은 잠재 추론을 쓴다 | 잠재를 기다린다 | Fast-ThinkAct는 최신 추론 VLA보다 지연 최대 89.3 % 감소 | 프로젝트 페이지 |
+| 두 시스템: HiRT([arXiv:2410.05273](https://arxiv.org/abs/2410.05273), CoRL 2024), Fast-in-Slow([arXiv:2506.01953](https://arxiv.org/abs/2506.01953)), Helix | VLM을 낮은 주기로 돌리고 빠른 제어기가 그 출력을 조건으로 쓴다 | 아니오. 대신 앞 관측에서 나온 출력을 쓴다 | 제어기 주기가 따로 있다 | Helix는 회사 발표 |
+| ECoT-Lite([arXiv:2505.08243](https://arxiv.org/abs/2505.08243), CoRL 2025) | 추론 사전학습과 추론 dropout 레시피 | 아니오(레시피에 따라) | 표준 로봇 추론보다 3배 빠름, LIBERO-90 최고 | 확인하지 못했다 |
+| VLA-OS([arXiv:2506.17561](https://arxiv.org/abs/2506.17561), NeurIPS 2025) | 계획 표현과 방식을 같은 구조에서 바꿔 가며 비교한 계열. 암묵 계획 변형이 셋째 갈래다 | 변형에 따라 | 확인하지 못했다 | 확인하지 못했다 |
+| ZR-0([arXiv:2606.30552](https://arxiv.org/abs/2606.30552)) | 조밀한 ECoT 감독. ==행동 전문가가 프롬프트 특징만 보게 하는 attention 마스크==로 배포 때 ECoT 생성을 건너뛴다 | 아니오 | 확인하지 못했다 | [코드·체크포인트](https://github.com/RUCKBReasoning/ZR-0) |
+| ERVLA([arXiv:2606.03784](https://arxiv.org/abs/2606.03784)) | 추론 dropout으로 CoT를 표현을 만드는 감독으로만 쓴다 | 아니오 | LIBERO-Plus 86.9 %(TacitVLA와 설정이 다르다) | [프로젝트](https://taoshuaiz.github.io/ERVLA/)(코드·데이터·체크포인트) |
+| Fast-WAM([arXiv:2603.16666](https://arxiv.org/abs/2603.16666)) | 추론 문장 대신 미래 영상. 영상 공동 학습은 두고 시험 때 미래 생성은 뺀다 | 아니오 | 190 ms, 생성하는 WAM보다 4배 넘게 빠름 | 프로젝트 페이지 |
+| MemoryVLA([arXiv:2508.19236](https://arxiv.org/abs/2508.19236), ICLR 2026) | 문장 대신 지각·인지 잠재 토큰을 기억 은행에 쌓는다 | 해당 없음(문장 없음) | 확인하지 못했다 | 프로젝트 페이지 |
+
+**표를 읽는 법.**
+- ==TacitVLA의 마스크는 새 발명이 아니다.== ZR-0도 행동 전문가가 추론 토큰을 보지 못하게 가려 같은 효과를 냈다. ECoT-Lite와 ERVLA도 추론을 학습 목표로만 쓴다.
+  TacitVLA가 더한 것은 통제다. 학습 순서, 데이터, 프롬프트, 최적화기를 고정하고 마스크 칸 하나만 바꿨다. 원문은 앞선 연구가 명시 추론 짝과 비교하지 않았거나(ZR-0), 행동 디코딩(ERVLA)이나 데이터 혼합(ECoT-Lite)을 함께 바꿨다고 적는다.
+- **두 결론이 조금 갈린다.** ECoT-Lite는 문장 생성 학습이 표현을 좋게 하고, 문장을 읽는 것은 그 표현을 행동에 쓰는 데 돕는다고 적었다. TacitVLA는 읽는 경로 없이도 같은 성공률을 냈다. 원문은 이 차이의 원인을 따로 분석하지 않았다.
+- **기억은 셋째 갈래에서 처음 다뤘다.** 장부(WLA)나 최근 추론(OneTwoVLA)을 기억으로 쓰는 정책은 행동이 문장을 기다린다. TacitVLA는 장부 형식은 그대로 두고 생성 시점만 실행 창으로 옮겼다(식 4).
+- **추론 문장 말고 미래 영상에서도 같은 결론이 나왔다.** Fast-WAM은 미래 영상 예측의 이득이 시험 때 생성이 아니라 학습 때 표현에서 온다고 보였다. 다른 보조 목표에서도 같은 결론이 날 수 있다는 근거이고, 아래 1번 실험의 근거이기도 하다.
+- 이어서 행동을 실행하는 동안 다음 묶음을 만드는 RTC(인식 문서 A.8)는 TacitVLA의 식 (4)와 같은 실행 창을 쓴다. RTC는 행동 묶음을, TacitVLA는 장부 문장을 그 창 안에서 만든다.
+
+**travplan에 주는 것.**
+1. **Planner D에 보조 목표를 더하는 값싼 실험이 생긴다.** Planner D(`travplan/planners/learned/flow_model.py`)는 flow matching 손실 하나로만 학습한다. TacitVLA의 결론은 "배포 때 쓰지 않는 보조 목표도 encoder 표현을 바꿔 성공률을 올린다"이다.
+   TravMap 크롭 encoder에 보조 머리를 달아 치명 셀 마스크나 step 지도를 맞히게 하면, 추론 비용(3.4 ms)은 그대로 두고 표현만 바꿀 수 있다. 판정은 2층 짝 비교로 한다.
+2. **식 (4)는 Planner와 Controller의 시간 분담과 같은 꼴이다.** Controller가 받은 궤적을 실행하는 동안 Planner가 다음 계획을 만들면, 계획 시간이 실행 창을 넘는 만큼만 지연이 된다.
+   느린 의미 층(VLM이 정하는 목표, B.6b 결론)을 붙일 때도 이 식으로 예산을 잡는다.
+3. **추론 문장을 남기는 기억은 보도 내비에도 쓸 수 있다.** "이미 지나친 교차로", "막혀 있던 연석 경사로" 같은 기록은 지금 관측에 없는 정보다. RMBench Press Button처럼 기록 없이는 풀 수 없는 과제를 travplan 시나리오로 만들 수 있는지가 먼저다.
+4. **안전 지표는 따로 본다.** 장면 점수가 같아도 과실 충돌이 늘 수 있다. travplan 규칙(치명 실패가 하나라도 늘면 기본값으로 채택하지 않음)이 이런 경우를 걸러 낸다.
 
 </details>
 
