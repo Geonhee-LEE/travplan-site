@@ -20,7 +20,7 @@ acados NMPC 두 갈래를 함께 개발하고 같은 벤치마크에서 비교�
 | 2015–2018 | MPPI, 정보이론적 MPC, Tube-MPPI | PETS | CBF-QP, HJ 도달 가능성, 예측 안전 필터 |
 | 2019–2021 | Robust MPPI | IKD, RMA | CBF 튜토리얼, 이산 CBF + MPC, safe-control-gym |
 | 2022–2023 | log-MPPI, SMPPI, Nav2 MPPI, RA-MPPI | PENN, TOAST, 지형 인지 운동 모델, 확률 앙상블 능동 탐색, TD-MPC2 | 안전 필터 통합 관점 |
-| 2024–2026 | MPPI-Generic, π-MPPI, DRA-MPPI, ProxPI, OT-MPC, Feedback-MPPI, CLIS-MPPI, VF-MPPI, LLA-MPPI, RACER | 잠재 문맥 온라인 적응, 범용 모델 특화(OptCar), 계수 RLS 적응 | CVaR-BF, OcclusionCBF, Predictive Semantic Safety, 표본 안전 필터, Exact-Safe MPPI |
+| 2024–2026 | MPPI-Generic, π-MPPI, DRA-MPPI, ProxPI, OT-MPC, Feedback-MPPI, CLIS-MPPI, VF-MPPI, LLA-MPPI | 잠재 문맥 온라인 적응, 범용 모델 특화(OptCar), 계수 RLS 적응, 명령 층 잔차(RACER), BEV 특징 조회 동역학(SpatialBEV) | CVaR-BF, OcclusionCBF, Predictive Semantic Safety, 표본 안전 필터, Exact-Safe MPPI |
 
 **공개 코드.** GitHub 별 순이다(2026-09).
 
@@ -1128,7 +1128,7 @@ $$ K_t = \frac{P_{t-1}\phi_t}{\gamma + \phi_t^\top P_{t-1}\phi_t}, \qquad c_t = 
 | 기하 524 m, 목표 8 m/s (4회) | 최대 CTE (m) | 5.51 | 3.35 | 4.90 | 3.67 | 2.74 |
 | 기하 524 m, 목표 8 m/s (4회) | 개입 평균 | 3.75 | 0.00 | 0.75 | 0.00 | 0.00 |
 
-초록의 "최대 CTE 25.3 % 감소"는 이 표로 계산하면 기하 코스에서 Vanilla BEV와 비교한 값이다. 가장 나은 기준선인 State와 비교하면 18 %다. 평균 CTE는 State와 Vanilla BEV보다 크고, 고속 코스의 학습 모델 가운데 개입이 난 것은 SpatialBEV뿐이다. 표본 825개를 굴리는 데 12.9 ms 대신 28.3 ms가 들어 더 많은 표본을 쓸 여유도 줄었다.
+초록의 "최대 CTE 25.3 % 감소"는 이 표로 계산하면 기하 코스에서 Vanilla BEV와 비교한 값이다. 가장 나은 기준선인 State와 비교하면 18 %다. 평균 CTE는 State와 Vanilla BEV보다 크고, 고속 코스의 학습 모델 가운데 개입이 난 것은 SpatialBEV뿐이다. 저자는 이 개입을 동역학 모델의 오차가 아니라 MPPI 추종 문제로 진단했다(5.3절, 부록 C.3). 표본 825개를 굴리는 데 12.9 ms 대신 28.3 ms가 들어 더 많은 표본을 쓸 여유도 줄었다.
 
 **travplan에 주는 의미.** `LagSlipSwerveModel`은 rollout 자세마다 belief 지도에서 slip을 읽으므로, 구조는 이미 이 논문과 같다. 그 값을 학습하느냐만 다르다. 그런데 TP-0150에서 미끄럼까지 예측한 판은 포트홀 앞에서 멈춰 버렸고, 이 논문도 오프라인 이득이 폐루프로 그대로 옮겨 가지 않았다.
 두 결과가 같은 쪽을 가리킨다. 예측 오차는 동역학 모델의 채택 기준이 될 수 없고, 비교는 폐루프 짝 비교로 해야 한다. 이 논문의 어려운 장면 추리기(비슷한 행동을 묶어 결과의 분산이 큰 묶음을 고르기)는 실물 plant 로그가 생기면 평가에 바로 쓸 수 있다.
@@ -1200,6 +1200,8 @@ $$ \mathcal L(\phi, \mathcal D) = \mathbb E_{(s, a, s') \sim \mathcal D} \left\l
 | CPE(연속 파라미터 추정) | 74.0 % | 21.3 % | 18.54 ms |
 | LLA-MPPI | 97.5 % | 0.0 % | 17.60 ms |
 | 참 모델을 준 MPPI | 98.5 % | 0.0 % | 17.77 ms |
+
+넘어짐은 다리 잠김 과제를 뺀 값이다. 원문 Table I 설명이 "그 과제에서는 넘어짐을 정의하지 않는다"고 적는다. 과제마다 50회이므로 분모는 150회로 읽힌다.
 
 창 길이에는 U자 관계가 있다. 짧으면 측정 잡음에 흔들리고, 길면 변화 전의 데이터가 판단을 늦춘다. 실물 Go2에서는 짐 2.3 kg을 옆에 얹거나 다리 하나를 끄면 LLA-MPPI만 목표에 닿았고, 상자 밀기는 74초 대 166초였다. 실물의 자세와 속도는 OptiTrack으로 쟀다.
 

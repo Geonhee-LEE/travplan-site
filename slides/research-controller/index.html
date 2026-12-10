@@ -151,7 +151,7 @@ acados NMPC 두 갈래를 함께 개발하고 같은 벤치마크에서 비교�
 <td><code>travplan/control/tiny_policy.py</code>, <code>js/mpot.js</code>, TP-0128·0129·0135·0136·0155</td>
 </tr>
 </tbody>
-</table><p><strong>계보 한눈에 보기.</strong></p><table style="table-layout:fixed"><colgroup><col style="width:106.7px"><col style="width:680.4px"><col style="width:408.0px"><col style="width:531.9px"></colgroup><thead>
+</table><p><strong>계보 한눈에 보기.</strong></p><table style="table-layout:fixed"><colgroup><col style="width:102.0px"><col style="width:554.6px"><col style="width:598.0px"><col style="width:472.3px"></colgroup><thead>
 <tr>
 <th>연도</th>
 <th>샘플링 MPC</th>
@@ -174,7 +174,7 @@ acados NMPC 두 갈래를 함께 개발하고 같은 벤치마크에서 비교�
 <td>PENN, TOAST, 지형 인지 운동 모델, 확률 앙상블 능동 탐색, TD-MPC2</td>
 <td>안전 필터 통합 관점</td>
 </tr></tbody></table></div><div class="foot" data-foot><span>travplan 리서치 · Controller · 안전 (docs/research-controller.md)</span><span>2 / 212</span></div><aside>docs/research-controller.md 머리말</aside></section>
-<section class="r content"><div class="kicker">Controller · 안전 · 개요</div><h2 class="ttl">Controller와 안전 필터 — Planner의 궤적을 실행하는 쪽 (§E, §C)<small>2/2</small></h2><div class="body"><table style="table-layout:fixed"><colgroup><col style="width:106.7px"><col style="width:680.4px"><col style="width:408.0px"><col style="width:531.9px"></colgroup><thead>
+<section class="r content"><div class="kicker">Controller · 안전 · 개요</div><h2 class="ttl">Controller와 안전 필터 — Planner의 궤적을 실행하는 쪽 (§E, §C)<small>2/2</small></h2><div class="body"><table style="table-layout:fixed"><colgroup><col style="width:102.0px"><col style="width:554.6px"><col style="width:598.0px"><col style="width:472.3px"></colgroup><thead>
 <tr>
 <th>연도</th>
 <th>샘플링 MPC</th>
@@ -183,8 +183,8 @@ acados NMPC 두 갈래를 함께 개발하고 같은 벤치마크에서 비교�
 </tr>
 </thead><tbody><tr>
 <td>2024–2026</td>
-<td>MPPI-Generic, π-MPPI, DRA-MPPI, ProxPI, OT-MPC, Feedback-MPPI, CLIS-MPPI, VF-MPPI, LLA-MPPI, RACER</td>
-<td>잠재 문맥 온라인 적응, 범용 모델 특화(OptCar), 계수 RLS 적응</td>
+<td>MPPI-Generic, π-MPPI, DRA-MPPI, ProxPI, OT-MPC, Feedback-MPPI, CLIS-MPPI, VF-MPPI, LLA-MPPI</td>
+<td>잠재 문맥 온라인 적응, 범용 모델 특화(OptCar), 계수 RLS 적응, 명령 층 잔차(RACER), BEV 특징 조회 동역학(SpatialBEV)</td>
 <td>CVaR-BF, OcclusionCBF, Predictive Semantic Safety, 표본 안전 필터, Exact-Safe MPPI</td>
 </tr></tbody></table><p><strong>공개 코드.</strong> GitHub 별 순이다(2026-09).</p><table>
 <thead>
@@ -1144,7 +1144,7 @@ L1 레벨 3에서 <code>mppi_plant_lag</code>의 슬립 계수를 주행 중 추
 <td>0.00</td>
 </tr>
 </tbody>
-</table><p>초록의 "최대 CTE 25.3 % 감소"는 이 표로 계산하면 기하 코스에서 Vanilla BEV와 비교한 값이다. 가장 나은 기준선인 State와 비교하면 18 %다. 평균 CTE는 State와 Vanilla BEV보다 크고, 고속 코스의 학습 모델 가운데 개입이 난 것은 SpatialBEV뿐이다. 표본 825개를 굴리는 데 12.9 ms 대신 28.3 ms가 들어 더 많은 표본을 쓸 여유도 줄었다.</p></div><div class="foot" data-foot><span>travplan 리서치 · Controller · 안전 (docs/research-controller.md)</span><span>74 / 212</span></div><aside>docs/research-controller.md · E.4 반복되는 외란을 잠재 조건으로 기억한다</aside></section>
+</table><p>초록의 "최대 CTE 25.3 % 감소"는 이 표로 계산하면 기하 코스에서 Vanilla BEV와 비교한 값이다. 가장 나은 기준선인 State와 비교하면 18 %다. 평균 CTE는 State와 Vanilla BEV보다 크고, 고속 코스의 학습 모델 가운데 개입이 난 것은 SpatialBEV뿐이다. 저자는 이 개입을 동역학 모델의 오차가 아니라 MPPI 추종 문제로 진단했다(5.3절, 부록 C.3). 표본 825개를 굴리는 데 12.9 ms 대신 28.3 ms가 들어 더 많은 표본을 쓸 여유도 줄었다.</p></div><div class="foot" data-foot><span>travplan 리서치 · Controller · 안전 (docs/research-controller.md)</span><span>74 / 212</span></div><aside>docs/research-controller.md · E.4 반복되는 외란을 잠재 조건으로 기억한다</aside></section>
 <section class="r content"><div class="kicker">Controller · 안전 · 학습 동역학·적응 · E. Controller — 학습 동역학과 추종 (참고)</div><h2 class="ttl">E.4 반복되는 외란을 잠재 조건으로 기억한다<small>2/4</small></h2><div class="body"><p><strong>travplan에 주는 의미.</strong> <code>LagSlipSwerveModel</code>은 rollout 자세마다 belief 지도에서 slip을 읽으므로, 구조는 이미 이 논문과 같다. 그 값을 학습하느냐만 다르다. 그런데 TP-0150에서 미끄럼까지 예측한 판은 포트홀 앞에서 멈춰 버렸고, 이 논문도 오프라인 이득이 폐루프로 그대로 옮겨 가지 않았다.
 두 결과가 같은 쪽을 가리킨다. 예측 오차는 동역학 모델의 채택 기준이 될 수 없고, 비교는 폐루프 짝 비교로 해야 한다. 이 논문의 어려운 장면 추리기(비슷한 행동을 묶어 결과의 분산이 큰 묶음을 고르기)는 실물 plant 로그가 생기면 평가에 바로 쓸 수 있다.</p><div class="figrow"><figure style="width:852px"><a href="https://arxiv.org/html/2610.22900v1/figures/arch.png"><img src="../../assets/thumbs/5a6d69b8a9e5.webp" width="852" height="262" alt="SpatialBEV Fig. 2"></a><figcaption>그림 — SpatialBEV (Fig. 2): 이전 위치나 예측한 위치마다 BEV 지도를 읽어 기하와 의미 특징을 다음 스텝에 넣는 구조. 출처: arXiv:2610.22900</figcaption></figure><figure style="width:852px"><a href="https://arxiv.org/html/2610.22900v1/figures/online-qual-fig8-wfig8-fpv.jpg"><img src="../../assets/thumbs/e783a7f918c8.webp" width="852" height="389" alt="SpatialBEV Fig. 8"></a><figcaption>그림 — SpatialBEV (Fig. 8): 실차 두 코스의 주행. 운동학 기준선은 회전에서 크게 밀려 개입이 잦고, 학습 모델도 급회전에서는 밀린다. 출처: arXiv:2610.22900</figcaption></figure></div><h4>RACER: 명령 층 잔차를 시뮬레이션으로 넓게 배우고 실물 400 전이로 저랭크 미세 조정한다</h4><p><strong>RACER는 바퀴 4족의 속도 추종 RL 위에 샘플링 계획기를 얹고, 계획기의 단순 운동학 모델에 추종 오차를 담은 신경망 잔차를 더한다</strong>
 (<a href="https://arxiv.org/abs/2610.07409">arXiv:2610.07409</a>, 2026-10, UC Berkeley·Caltech, Liu 등). 학회와 코드 공개는 확인하지 못했다. 초록은 계획기를 MPPI라고 쓰지만 본문의 구현은 DIAL-MPC다.</p></div><div class="foot" data-foot><span>travplan 리서치 · Controller · 안전 (docs/research-controller.md)</span><span>75 / 212</span></div><aside>docs/research-controller.md · E.4 반복되는 외란을 잠재 조건으로 기억한다</aside></section>
@@ -1229,9 +1229,9 @@ L1 레벨 3에서 <code>mppi_plant_lag</code>의 슬립 계수를 주행 중 추
 <td>17.77 ms</td>
 </tr>
 </tbody>
-</table><p>창 길이에는 U자 관계가 있다. 짧으면 측정 잡음에 흔들리고, 길면 변화 전의 데이터가 판단을 늦춘다. 실물 Go2에서는 짐 2.3 kg을 옆에 얹거나 다리 하나를 끄면 LLA-MPPI만 목표에 닿았고, 상자 밀기는 74초 대 166초였다. 실물의 자세와 속도는 OptiTrack으로 쟀다.</p><p><strong>travplan에 주는 의미.</strong> 실물 스워브에서 travplan이 모르는 값이 바로 이 구조에 맞는다. 조향 한계는 모터 사양 56.2°, URDF 90°, 컨트롤러 60°로 어긋나고(TP-0163), plant(<code>robot/plant.py</code>의 <code>PlantConfig</code>)의 지연 0.2 s와 slip 계수(<code>slip_slope</code> 0.35, <code>slip_rough</code> 0.6)도 시뮬레이션의 가정이다. <code>mppi_plant_lag</code>는 그중 지연만 rollout에 넣는다. 접촉 시뮬레이터 대신 <code>LagSlipSwerveModel</code>의 파라미터 묶음을 후보로 두면 후보 평가는 배치 연산 한 번이다.
-운동학 벤치마크에서 먼저 잴 수 있다. 에피소드마다 plant의 지연과 조향 한계를 무작위로 두고 고정 모델과 고른 모델을 짝 비교한다. 다만 저속 평지 주행에서 파라미터를 구별할 만큼 움직임이 드러나는지가 관건이며, 이 논문은 그것을 다리 로봇의 큰 변화로만 보였다.</p></div><div class="foot" data-foot><span>travplan 리서치 · Controller · 안전 (docs/research-controller.md)</span><span>79 / 212</span></div><aside>docs/research-controller.md · E.4 반복되는 외란을 잠재 조건으로 기억한다</aside></section>
-<section class="r content"><div class="kicker">Controller · 안전 · 학습 동역학·적응 · E. Controller — 학습 동역학과 추종 (참고)</div><h2 class="ttl">E.4 반복되는 외란을 잠재 조건으로 기억한다<small>2/2</small></h2><div class="body"><div class="figrow"><figure style="width:852px"><a href="https://arxiv.org/html/2610.10465v1/llamppi_pipeline.png"><img src="../../assets/thumbs/f688f29fe599.webp" width="852" height="410" alt="LLA-MPPI Fig. 2"></a><figcaption>그림 — LLA-MPPI (Fig. 2): GPU의 뒤돌아보기 단계가 최근 전이를 가장 잘 설명하는 모델을 고르고, CPU의 내다보기 단계가 그 모델로 MPPI를 푼다. 두 단계는 비동기로 돈다. 출처: arXiv:2610.10465</figcaption></figure><figure style="width:852px"><a href="https://arxiv.org/html/2610.10465v1/Hardware_experiments.png"><img src="../../assets/thumbs/8d2274ed1c42.webp" width="852" height="288" alt="LLA-MPPI Fig. 1"></a><figcaption>그림 — LLA-MPPI (Fig. 1): Go2 실물의 세 실험. 상자에 무게 더하기, 옆에 2.3 kg 얹기, 뒤 왼쪽 다리 끄기. 출처: arXiv:2610.10465</figcaption></figure></div></div><div class="foot" data-foot><span>travplan 리서치 · Controller · 안전 (docs/research-controller.md)</span><span>80 / 212</span></div><aside>docs/research-controller.md · E.4 반복되는 외란을 잠재 조건으로 기억한다</aside></section>
+</table><p>넘어짐은 다리 잠김 과제를 뺀 값이다. 원문 Table I 설명이 "그 과제에서는 넘어짐을 정의하지 않는다"고 적는다. 과제마다 50회이므로 분모는 150회로 읽힌다.</p><p>창 길이에는 U자 관계가 있다. 짧으면 측정 잡음에 흔들리고, 길면 변화 전의 데이터가 판단을 늦춘다. 실물 Go2에서는 짐 2.3 kg을 옆에 얹거나 다리 하나를 끄면 LLA-MPPI만 목표에 닿았고, 상자 밀기는 74초 대 166초였다. 실물의 자세와 속도는 OptiTrack으로 쟀다.</p></div><div class="foot" data-foot><span>travplan 리서치 · Controller · 안전 (docs/research-controller.md)</span><span>79 / 212</span></div><aside>docs/research-controller.md · E.4 반복되는 외란을 잠재 조건으로 기억한다</aside></section>
+<section class="r content"><div class="kicker">Controller · 안전 · 학습 동역학·적응 · E. Controller — 학습 동역학과 추종 (참고)</div><h2 class="ttl">E.4 반복되는 외란을 잠재 조건으로 기억한다<small>2/2</small></h2><div class="body"><p><strong>travplan에 주는 의미.</strong> 실물 스워브에서 travplan이 모르는 값이 바로 이 구조에 맞는다. 조향 한계는 모터 사양 56.2°, URDF 90°, 컨트롤러 60°로 어긋나고(TP-0163), plant(<code>robot/plant.py</code>의 <code>PlantConfig</code>)의 지연 0.2 s와 slip 계수(<code>slip_slope</code> 0.35, <code>slip_rough</code> 0.6)도 시뮬레이션의 가정이다. <code>mppi_plant_lag</code>는 그중 지연만 rollout에 넣는다. 접촉 시뮬레이터 대신 <code>LagSlipSwerveModel</code>의 파라미터 묶음을 후보로 두면 후보 평가는 배치 연산 한 번이다.
+운동학 벤치마크에서 먼저 잴 수 있다. 에피소드마다 plant의 지연과 조향 한계를 무작위로 두고 고정 모델과 고른 모델을 짝 비교한다. 다만 저속 평지 주행에서 파라미터를 구별할 만큼 움직임이 드러나는지가 관건이며, 이 논문은 그것을 다리 로봇의 큰 변화로만 보였다.</p><div class="figrow"><figure style="width:852px"><a href="https://arxiv.org/html/2610.10465v1/llamppi_pipeline.png"><img src="../../assets/thumbs/f688f29fe599.webp" width="852" height="410" alt="LLA-MPPI Fig. 2"></a><figcaption>그림 — LLA-MPPI (Fig. 2): GPU의 뒤돌아보기 단계가 최근 전이를 가장 잘 설명하는 모델을 고르고, CPU의 내다보기 단계가 그 모델로 MPPI를 푼다. 두 단계는 비동기로 돈다. 출처: arXiv:2610.10465</figcaption></figure><figure style="width:852px"><a href="https://arxiv.org/html/2610.10465v1/Hardware_experiments.png"><img src="../../assets/thumbs/8d2274ed1c42.webp" width="852" height="288" alt="LLA-MPPI Fig. 1"></a><figcaption>그림 — LLA-MPPI (Fig. 1): Go2 실물의 세 실험. 상자에 무게 더하기, 옆에 2.3 kg 얹기, 뒤 왼쪽 다리 끄기. 출처: arXiv:2610.10465</figcaption></figure></div></div><div class="foot" data-foot><span>travplan 리서치 · Controller · 안전 (docs/research-controller.md)</span><span>80 / 212</span></div><aside>docs/research-controller.md · E.4 반복되는 외란을 잠재 조건으로 기억한다</aside></section>
 <section class="r content"><div class="kicker">Controller · 안전 · 학습 동역학·적응 · E. Controller — 학습 동역학과 추종 (참고)</div><h2 class="ttl">E.5 모르는 것 위에서의 보장: 학습 MPC의 세 갈래</h2><div class="body"><p><strong>Melanie Zeilinger(ETH Zürich)의 MIT Robotics 세미나 "Learning for Complex Control Systems — Guarantees in the Unknown"
 (2026-04-10, <a href="https://www.youtube.com/watch?v=tfDv32K5Pmo">영상</a>)을 계기로 그 그룹의 연구를 정리했다.</strong> 강연 초록과 자막은 확보하지
 못했으므로, 아래는 같은 그룹이 낸 논문으로 재구성한 것이다. E.3과 E.4가 "잔차를 어떻게 배우나"였다면, 이 절은 <strong>배운 모델 위에서 어떻게
