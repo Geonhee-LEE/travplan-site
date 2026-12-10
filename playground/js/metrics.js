@@ -8,7 +8,7 @@ import { DIFFICULTY } from "./terrain.js";
 export const METRIC_COLUMNS = [
   "planner", "scenario", "seed", "success", "failure", "time_s", "path_len_m", "max_roll_deg", "max_pitch_deg",
   "mean_gt_cost", "rms_jerk", "plan_ms_mean", "plan_ms_p95", "control_ms_mean", "min_obs_clear_m",
-  "collision_speed_mps", "cargo_jerk_cost", "stalled_time_s", "psc",
+  "collision_speed_mps", "cargo_jerk_cost", "stalled_time_s", "psc", "ped_delay_s",
 ];
 const CARGO_JERK_TOL = 10.0;   // travplan/eval/metrics.py의 CARGO_JERK_TOL
 const STALL_SPEED = 0.05, PSC_GAP = 0.5;   // travplan/eval/metrics.py의 STALL_SPEED·PSC_GAP(TP-0091)
@@ -66,6 +66,7 @@ export class EpisodeMeter {
       cargo_jerk_cost: k > 3 ? this.cargo : 0,
       stalled_time_s: this.stalled * SIM.dt,
       psc: this.pedSteps ? this.pscSteps / this.pedSteps : "nan",
+      ped_delay_s: "nan",        // Playground 보행자는 등속이라 비키지 않는다(Python의 등속 보행자와 같은 nan)
     };
   }
 }
