@@ -898,8 +898,7 @@ $\epsilon$-모델로 읽고 싶으면 $\hat\epsilon = x - t v_\theta$를 씌우�
 score 공간 등가 가중이 <strong>0</strong>이고, guidance가 score 관점에서는 첫 스텝에 아무 일도 하지 않는다.
 다른 논문들이 손으로 넣는 "뒤로 갈수록 세게"가 좌표 선택만으로 들어 있다.
 거꾸로, 0.5의 DPS 식을 속도 공간으로 옮기지 않고 그대로 쓰면 <strong>출발 스텝에서 폭발한다.</strong></p><p><strong>데이터 스케일.</strong> <code>scripts/train_planner_d.py</code>가 모으는 교사 라벨의 제어 변화율 $a$는 표준편차가 <strong>0.5 근처</strong>로,
-Karras의 이미지 $\sigma_{\text{data}} = 0.5$와 거의 같다 — 세 시드로 재 본 <strong>자체 측정이다(재현 절차는 TP-0157)</strong>
-(재현 절차와 수치는 TP를 열어 작업 기록으로 남긴다). 그래서 EDM의 전처리 상수를 환산 없이 쓸 수 있고,
+Karras의 이미지 $\sigma_{\text{data}} = 0.5$와 거의 같다. 학습에 쓴 데이터 둘에서 0.47–0.48이다(측정은 Planner 문서 B.15.9, TP-0157). 그래서 EDM의 전처리 상수를 환산 없이 쓸 수 있고,
 데이터 분산까지 넣은 <strong>유효 SNR</strong>($\alpha_t^2 \sigma_{\text{data}}^2 / \sigma_t^2$)이 1이 되는 지점은
 $\sigma_{\text{data}} = 0.5$에서 $t \approx 0.67$이다(바로 위 $\sqrt{\mathrm{SNR}}$는 데이터 분산 없는 표준 정의라
 1이 되는 곳이 $t = 0.5$다 — 같은 이름이지만 다른 양이다). 그런데 travplan의 균등 $t$는 <mark>그 지점에 가중을
@@ -988,8 +987,8 @@ $t = 0$에서 최적 속도장이</p><p class="mathp">$$ v^\star(x, 0) \;=\; \ma
 단, 이 항등식은 <strong>최적</strong> 속도장의 것이다. 학습된 Planner D에서 재면 $t = 0$의 기울기가 0.95–0.99라 표본의 약 83%만 평균으로 모인다.
 남은 잡음(표준편차 0.17)은 변화율이라 두 번 적분돼 끝점이 약 1 m 흩어진다(Planner 문서 B.15.1, TP-0137).</p><p><strong>스텝을 늘려 얻는 것은 모드 '선택'이 아니라 모드 '도달'이다.</strong> 어느 모드로 갈지는 $n \ge 2$면 이미 정해져 있다 —
 흐름 경로가 교차하지 않으므로 출발 노이즈 $x_0$가 모드를 고른다. 이것은 ODE의 성질이고 측정이 아니다.
-남는 문제는 <strong>거기까지 가느냐</strong>이고, 스텝이 적으면 목표 크기에 못 미친 채 멈춘다($n = 4$에서 약 95%라는
-<strong>자체 측정이 있다(재현 절차는 TP-0157)</strong> — <code>JointFlowPolicy</code>에서 다시 재야 한다).
+남는 문제는 <strong>거기까지 가느냐</strong>이고, 스텝이 적으면 끝까지 가지 못한 채 멈춘다.
+<code>JointFlowPolicy</code>에서 $n = 4$ 표본의 노름은 같은 잡음의 $n = 64$ 표본 노름의 <strong>80–81%</strong>다(Planner 문서 B.15.9, TP-0157).
 <code>JointFlowPolicy</code>의 <code>sample_steps = 4</code>가 <mark>바로 이 지점에 걸려 있다.</mark></p><h4>증류 세 갈래</h4><table>
 <thead>
 <tr>
@@ -1075,8 +1074,8 @@ travplan 구조에서는 <mark><strong>후보가 다양하지 않으면 선택�
 <section class="r content"><div class="kicker">배경 · 수식 · Planner·학습</div><h2 class="ttl">0.7b 스텝을 줄이는 법, 그리고 플래너가 치르는 값<small>3/3</small></h2><div class="body"><h4>travplan의 예산</h4><p>Planner D는 계획에 <strong>3.4–4.1 ms</strong>를 쓴다(<code>STATE.md</code>, 레벨 0·3 벤치마크). CLAUDE.md의 비평가 기준은
 <strong>10 ms 미만</strong>이고 20 ms를 넘으면 Fail이다. 즉 <mark>지금 스텝 수를 줄여야 할 압력이 <strong>없다</strong>.</mark>
 10스텝으로 4 ms면 한 스텝이 0.4 ms이고, 예산 10 ms는 <strong>스무 스텝도 감당한다.</strong></p><p><mark>그래서 travplan에서 증류는 지금 답이 아니다.</mark> 이 절의 쓸모는 반대 방향이다 — <strong>스텝을 더 줄이자는 제안이
-들어왔을 때 무엇을 잃는지 아는 것</strong>, 그리고 <code>sample_steps = 4</code>가 목표 크기에 못 미친 채 멈춘다는 위의
-자체 측정(TP-0157)을 근거로 <mark><strong>조인트 플래너 쪽은 오히려 스텝을 늘리는 쪽이 맞을 수 있다</strong></mark>는 것이다
+들어왔을 때 무엇을 잃는지 아는 것</strong>, 그리고 <code>sample_steps = 4</code>가 $n = 64$ 크기의 80%에서 멈춘다는 위의
+측정(TP-0157)을 근거로 <mark><strong>조인트 플래너 쪽은 오히려 스텝을 늘리는 쪽이 맞을 수 있다</strong></mark>는 것이다
 (TP-0052가 계획 시간 180 ms를 줄이려는 항목이므로, 거기서는 반대 압력이 걸린다 — 두 요구를 같이 봐야 한다).</p><p><strong>참고문헌.</strong></p><ul>
 <li>Song 외, <em>Consistency Models</em>, ICML 2023 — <a href="https://arxiv.org/abs/2303.01469">arXiv:2303.01469</a>. Table 2에 Precision/Recall.</li>
 <li>Frans 외, <em>One Step Diffusion via Shortcut Models</em>, ICLR 2025 — <a href="https://arxiv.org/abs/2410.12557">arXiv:2410.12557</a>.</li>
