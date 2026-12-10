@@ -347,7 +347,7 @@ Sinkhorn Step을 2D 경로에 옮겼다. 경로(입자) 16개, 경로당 웨이�
   값을 바꾸면 옛 주소를 열 때 "다른 코어 버전" 알림이 뜬다. 시연만 담은 주소(`#TP-0047`)에는 `cv`가 없어 늘 지금 코어로 연다.
 - **주행 기록 CSV:** 열은 Python `metrics.csv`(`travplan/eval/metrics.py`의 `EpisodeMetrics`)와 같고 순서도 같다. 같은 이름은 같은 정의로 계산한다.
   실패 이름은 Python처럼 `lethal`·`tip`·`collision`·`timeout`이고, 보행자가 없으면 `min_obs_clear_m`은 `nan`이다. `plan_ms`·`control_ms`는 브라우저에서 잰 시간이라 Python과 크기를 비교하지 않는다.
-  지금은 20열이다. `collision_speed_mps`만 JS에 없어 빈 칸이다. 보행자가 없으면 `psc`도 `nan`이다. 보행자가 등속이라 `ped_delay_s`는 늘 `nan`이다. JS에 없는 값이 생기면 빈 칸으로 둔다. 지형을 편집한 주행은 `scenario` 끝에 `+edit`를 붙인다. 로봇·인식 설정은 CSV에 없고 기록 행의 주소에 있다.
+  지금은 21열이다. `collision_speed_mps`만 JS에 없어 빈 칸이다. 보행자가 없으면 `psc`도 `nan`이다. 보행자가 등속이라 `ped_delay_s`는 늘 `nan`이다. JS에 없는 값이 생기면 빈 칸으로 둔다. 지형을 편집한 주행은 `scenario` 끝에 `+edit`를 붙인다. 로봇·인식 설정은 CSV에 없고 기록 행의 주소에 있다.
 - **게시:** 연구 저장소 main에 push하면 GitHub Actions(`publish-site`)가 `docs/`를 공개 저장소 `travplan-site`로 복사하고, 그 저장소의 GitHub Pages가 서비스한다. claude.ai 게시본은 `index.html`을 `file_path`,
   `docs/playground`를 `root`, `js/*.js`를 `files`로 주고 위 URL에 publish한다. `index.html`에 `<!doctype>`·`<head>`가 없는 것은
   claude.ai 게시 규칙 때문이다. 로컬 브라우저는 그대로 연다. 새 JS 파일은 `js/` 아래에 두어야 게시본에 함께 올라간다.

@@ -9,9 +9,22 @@ export const METRIC_COLUMNS = [
   "planner", "scenario", "seed", "success", "failure", "time_s", "path_len_m", "max_roll_deg", "max_pitch_deg",
   "mean_gt_cost", "rms_jerk", "plan_ms_mean", "plan_ms_p95", "control_ms_mean", "min_obs_clear_m",
   "collision_speed_mps", "cargo_jerk_cost", "stalled_time_s", "psc", "ped_delay_s",
+  "max_dwell_s",
 ];
 const CARGO_JERK_TOL = 10.0;   // travplan/eval/metrics.py의 CARGO_JERK_TOL
 const STALL_SPEED = 0.05, PSC_GAP = 0.5;   // travplan/eval/metrics.py의 STALL_SPEED·PSC_GAP(TP-0091)
+const FREEZE_RADIUS = 0.3;                  // travplan/eval/metrics.py의 FREEZE_RADIUS(TP-0094)
+
+// travplan/eval/metrics.py의 max_dwell: 구간 시작점에서 FREEZE_RADIUS 안에 머문 가장 긴 시간 [s]
+export function maxDwell(xy, dt, radius = FREEZE_RADIUS) {
+  let best = 0;
+  for (let i = 0; i < xy.length && xy.length - i > best; i++) {
+    let j = i + 1;
+    while (j < xy.length && Math.hypot(xy[j][0] - xy[i][0], xy[j][1] - xy[i][1]) <= radius) j++;
+    best = Math.max(best, j - i);
+  }
+  return best * dt;
+}
 const FAILURE = { lethal: "lethal", tipover: "tip", collision: "collision", timeout: "timeout" };   // JS failCode -> Python failure
 const DEG = 180 / Math.PI;
 
@@ -67,6 +80,7 @@ export class EpisodeMeter {
       stalled_time_s: this.stalled * SIM.dt,
       psc: this.pedSteps ? this.pscSteps / this.pedSteps : "nan",
       ped_delay_s: "nan",        // Playground 보행자는 등속이라 비키지 않는다(Python의 등속 보행자와 같은 nan)
+      max_dwell_s: maxDwell(xy, SIM.dt),
     };
   }
 }
