@@ -1466,6 +1466,7 @@ $$ c_t = f\big(\psi(o_i),\ \phi(o_t, o_g),\ m\big) $$
 
 **NaviTrace**([데이터셋](https://huggingface.co/datasets/leggedrobotics/navitrace), [평가 코드](https://github.com/leggedrobotics/navitrace_evaluation)) — 1인칭 이미지, 언어 지시, 로봇 형태를 받아 2D 경로를 내는
 벤치마크로, 보도 지형과 사회 규범 상황을 포함한다. 학습 Planner를 평가하거나 다시 학습할 때 바로 쓸 수 있다.
+같은 RSL의 WayTrace(B.14.3)는 이 데이터를 궤적 예측기 학습에 넣고, 사람이 그린 시험 세트에서 NaviTrace 점수 83.2를 냈다(CityWalker 57.0).
 
 **Robostral Navigate**([논문](https://huggingface.co/papers/2607.20785)) — 8B VLM(0.5 Hz)과 121M diffusion(10 Hz)을 묶었다. 임베디드 지연을
 보고하지 않았고 홍보성이 짙어 보수적으로 본다.
@@ -3515,7 +3516,7 @@ ROS 2 통합(P1) 때는 travplan Planner를 Nav2의 계획기 플러그인 경�
 
 <!-- tab: ETH RSL 계보 -->
 
-**읽는 법.** RSL 연구를 travplan의 층(인식·Planner·Controller·시뮬레이션)에 맞춘 표(17행)는 B.14 머리말에, 연표는 그 아래 토글에 있다.
+**읽는 법.** RSL 연구를 travplan의 층(인식·Planner·Controller·시뮬레이션)에 맞춘 표(18행)는 B.14 머리말에, 연표는 그 아래 토글에 있다.
 travplan이 가져올 순서 일곱은 B.14.6이다. RSL 밖의 사족·휴머노이드 계보(B.16)는 다음 두 탭에 있다.
 
 ### B.14 ETH RSL(Marco Hutter)의 계보: 높이 지도에서 배달로봇까지
@@ -3546,6 +3547,7 @@ B.14.5는 사람들이고, B.14.6은 travplan이 가져올 순서다. RSL 밖의
 | Planner + Controller | FDM(forward dynamics model, RSS 2025) | 명령 위의 속도 보정과 실패 확률을 내는 학습 전방 동역학, MPPI | B.14.3 |
 | Planner | SRU(spatially-enhanced recurrent unit, IJRR 2026) | 원소별 곱으로 자기 운동 정합을 배우는 순환 기억 | B.14.3 |
 | Planner | Path-conditioned RL (IROS 2026) | 전역 경로를 따를 선이 아니라 문맥으로 받는 RL 로컬 정책 | B.14.3, B.9 |
+| Planner | WayTrace (arXiv 2026-11) | 웹 지도 길 안내를 VLM이 말 명령으로 바꾸고, 명령마다 영상 위 궤적을 그려 SRU 정책이 따른다 | B.14.3, B.6 |
 | 시뮬레이션 | legged_gym (CoRL 2021), Isaac Lab | GPU 병렬 RL, 게임식 지형 커리큘럼 | B.14.1, S.1.1(Isaac Lab), S.5.1, Controller F.1·F.6, B.12.2 |
 | 상용화 | RIVR(구 Swiss-Mile) | 바퀴·다리 배달로봇, 2026-03 Amazon 인수 | B.14.4 |
 
@@ -3567,7 +3569,7 @@ B.14.5는 사람들이고, B.14.6은 travplan이 가져올 순서다. RSL 밖의
 | 2023 | ArtPlanner(Field Robotics), Swiss-Mile Robotics AG 설립(04), WVN(RSS 2023), Multi-AMP(ICRA 2023), ANYmal Parkour(arXiv, 06), DTC(arXiv, 09), ViPlanner(arXiv, 10), Hutter의 The AI Institute(지금 RAI Institute) 취리히 책임자 발표(12) |
 | 2024 | DTC(Science Robotics, 01-17), ANYmal Parkour(Science Robotics, 03-13), 바퀴·다리 도시 내비(Science Robotics, 04-24), ViPlanner(ICRA 2024), Swiss-Mile 2,200만 달러 시드(08), Flexion Robotics AG 등기(12, Rudin·Hoeller 등 다섯이 공동 창업) |
 | 2025 | RIVR로 개명(01), FDM(RSS 2025), 오스틴 Veho 시범(05), SRU(arXiv, 06; IJRR 온라인, 12), WVN 확장판(Autonomous Robots, 07), 취리히 Just Eat 시범(08) |
-| 2026 | Path-conditioned RL(arXiv, 03; IROS 2026), RIVR TWO 공개(03), Amazon의 RIVR 인수 확인(03-19), SRU(IJRR 45(11)) |
+| 2026 | Path-conditioned RL(arXiv, 03; IROS 2026), RIVR TWO 공개(03), Amazon의 RIVR 인수 확인(03-19), SRU(IJRR 45(11)), WayTrace(arXiv, 11) |
 
 </details>
 
@@ -4245,6 +4247,7 @@ travplan의 Guidance 소목표는 경로 4 m 앞에 고정이고, Planner D 관�
 **RSL의 Planner 연구는 손으로 짠 비용을 로봇 자신의 경험으로 바꾸는 쪽으로 움직였다.** ArtPlanner는 이동 비용을 학습했고, WVN은 주행 경험에서 traversability를 배웠다.
 ViPlanner는 비용 지도로 경로를 배웠고, FDM은 로봇이 실제로 어떻게 움직이고 언제 실패하는지를 배웠다.
 SRU와 Path-conditioned RL은 지도 없는 학습 로컬 정책에 기억과 경로 문맥을 더했다. travplan의 TravNet, GP 잔차, Planner D가 각각 이 흐름의 한 자리에 있다.
+WayTrace는 그 SRU 정책 위에 웹 지도와 VLM을 얹어, 도시의 도보 경로를 말 명령과 영상 위 궤적으로 따라가게 했다.
 
 **ArtPlanner와 CERBERUS — 2021 DARPA SubT 결승에서 ANYmal C 네 대를 모두 안내한 로컬 Planner**([arXiv:2303.01420](https://arxiv.org/abs/2303.01420), Wellhausen·Hutter, Field Robotics 3, 2023, [코드](https://github.com/leggedrobotics/art_planner); 팀 개요 [arXiv:2207.04914](https://arxiv.org/abs/2207.04914), Tranzatto 외, Field Robotics 4, 2024; [CERBERUS 팀 논문](https://doi.org/10.1126/scirobotics.abp9742), Science Robotics 7(66) 2022).
 ArtPlanner는 2021-09-23 DARPA SubT 결승 Prize Round에서 CERBERUS 팀의 ANYmal C 네 대를 모두 안내한 로컬 Planner다.
@@ -4746,6 +4749,126 @@ curb_ramp 레벨 3에서 경사로를 지나친 Planner D가 돌아오지 못하
 다만 belief 지도 위의 Guidance는 미관측 영역에서 틀릴 수 있다. 그래서 학습 절차까지 함께 가져와야 한다.
 학습 경로에 최적 A\*, GBFS 우회, waypoint 잡음 1 m를 섞고, 지름길 보상을 둔다. 최적 경로만으로 배운 정책은 나쁜 경로를 받자 60–70 m 구간 성공률이 0.0455까지 떨어졌다.
 지금의 TP-0078 폴백은 같은 Guidance 경로를 선택기의 후보 하나로만 쓴다.
+
+</details>
+
+**WayTrace — 웹 지도의 길 안내를 한 동작짜리 말 명령으로 바꾸고, 명령마다 카메라 영상 위에 길을 그려 RL 정책이 따르게 한다**([arXiv:2611.05129](https://arxiv.org/abs/2611.05129), Patel·Frey·Roth·Hutter·Cadena, 2026-11 프리프린트(IEEE 투고), [프로젝트](https://way-trace.github.io/)).
+WVN의 Jonas Frey와 ViPlanner·FDM의 Pascal Roth가 공저자이고, 맨 아래 실행 층은 바로 앞 SRU의 점 목표 내비 정책이다.
+풀려는 문제는 웹 지도가 주는 도보 경로를 도시에서 끝까지 따라가는 것이다. 경로도 GNSS 위치도 기하로 추종할 만큼 정확하지 않다.
+그래서 경로를 한 동작짜리 명령(atomic command)의 열로 바꾼다. "교차로에서 왼쪽으로 돌아라", "오른쪽 벤치까지 걸어가라"처럼 지금 보이는 동작 하나만 말하고, 위치나 거리는 넣지 않는다.
+층은 넷이다. 웹 지도가 경로와 길 안내를 미션마다 한 번 준다. 원격 서버의 기성 VLM(오케스트레이터)이 2초마다 지금 따를 명령을 고른다.
+로봇에 올린 궤적 예측기가 그 명령의 길을 지금 영상 위의 점 열 개로 그린다. 깊이로 3D에 올린 길에서 4.5 m 앞 점(carrot)을 RL 정책이 5 Hz로 따른다.
+GNSS는 경로의 몇 번째 단계인지만 고르고, 기하에는 쓰지 않는다.
+시뮬레이션으로 만든 취리히 구시가의 미션 10개(4.68 km)에서 성공률은 83.3%였고, 비교한 기존 방법 여섯은 20% 이하였다.
+GNSS 오차를 7 m RMS까지 흘려도 63%로 천천히 줄었다. 점 목표 기준선은 25% 아래로 떨어졌고, 횡단보도나 보도를 약 열 배 자주 벗어났다.
+실물은 Unitree B2W로 취리히의 네 미션 2.35 km를 갔다. 도심 세 미션(248–426 m)은 개입 없이 마쳤고, 1.37 km 미션은 운영자가 명령을 두 번 바꿔 줬다.
+
+**travplan에 주는 의미.** ==WayTrace는 "어느 길로 갈지"와 "그 길을 어떻게 지날지"를 말 명령 하나로 갈랐다. travplan은 둘 다 TravMap 위의 기하로 푼다.==
+아래쪽 인터페이스는 같다. travplan의 Planner D는 Guidance 경로 4 m 앞의 점을 소목표로 받고(`planners/guidance.py`의 `lookahead_m`), WayTrace의 RL 정책은 4.5 m 앞 carrot을 받는다.
+다른 것은 그 길의 출처다. WayTrace의 길은 영상의 의미(보도, 횡단보도, 갈림길)에서 나오고, travplan의 길은 경사·턱·거칠기 비용에서 나온다.
+travplan의 지형 시나리오에는 도로와 횡단보도가 없어서, "보도를 벗어나지 않는다"는 규칙은 아직 재지 않는다. WayTrace의 횡단보도·도로 위반율은 실외 코스 지표(TP-0043)에 넣을 후보다.
+
+![WayTrace Fig. 2](https://arxiv.org/html/2611.05129v1/fig_overview.png)
+*그림 — WayTrace (Fig. 2): 실물 Snipes 미션의 한 결정에서 기록한 입력과 출력. (A) 웹 지도가 미션마다 한 번 경로와 길 안내를 주고, GNSS는 다음 단계와 그 거리만 고른다. (B) 원격 서버의 오케스트레이터 VLM이 2초마다 길 안내, 진행 방향을 위로 둔 위성 사진, 지난 15 m의 카메라 영상을 읽고 다음 명령을 답한다. (C) 로봇의 궤적 예측기가 그 명령, 1.8 m 간격의 과거 영상 다섯 장, 지금 영상, 오도메트리로 그린 지나온 길을 받아 목표점과 영상 위 점 열 개의 궤적을 낸다. (D) 스테레오 깊이로 궤적을 3D에 올리고, RL 내비 정책이 그 길의 4.5 m 앞 carrot을 따른다. 세 고리는 비동기로 돌고, 새 명령이나 궤적을 계산하는 동안 로봇은 앞의 길을 계속 간다. 출처: [arXiv:2611.05129](https://arxiv.org/abs/2611.05129)*
+
+<details markdown="1">
+<summary>자세히: WayTrace의 네 층과 학습 데이터, 실험 결과, 한계, travplan에 주는 것</summary>
+
+**오케스트레이터.** 기성 VLM Qwen3.8-Flash-Next(FP8)를 미세 조정 없이 쓴다. H100 네 장의 원격 서버에서 한 결정에 약 1.3 s가 걸린다.
+입력은 목적지, 경로 위치 20 m 안의 길 안내와 거리, 진행 방향을 위로 둔 폭 50 m 위성 사진(경로와 지나온 길을 그림), 지난 15 m의 카메라 영상 최대 다섯 장, 지금 명령이다.
+답은 지금 명령을 유지하거나 새 명령 하나로 바꾸는 것이다. GNSS 위치는 다음 경로 단계와 그 대략의 거리를 고르는 데만 쓴다.
+상용 모델과 바꿔 보면, 치명적 결정의 비율은 Qwen3.8-Flash-Next 5.1%, Gemini 3.8 Flash와 GPT-6 Sol 각 3.2%였다. 상용 모델은 한 번 부르는 데 3–5배 오래 걸렸다.
+
+**궤적 예측기.** RynnBrain-9B에 LoRA(rank 64)를 달아 1.19M 표본으로 한 epoch 학습했다. 두 단계 모델의 학습에 GH200 16장으로 약 700 GPU 시간이 들었다.
+입력은 1.8 m 간격의 과거 영상 다섯 장, 지금 영상, 지나온 길을 ±16 m 위에서 내려다본 448 × 448 지도, 명령이다. 출력은 목표점(명령한 길이 시야를 벗어나거나 가려지는 점)과 영상 좌표의 점 열 개다.
+논문의 두 단계 모델은 목표점을 먼저 글자로 쓰고 궤적을 쓴다. 로봇에서는 이것을 MLP 머리(4096 → 1024 → 20)로 궤적을 한 번에 회귀하는 단일 호출 모델로 바꿨고, 같은 자료에서 뽑은 250k 표본으로 학습했다.
+단일 호출 모델은 Jetson AGX Thor에서 FP8로 요청당 약 1.5 s이고, 사람 라벨 시험 세트(Human-Test)의 NaviTrace 점수 83.2로 두 단계 모델과 같은 수준이다.
+
+**학습 데이터(1,190,594 표본).**
+- 재구성한 보행(288k): Mapillary의 182개 도시 51,907개 영상열에서 갈림길·회전·직진 구간을 고른다. VGGT-Ω로 재구성하고 GNSS로 축척을 맞춘 뒤, 실제로 걸은 앞길을 모든 프레임에 투영한다. VLM이 명령을 쓰고, 다른 VLM이 앞뒤가 맞지 않는 에피소드를 거른다.
+- 의도 조건 궤적(863k): 사람이 그린 궤적으로 단일 영상 교사를 학습한다. VLM이 한 영상에 명령 여럿을 쓰면 교사가 명령마다 궤적을 그리고, 재구성으로 뒤 프레임에 옮긴다. 걷지 않은 갈림길과 랜드마크로 가는 길이 여기서 나온다.
+- 사람 라벨과 NaviTrace(B.6) 약 3,950개를 열 번 반복해 넣는다.
+- 의도 조건 표본을 더할수록 Human-Test 점수가 79.3에서 83.3으로 꾸준히 올랐다(Fig. 8).
+
+**실행 층.** 새 궤적은 1.5–3 s마다 나오고, 그사이 로봇은 움직이고 사람이 길에 들어올 수 있다. 궤적 예측기는 길을 고를 뿐 로봇 폭의 여유는 보지 않아서, 궤적이 기둥이나 세워 둔 자전거 옆을 스칠 수 있다.
+그래서 궤적을 개루프로 따르지 않는다. 점마다 5 × 5 창의 중앙 깊이(0.3–25 m)로 3D에 올린다. 깊이가 없으면 바닥 평면과의 교점을 쓴다.
+점 둘레 15 × 15 화소에 평면을 맞춰, 잔차가 0.12 m를 넘거나 법선이 40° 넘게 기울거나 바닥 높이와 0.4 m(거리 1 m마다 0.03 m 더) 넘게 다르면 버린다.
+오도메트리 좌표에 고정한 길에서 관측된 걸을 수 있는 앞부분만 남기고, 4.5 m 앞 carrot을 SRU 내비 정책(Yang 외, IJRR 2026)의 점 목표로 준다.
+정책은 깊이 영상과 로봇 속도로 장애물을 피하며 5 Hz로 속도를 낸다. 새 궤적은 명령이 바뀌거나, 3 m를 가거나, 궤적의 40%를 지나거나, 5 s가 지나면 요청한다.
+실물에서는 이 RL 정책만 실물 로봇용으로 다시 학습했고, 나머지 모델·프롬프트·변수는 시뮬과 같다. 최고 속도는 1.3 m/s로 막았다.
+
+**시뮬레이션 벤치마크.** 스위스 연방 지리 자료, OpenStreetMap, 거리 영상으로 취리히 구시가 0.91 km²를 Isaac Sim 5.0에 재구성했다(횡단보도 123곳). 로봇은 시뮬 B2W다.
+미션은 10개(152–864 m, 합 4.68 km)이고, 갈림길 회전 14, 갈래 2, 도로 건너기 14를 담는다. 방법마다 미션당 세 번(seed 3) 돌렸다.
+
+**결과 1: 완전한 GNSS에서의 성공률(Table I).**
+
+| 방법 | 길 안내 | 아래 층 | 성공률 |
+|---|---|---|---|
+| CityWalker | GNSS waypoint | 공개 정책 | 20.0% |
+| VAMOS | GNSS waypoint | 공개 정책 | 13.3% |
+| OmniVLA | GNSS waypoint | 공개 정책 | 0.0% |
+| TIC-VLA | 조정한 오라클 명령 | 공개 정책 | 6.7% |
+| Foresight | 조정한 오라클 명령 | 경로 → RL 정책 | 3.3% |
+| VENTURA | 조정한 오라클 명령 | 경로 → RL 정책 | 6.7% |
+| **WayTrace** | 오케스트레이터 VLM | 궤적 → RL 정책 | **83.3%** |
+
+- 점 목표 방법은 주로 보도의 장애물 앞에서 멈추거나 넘어져 실패했다. 가장 흔한 실패 자리는 강둑이었다.
+- 언어 조건 방법들은 WayTrace의 오케스트레이터로는 한 미션도 마치지 못해, 정해진 자리에서 명령을 주는 오라클을 방법마다 조정해 줬다. 그래도 7% 이하였다.
+- WayTrace의 오케스트레이터를 같은 오라클로 바꾸면 83.3%에서 90.0%로 올랐다. 나머지 실패는 궤적 예측기와 실행 층의 몫이다.
+
+**결과 2: GNSS 잡음(Fig. 5, 부록 표).** 같은 아래 층(WayTrace의 들어올림과 RL 정책)에 CityWalker와 VAMOS를 얹어 비교했다. 아래는 완전한 GNSS의 값이다.
+
+| 방법 | 성공률 | 횡단보도 위반 | 도로 위반 |
+|---|---|---|---|
+| CityWalker + RL 정책 | 36.7% | 54.8% | 7.58% |
+| VAMOS + RL 정책 | 63.3% | 31.8% | 1.84% |
+| WayTrace | 83.3% | 2.2% | 0.82% |
+
+- 두 기준선은 거의 멈추거나 넘어지지 않았지만, GNSS waypoint는 횡단보도가 어디인지 알려 주지 않아 횡단보도 밖에서 도로를 건넜다.
+- 2·5·7 m RMS의 흐르는 GNSS 오차를 넣으면 두 기준선은 7 m에서 23.3%와 10.0%로 떨어졌다. 밀린 waypoint를 따라 연석·강둑에서 넘어지거나, 목적지 앞뒤에서 멈췄다.
+- WayTrace는 83.3%에서 63.3%로 줄었고, 모든 잡음 수준에서 횡단보도 위반 6% 미만, 도로 위반 1% 미만이었다.
+
+**결과 3: 개루프 궤적 예측(Table III).** Human-Test(332장에 사람이 그린 궤적 953개)에서 NaviTrace 점수는 WayTrace 83.2, CityWalker 57.0, VAMOS 56.6, Foresight 50.5, VENTURA 45.2, TIC-VLA 22.6이다.
+회전 방향을 맞힌 비율은 WayTrace 97.9%였다. TIC-VLA, Foresight, VENTURA는 회전의 4분의 1에서 3분의 1을 반대쪽으로 골랐다.
+과거 영상의 효과는 폐루프에서 컸다. 명령 하나짜리 에피소드 50개(seed 3)에서 과거 영상이 있으면 94.7%, 지금 영상만 보면 74.7%였다. 차이는 회전을 마친 뒤에도 계속 도는 실패에서 나왔다.
+
+**결과 4: 실물(Table II).** 모두 취리히이고, 경로는 웹 지도에서 받았다.
+
+| 미션 | 구간 | 길이 | 평균 속도 | 명령 수 | 개입 | 자율 비율 |
+|---|---|---|---|---|---|---|
+| Starbucks | 도심, 계단, 횡단보도, 트램 선로, 공사장 | 426 m | 1.12 m/s | 26 | 0 | 100% |
+| Snipes | 도심, 붐비는 거리, 공사장, 횡단보도 | 248 m | 1.01 m/s | 13 | 0 | 100% |
+| Dieci | 도심, 보행교, 트램 건널목, 붐비는 거리 | 312 m | 1.11 m/s | 19 | 0 | 100% |
+| Mendokoro | 시골길, 캠퍼스 도로, 들길, 숲길, 광장, 경사로 | 1,368 m | 1.19 m/s | 21 | 2 | 97.2% |
+
+- Starbucks 미션에서 한 트램 건널목은 운영자가 트램을 확인하려고 로봇을 잠시 세웠다. 명령과 길은 바꾸지 않아 개입으로 세지 않았다.
+- 위치 추정이 경로에서 12.7 m까지 벗어난 채 횡단보도에 다가간 장면에서도, 로봇은 카메라 영상의 문맥으로 얼룩말 무늬 위를 건넜다.
+- Mendokoro의 개입 두 번은 모두 운영자가 명령을 다른 말 명령으로 바꾼 것이다(원격 조종 아님). 회전을 마친 뒤에도 오케스트레이터가 직진 명령으로 돌아오지 않았다.
+
+![WayTrace Fig. 6](https://arxiv.org/html/2611.05129v1/fig_realworld.png)
+*그림 — WayTrace (Fig. 6): 취리히의 실물 미션 셋. 왼쪽은 계획 경로, 실제로 간 길, 오케스트레이터가 새 명령을 낸 자리, 운영자가 명령을 바꾼 자리다. 오른쪽은 미션마다 세 순간의 로봇 카메라 영상, 예측한 궤적(작은 그림), 실행한 명령이다. 출처: [arXiv:2611.05129](https://arxiv.org/abs/2611.05129)*
+
+**한계.** 저자가 밝힌 것:
+- 오케스트레이터가 실패의 큰 몫이다. 회전을 너무 이르거나 늦게 내고, 좁거나 아직 보이지 않는 길에서 다른 갈림길을 고르고, 회전 뒤 직진으로 돌아오지 않는다. 영상보다 글로 받은 다음 동작까지의 거리를 더 믿는 경향이 있는데, 그 거리가 GNSS 오차를 물려받는다.
+- 명령은 그 영상을 찍고 약 3 s 뒤에 효력이 생겨 좁은 입구를 놓칠 수 있다. 궤적 예측기는 약 9 m의 과거와 앞 카메라만 본다.
+- 트램이나 빨간불 같은 안전 반응은 아직 못 한다. 지연이 줄면 1.3 m/s 상한도 올릴 수 있다고 봤다.
+- 시뮬에는 차량과 보행자가 없고, 지표는 보행 규칙 준수만 재고 교통과의 상호작용은 재지 않는다. 실물 미션은 기준선 없는 정성 시연이다.
+- 원격 서버 연결과 웹 지도의 품질에 기댄다. GNSS가 오래 끊기면 다음 동작까지의 거리가 낡는다.
+
+우리가 보기에:
+- 프로젝트 페이지와 arXiv에 코드·모델·데이터 링크가 없다. 궤적 예측기 데모는 "곧 공개"로 적혀 있다(2026-11-04 확인).
+- 실물 표는 미션마다 한 줄이고, 같은 경로를 몇 번 갔는지와 실패한 시도는 적지 않았다.
+- 기준선은 모두 다른 로봇과 자료로 학습된 공개 모델이다. 같은 RL 아래 층을 얹은 비교(결과 2)가 경로 예측끼리의 더 공정한 비교다.
+
+**travplan에 주는 것.**
+- 경로 출처와 실행의 분리. travplan의 Guidance 경로는 belief TravMap 위 Dijkstra라 기하 비용만 본다. 보도·횡단보도 같은 의미는 TravMap 8채널에 없다.
+  ViPlanner(위)가 의미를 비용표로 넣었다면, WayTrace는 의미를 길 자체로 넣었다. 실물 보도로 갈 때 Guidance 위에 둘 수 있는 층이다.
+- 위치 오차에 대한 태도. GNSS로 다음 단계만 고르고 기하는 영상에서 얻으니 7 m RMS에서도 63%를 지켰다.
+  travplan의 자세 오차(TP-0032, `LatencyConfig`)는 지도에 대한 백색 잡음과 random-walk 표류이고, 목적지와 전역 경로가 수 m 어긋나는 경우는 아직 없다. 실외로 가면 이 오차를 따로 넣어 재야 한다.
+- 평가 지표. "목적지에 닿았나"와 따로 "횡단보도·도로로 벗어났나"를 세었고, 점 목표 기준선은 완전한 GNSS에서도 횡단보도의 32–55%에서 벗어났다.
+  성공률만으로는 이 차이가 보이지 않는다. TP-0043의 실외 코스 지표에 보도 이탈 횟수를 넣을 근거다.
+- 비동기 계층과 지연. 오케스트레이터는 2 s, 궤적 예측기는 1.5–3 s마다 답하고, 아래 RL 정책은 5 Hz로 앞 길을 계속 따른다. travplan의 느린 Planner와 빠른 Controller의 나눔과 같다.
+  명령은 약 3 s 늦게 효력이 생기므로, 지연을 아는 rollout(TP-0150)처럼 실행 층이 그 지연을 메워야 한다.
 
 </details>
 
@@ -5334,8 +5457,9 @@ Amazon은 이 인수를 연구 투자로 설명했고, 배송 협력사와 현�
 | Lorenz Wellhausen | ArtPlanner 1저자, 험지 blind 보행·도시 내비·elevation_mapping_cupy 공저 | Swiss-Mile 공동 창업 |
 | Nikita Rudin | legged_gym(CoRL 2021)과 Rudin 2022(IROS) 1저자, ANYmal Parkour 공동 1저자(Hoeller와), Multi-AMP 공저 | NVIDIA 연구원(Isaac Gym 논문 공저)을 거쳐 2024-12 취리히에서 Flexion 공동 창업(CEO) |
 | David Hoeller | ANYmal Parkour 공동 1저자(Rudin과), legged_gym·SRU 공저 | Flexion 공동 창업(CTO) |
-| Jonas Frey | WVN(RSS 2023) 1저자, FDM 공저 | Stanford(Marco Pavone)와 UC Berkeley(Jitendra Malik)의 박사후연구원(본인 홈페이지, 2026-10-07) |
-| Pascal Roth | ViPlanner(ICRA 2024)와 FDM(RSS 2025) 1저자 | FDM 프로젝트 페이지 소속은 ETH Zürich와 NVIDIA |
+| Jonas Frey | WVN(RSS 2023) 1저자, FDM·WayTrace 공저 | Stanford(Marco Pavone)와 UC Berkeley(Jitendra Malik)의 박사후연구원(본인 홈페이지, 2026-10-07) |
+| Pascal Roth | ViPlanner(ICRA 2024)와 FDM(RSS 2025) 1저자, WayTrace 공저 | FDM 프로젝트 페이지 소속은 ETH Zürich와 NVIDIA. WayTrace(2026-11)에도 RSL과 NVIDIA 취리히를 함께 적었다 |
+| Manthan Patel | WayTrace(arXiv 2026-11) 1저자, 교신 저자 | 논문 소속은 RSL |
 | Fan Yang | iPlanner(RSS 2023)와 SRU(IJRR) 1저자, Path-conditioned RL 공저 | 확인하지 못했다 |
 | Fabian Jenelten | DTC(Science Robotics 2024) 1저자, elevation_mapping_cupy 공저 | 2026 UMV 설계 논문(B.16.4)의 소속 표기는 RAI Institute 취리히 |
 | Marko Bjelonic | 바퀴 ANYmal 다섯 편(2018–2022) 1저자, 박사 논문(2021) | Swiss-Mile과 RIVR 공동 창업자, CEO. 2026-03 Amazon 인수 |
