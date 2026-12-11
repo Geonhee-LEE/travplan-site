@@ -205,16 +205,16 @@ footer { max-width: 1000px; margin: 0 auto; padding: 0 16px 40px; color: var(--m
   nav.subtabs button { min-height: 32px; }
 }
 </style>
-<header data-generated="2026-12-11 16:31 KST">
+<header data-generated="2026-12-11 16:33 KST">
   <h1>travplan 대시보드</h1>
-  <div class="meta" data-site-meta><a href="index.html">← travplan 홈</a> · 갱신 2026-12-11 16:31 KST</div>
+  <div class="meta" data-site-meta><a href="index.html">← travplan 홈</a> · 갱신 2026-12-11 16:33 KST</div>
 </header>
 <nav class="tabs" role="tablist" aria-label="대시보드 탭"><button role="tab" id="tabbtn-state" aria-controls="tab-state" aria-selected="true" tabindex="0" data-tab="state" class="active">진행 현황</button><button role="tab" id="tabbtn-todo" aria-controls="tab-todo" aria-selected="false" tabindex="-1" data-tab="todo">TODO</button><button role="tab" id="tabbtn-prd" aria-controls="tab-prd" aria-selected="false" tabindex="-1" data-tab="prd">PRD</button><button role="tab" id="tabbtn-arch" aria-controls="tab-arch" aria-selected="false" tabindex="-1" data-tab="arch">아키텍처 · 기능 설명</button><button role="tab" id="tabbtn-research" aria-controls="tab-research" aria-selected="false" tabindex="-1" data-tab="research">리서치</button><button role="tab" id="tabbtn-design" aria-controls="tab-design" aria-selected="false" tabindex="-1" data-tab="design">설계 · PoC</button><button role="tab" id="tabbtn-sim" aria-controls="tab-sim" aria-selected="false" tabindex="-1" data-tab="sim">시뮬레이션 ▶</button></nav>
 <main>
   <section class="tab active" id="tab-state" role="tabpanel" aria-labelledby="tabbtn-state">
     <div class="kpis">
-<div class="kpi"><div class="kpi-label">TODO 완료</div><div class="kpi-val">20/69</div><div class="progress-bar"><div class="progress-fill" style="width:29%"></div></div></div>
-<div class="kpi"><div class="kpi-label">진행 중·오늘</div><div class="kpi-val">1</div></div>
+<div class="kpi"><div class="kpi-label">TODO 완료</div><div class="kpi-val">20/68</div><div class="progress-bar"><div class="progress-fill" style="width:29%"></div></div></div>
+<div class="kpi"><div class="kpi-label">진행 중·오늘</div><div class="kpi-val">0</div></div>
 <div class="kpi"><div class="kpi-label">사용자 실행 대기</div><div class="kpi-val">5</div></div>
 <div class="kpi"><div class="kpi-label">열린 PR</div><div class="kpi-val">2</div></div>
 <div class="kpi"><div class="kpi-label">최근 7일 merge</div><div class="kpi-val">22</div></div>
@@ -744,7 +744,7 @@ cost가 <code>max_slope_rad</code> 0.26에서 포화해 구조적으로 지배�
 <td>Joint Planner가 혼자서도 보행자를 피하게 한다(tracker 조합 충돌 20/40)</td>
 </tr>
 <tr>
-<td><a class="tp tp-doing" href="#todo" data-tp="TP-0052" title="진행 중 · TP-0049 후속: Joint Planner 계획 시간 180 ms -&gt; 20 ms 이하 (토큰 360 x 샘플 8 x 4 step; 보행자 토큰 요약·샘플 수·GPU 추론) · PR #317(merge됨)">▶ TP-0052</a></td>
+<td><a class="tp tp-done" href="#todo" data-tp="TP-0052" title="완료 · 기록에서 복원 · PR #317(merge됨)">✓ TP-0052</a></td>
 <td>Joint Planner 계획 시간을 180 ms에서 20 ms 이하로 줄인다</td>
 </tr>
 <tr>
@@ -1615,7 +1615,7 @@ LiDAR 링 사이가 비어 로봇 주변 3 m 안의 10–12%가 미관측으로 
 </tr>
 <tr>
 <td><code>p2/tp0052-joint-plan-time</code></td>
-<td><a class="tp tp-doing" href="#todo" data-tp="TP-0052" title="진행 중 · TP-0049 후속: Joint Planner 계획 시간 180 ms -&gt; 20 ms 이하 (토큰 360 x 샘플 8 x 4 step; 보행자 토큰 요약·샘플 수·GPU 추론) · PR #317(merge됨)">▶ TP-0052</a></td>
+<td><a class="tp tp-done" href="#todo" data-tp="TP-0052" title="완료 · 기록에서 복원 · PR #317(merge됨)">✓ TP-0052</a></td>
 <td>#317</td>
 <td>draft. GPU 8–9 ms, tracker 팔 치명 증가로 채택은 사용자 결정</td>
 </tr>
@@ -1632,7 +1632,7 @@ LiDAR 링 사이가 비어 로봇 주변 3 m 안의 10–12%가 미관측으로 
 <td>#319 위에 쌓음. 미리 정한 확인 끝: 0 : 1, 재현 안 됨. 검토 대기</td>
 </tr>
 </tbody>
-</table><h3>열린 PR</h3><ul class='prs'><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #321</span> [auto] slope_crossfall 보행자 근접 통과는 새 seed에서 재현되지 않는다 (TP-0180) <a class="tp tp-done" href="#todo" data-tp="TP-0180" title="완료 · TP-0079 후속: slope_crossfall 보행자 근접 통과 확인 — DAgger 뒤 0.2 m 미만이 3 → 7건(A만 6 : B만 2, 잡음 바닥 2.0·3.3, ... · 이슈 #320(열림) · PR #321(열림)">✓ TP-0180</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #319</span> [auto] DAgger 뒤 보행자 최소 여유 감소는 잡음 바닥 안이다 (TP-0079) <a class="tp tp-done" href="#todo" data-tp="TP-0079" title="완료 · 기록에서 복원 · 이슈 #318(열림) · PR #319(열림)">✓ TP-0079</a> </li></ul><h3>최근 merge된 PR</h3><ul class='prs'><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #317</span> perf(joint_planner): --plan-device cuda로 계획 시간을 9–10 ms로 줄인다 (TP-0052) <a class="tp tp-doing" href="#todo" data-tp="TP-0052" title="진행 중 · TP-0049 후속: Joint Planner 계획 시간 180 ms -&gt; 20 ms 이하 (토큰 360 x 샘플 8 x 4 step; 보행자 토큰 요약·샘플 수·GPU 추론) · PR #317(merge됨)">▶ TP-0052</a> <span class="date">2026-12-11</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #316</span> feat(benchmark): joint_planner sample_steps 4·8·16 짝 비교 (TP-0174) <a class="tp tp-done" href="#todo" data-tp="TP-0174" title="완료 · TP-0157 후속: 조인트 플래너 sample_steps 4 → 8·16 — n=4는 n=64 크기의 80 %에서 멈춘다. 보행자 장면 충돌·최소 여유와 계획 시간(지금 1... · PR #316(merge됨)">✓ TP-0174</a> <span class="date">2026-12-11</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #315</span> test: CPU sqrt가 이미 정확하면 TP-0153 전제 검사를 건너뛴다 <a class="tp tp-done" href="#todo" data-tp="TP-0153" title="완료 · 기록에서 복원 · 이슈 #180(닫힘) · PR #182(merge됨) · PR #315(merge됨)">✓ TP-0153</a> <span class="date">2026-12-10</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #314</span> 리서치: 대기열 검토에서 미룬 선택 제안 여섯 가지 반영  <span class="date">2026-12-10</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #309</span> 리서치 월간 2026-11: EGT, BEV-Diffusion, PlanNudge, WayTrace, ROAM, DR2-MPPI, 예측 오차로 조인 MPC, Planner·Controller 짝 대조, Failure-Boundary Profiles, 단일 보드 깊이  <span class="date">2026-12-10</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #307</span> TP-0037 사건 기반 보행자 다섯 종: 정면·가로막기에서 부딪히고, 등급화 벌점은 충돌을 줄이지만 지형 치명이 는다 <a class="tp tp-done" href="#todo" data-tp="TP-0037" title="완료 · 기록에서 복원 · 이슈 #304(닫힘) · PR #307(merge됨)">✓ TP-0037</a> <span class="date">2026-12-10</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #306</span> TP-0081 L0 충실도 옵션을 하나씩 켠 표: 바퀴 지연이 가장 크고, plant 전체에서는 MPPI가 절반 속도로 묶여 가려진다 <a class="tp tp-done" href="#todo" data-tp="TP-0081" title="완료 · 기록에서 복원 · 이슈 #303(닫힘) · PR #306(merge됨)">✓ TP-0081</a> <span class="date">2026-12-10</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #305</span> TP-0171 plant에서는 지연을 예측해도 치명이 줄지 않는다(mppi_plant_lag_delay, 기본값 아님) <a class="tp tp-done" href="#todo" data-tp="TP-0171" title="완료 · TP-0170 후속: mppi_delay를 plant(--plant)와 함께 — 지연 예측을 LagSlipSwerveModel의 지연된 twist로 넘기고(지금은 마지막 명령... · 이슈 #302(닫힘) · PR #305(merge됨)">✓ TP-0171</a> <span class="date">2026-12-10</span></li></ul><p class="note">GitHub 인덱스 갱신: 2026-12-11 16:31 KST · <code>python3 automation/gh_index.py</code></p></div>
+</table><h3>열린 PR</h3><ul class='prs'><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #321</span> [auto] slope_crossfall 보행자 근접 통과는 새 seed에서 재현되지 않는다 (TP-0180) <a class="tp tp-done" href="#todo" data-tp="TP-0180" title="완료 · TP-0079 후속: slope_crossfall 보행자 근접 통과 확인 — DAgger 뒤 0.2 m 미만이 3 → 7건(A만 6 : B만 2, 잡음 바닥 2.0·3.3, ... · 이슈 #320(열림) · PR #321(열림)">✓ TP-0180</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #319</span> [auto] DAgger 뒤 보행자 최소 여유 감소는 잡음 바닥 안이다 (TP-0079) <a class="tp tp-done" href="#todo" data-tp="TP-0079" title="완료 · 기록에서 복원 · 이슈 #318(열림) · PR #319(열림)">✓ TP-0079</a> </li></ul><h3>최근 merge된 PR</h3><ul class='prs'><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #317</span> perf(joint_planner): --plan-device cuda로 계획 시간을 9–10 ms로 줄인다 (TP-0052) <a class="tp tp-done" href="#todo" data-tp="TP-0052" title="완료 · 기록에서 복원 · PR #317(merge됨)">✓ TP-0052</a> <span class="date">2026-12-11</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #316</span> feat(benchmark): joint_planner sample_steps 4·8·16 짝 비교 (TP-0174) <a class="tp tp-done" href="#todo" data-tp="TP-0174" title="완료 · TP-0157 후속: 조인트 플래너 sample_steps 4 → 8·16 — n=4는 n=64 크기의 80 %에서 멈춘다. 보행자 장면 충돌·최소 여유와 계획 시간(지금 1... · PR #316(merge됨)">✓ TP-0174</a> <span class="date">2026-12-11</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #315</span> test: CPU sqrt가 이미 정확하면 TP-0153 전제 검사를 건너뛴다 <a class="tp tp-done" href="#todo" data-tp="TP-0153" title="완료 · 기록에서 복원 · 이슈 #180(닫힘) · PR #182(merge됨) · PR #315(merge됨)">✓ TP-0153</a> <span class="date">2026-12-10</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #314</span> 리서치: 대기열 검토에서 미룬 선택 제안 여섯 가지 반영  <span class="date">2026-12-10</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #309</span> 리서치 월간 2026-11: EGT, BEV-Diffusion, PlanNudge, WayTrace, ROAM, DR2-MPPI, 예측 오차로 조인 MPC, Planner·Controller 짝 대조, Failure-Boundary Profiles, 단일 보드 깊이  <span class="date">2026-12-10</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #307</span> TP-0037 사건 기반 보행자 다섯 종: 정면·가로막기에서 부딪히고, 등급화 벌점은 충돌을 줄이지만 지형 치명이 는다 <a class="tp tp-done" href="#todo" data-tp="TP-0037" title="완료 · 기록에서 복원 · 이슈 #304(닫힘) · PR #307(merge됨)">✓ TP-0037</a> <span class="date">2026-12-10</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #306</span> TP-0081 L0 충실도 옵션을 하나씩 켠 표: 바퀴 지연이 가장 크고, plant 전체에서는 MPPI가 절반 속도로 묶여 가려진다 <a class="tp tp-done" href="#todo" data-tp="TP-0081" title="완료 · 기록에서 복원 · 이슈 #303(닫힘) · PR #306(merge됨)">✓ TP-0081</a> <span class="date">2026-12-10</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #305</span> TP-0171 plant에서는 지연을 예측해도 치명이 줄지 않는다(mppi_plant_lag_delay, 기본값 아님) <a class="tp tp-done" href="#todo" data-tp="TP-0171" title="완료 · TP-0170 후속: mppi_delay를 plant(--plant)와 함께 — 지연 예측을 LagSlipSwerveModel의 지연된 twist로 넘기고(지금은 마지막 명령... · 이슈 #302(닫힘) · PR #305(merge됨)">✓ TP-0171</a> <span class="date">2026-12-10</span></li></ul><p class="note">GitHub 인덱스 갱신: 2026-12-11 16:33 KST · <code>python3 automation/gh_index.py</code></p></div>
 <div class="card md"><h2>작업 환경</h2><details><summary>체크포인트, 가상환경, 그림·인덱스 재생성</summary><ul>
 <li><strong>브랜치.</strong> 두 PC 모두 main에서 이어간다.</li>
 <li><strong>체크포인트.</strong> <code>checkpoints/</code>는 git에 없다. 릴리스에서 받는다.
@@ -1652,14 +1652,12 @@ LiDAR 링 사이가 비어 로봇 주변 3 m 안의 10–12%가 미관측으로 
   </section>
   <section class="tab" id="tab-todo" role="tabpanel" aria-labelledby="tabbtn-todo">
     <div class="card"><div class="progress-wrap">
-  <div class="progress-label">전체 진행률: <strong>20/69</strong> (29%)</div>
+  <div class="progress-label">전체 진행률: <strong>20/68</strong> (29%)</div>
   <div class="progress-bar"><div class="progress-fill" style="width:29%"></div></div>
 </div>
 <p class="note">● 이슈, ⇄ PR(보라 merge됨, 초록 열림, 회색 닫힘). 그림이 붙은 항목은 결과 그림을 함께 보여 준다. 제목 안의 TP 번호는 상태 칩이다.</p>
-<h3 class="status-h status-doing">진행 중 <span class="count">1</span></h3>
-<ul class="todo-list">
-<li class="todo-item" id="todo-TP-0052"><label><input type="checkbox" disabled > <span class="id">TP-0052</span> <span class="badge prio">P2</span> <span class="badge phase">P2</span> <span class="badge owner owner-claude">claude</span> <a class="tp tp-done" href="#todo" data-tp="TP-0049" title="완료 · 기록에서 복원 · 이슈 #17(닫힘) · PR #18(merge됨)">✓ TP-0049</a> 후속: Joint Planner 계획 시간 180 ms -&gt; 20 ms 이하 (토큰 360 x 샘플 8 x 4 step; 보행자 토큰 요약·샘플 수·GPU 추론) · <code class="branch">p2/tp0052-joint-plan-time</code> <span class=gh-row><span class="private-ref gh gh-merged gh-pr" title="PR #317 · merge됨 · perf(joint_planner): --plan-device cuda로 계획 시간을 9–10 ms로 줄인다 (TP-0052)">⇄ #317</span></span></label></li>
-</ul>
+<h3 class="status-h status-doing">진행 중 <span class="count">0</span></h3>
+<p class="empty">없음</p>
 <h3 class="status-h status-today">오늘 <span class="count">0</span></h3>
 <p class="empty">없음</p>
 <h3 class="status-h status-blocked">막힘 <span class="count">5</span></h3>
