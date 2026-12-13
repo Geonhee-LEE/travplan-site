@@ -2807,6 +2807,33 @@ SHARE 0.5의 충돌 다섯 중 넷은 사라지지만, 다른 두 에피소드�
 - **판정.** 평가 시나리오를 더한 작업이라 사건 자체는 Controller 게이트의 대상이 아니다. 정면·가로막기 사건은 두 스택 모두 잡음을 넘는 충돌을 만들어, 보행자 회피를 가르는 시험으로 쓸 수 있다(R-F-009 2층).
   등급화 벌점은 충돌을 68건에서 9건으로 줄이지만 치명이 0에서 14건으로 늘어, 안전 규칙상 기본값으로 채택하지 않는다. 보행자 충돌과 지형 치명을 어떻게 맞바꿀지는 plant의 `mppi_plant_lag_pg` 결정(A.13.25)과 함께 사용자가 정한다.
 
+### A.13.33 TP-0058 — TravNet을 GPU에서 돌리면 한 번에 17 ms가 0.8 ms가 된다(선택)
+
+**한 줄로.** ==잔차 TravNet을 GPU에서 돌리면 지도 전체(161 × 321칸)를 한 번 추론하는 시간이 CPU 17 ms에서 0.8 ms로 준다.==
+선택 항목(`--trav-device cuda`)이고 기본값은 CPU 그대로다. GPU 결과는 CPU와 1e-6 안에서 같지만 비트 단위로 같지는 않아, `--device cuda`(A.13.20)와 따로 둔다.
+
+- **왜.** `--trav-ckpt`를 켜면 벤치마크가 매 스텝 지도 전체를 TravNet으로 다시 추론한다.
+  `guidance+mppi`, random_mix·bumps_potholes seed 0, `--threads 2`의 실행 시간이 12.8 s에서 16.8 s로 늘었다. 늘어난 4 s는 대부분 TravNet 추론이다.
+- **바꾼 것.**
+  - `run_benchmark.py --trav-device {cpu,cuda}`(기본 cpu)가 TravNet을 올릴 장치를 고른다. CUDA나 `--trav-ckpt`가 없으면 오류로 멈춘다.
+  - `ResidualTraversability`가 결과를 부른 쪽의 장치로 돌려준다(전에는 늘 CPU). 기하 추정기와 같은 약속이다.
+  - GPU에서는 TF32를 끄고 추론한다. 켜 두면 σ가 CPU와 약 1e-3 달라지고, 끄면 1e-6 안이다(실제 체크포인트, 무작위 지형).
+- **속도.** 같은 두 에피소드의 실행 시간이다(한 번씩 차례로 잼).
+
+| 설정 | 실행 시간 |
+|---|---|
+| TravNet 없음 | 12.8 s |
+| TravNet, CPU | 16.8 s |
+| TravNet, `--trav-device cuda` | 13.2 s |
+| TravNet, `--device cuda --trav-device cuda` | 5.2 s |
+
+- **1층 스모크.** `guidance+mppi --trav-ckpt`, 정적 레벨 0, seed 0–2다.
+  - 기본(CPU)은 12 에피소드가 main과 성공·도달 시각·최대 pitch·GT cost까지 모두 같다.
+  - `--trav-device cuda`는 12/12, 최대 pitch 7.6°, GT cost 평균 0.018로 기준을 지킨다. 그러나 12 에피소드 모두 도달 시각이나 pitch가 CPU와 조금씩 다르다.
+    1e-6 아래의 지도 차이만으로 궤적이 갈린다. 그래서 CPU 실행과 짝 비교할 때는 이 옵션을 쓰지 않는다.
+- **테스트.** `tests/test_self_supervised.py`는 GPU 지도가 CPU 지도와 1e-6 안인지, 결과가 부른 쪽 장치에 있는지 본다. TF32를 켜면 이 검사가 실패한다.
+- **남은 것.** 로봇 주변 창만 다시 추론하는 CPU 쪽 줄이기와 Orin의 TensorRT는 하지 않았다. 지금 TravNet은 선택 항목이라 벤치마크 시간에만 듣는다.
+
 <!-- tab: Traversability -->
 
 ### A.10 Traversability 추정: 사람 라벨 없이, 불확실성과 함께

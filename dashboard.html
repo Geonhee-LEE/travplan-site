@@ -205,9 +205,9 @@ footer { max-width: 1000px; margin: 0 auto; padding: 0 16px 40px; color: var(--m
   nav.subtabs button { min-height: 32px; }
 }
 </style>
-<header data-generated="2026-12-11 20:12 KST">
+<header data-generated="2026-12-14 08:40 KST">
   <h1>travplan 대시보드</h1>
-  <div class="meta" data-site-meta><a href="index.html">← travplan 홈</a> · 갱신 2026-12-11 20:12 KST</div>
+  <div class="meta" data-site-meta><a href="index.html">← travplan 홈</a> · 갱신 2026-12-14 08:40 KST</div>
 </header>
 <nav class="tabs" role="tablist" aria-label="대시보드 탭"><button role="tab" id="tabbtn-state" aria-controls="tab-state" aria-selected="true" tabindex="0" data-tab="state" class="active">진행 현황</button><button role="tab" id="tabbtn-todo" aria-controls="tab-todo" aria-selected="false" tabindex="-1" data-tab="todo">TODO</button><button role="tab" id="tabbtn-prd" aria-controls="tab-prd" aria-selected="false" tabindex="-1" data-tab="prd">PRD</button><button role="tab" id="tabbtn-arch" aria-controls="tab-arch" aria-selected="false" tabindex="-1" data-tab="arch">아키텍처 · 기능 설명</button><button role="tab" id="tabbtn-research" aria-controls="tab-research" aria-selected="false" tabindex="-1" data-tab="research">리서치</button><button role="tab" id="tabbtn-design" aria-controls="tab-design" aria-selected="false" tabindex="-1" data-tab="design">설계 · PoC</button><button role="tab" id="tabbtn-sim" aria-controls="tab-sim" aria-selected="false" tabindex="-1" data-tab="sim">시뮬레이션 ▶</button></nav>
 <main>
@@ -216,8 +216,8 @@ footer { max-width: 1000px; margin: 0 auto; padding: 0 16px 40px; color: var(--m
 <div class="kpi"><div class="kpi-label">TODO 완료</div><div class="kpi-val">20/68</div><div class="progress-bar"><div class="progress-fill" style="width:29%"></div></div></div>
 <div class="kpi"><div class="kpi-label">진행 중·오늘</div><div class="kpi-val">1</div></div>
 <div class="kpi"><div class="kpi-label">사용자 실행 대기</div><div class="kpi-val">5</div></div>
-<div class="kpi"><div class="kpi-label">열린 PR</div><div class="kpi-val">4</div></div>
-<div class="kpi"><div class="kpi-label">최근 7일 merge</div><div class="kpi-val">22</div></div>
+<div class="kpi"><div class="kpi-label">열린 PR</div><div class="kpi-val">3</div></div>
+<div class="kpi"><div class="kpi-label">최근 7일 merge</div><div class="kpi-val">23</div></div>
 </div>
 <div class="card md"><h2>현재 병목</h2><p><mark>스워브 plant에서 치명은 거의 사라졌지만(4/360), 레벨 3의 3분의 1이 시간 초과로 끝난다. 특히 레벨 3 경사로는 거의 지나가지 못한다.</mark></p>
 <ul>
@@ -1612,7 +1612,7 @@ LiDAR 링 사이가 비어 로봇 주변 3 m 안의 10–12%가 미관측으로 
 <tbody>
 <tr>
 <td><code>p2/tp0058-travnet-speed</code></td>
-<td><a class="tp tp-doing" href="#todo" data-tp="TP-0058" title="진행 중 · TP-0022 후속: TravNet 추론 속도 — 매 스텝 전체 지도(161x321)를 CPU로 추론, 로봇 주변 창만 갱신하거나 GPU·TensorRT로 · PR #322(열림)">▶ TP-0058</a></td>
+<td><a class="tp tp-doing" href="#todo" data-tp="TP-0058" title="진행 중 · TP-0022 후속: TravNet 추론 속도 — 매 스텝 전체 지도(161x321)를 CPU로 추론, 로봇 주변 창만 갱신하거나 GPU·TensorRT로 · PR #322(merge됨)">▶ TP-0058</a></td>
 <td>#322</td>
 <td><code>--trav-device cuda</code> 선택 항목, 지도 전체 17 → 0.8 ms. 검토 대기</td>
 </tr>
@@ -1635,7 +1635,7 @@ LiDAR 링 사이가 비어 로봇 주변 3 m 안의 10–12%가 미관측으로 
 <td>1층 세 스택 12/12, 보행자·plant 잡음 바닥 안. 코드 변경 없음(문서·결과). 검토 대기</td>
 </tr>
 </tbody>
-</table><h3>열린 PR</h3><ul class='prs'><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #324</span> [auto] Planner D 시간 참조로 NMPC·확률 제약 MPPI를 평가한다 — 1층 세 스택 12/12 (TP-0121) <a class="tp tp-done" href="#todo" data-tp="TP-0121" title="완료 · 기록에서 복원 · 이슈 #323(열림) · PR #324(열림)">✓ TP-0121</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #322</span> perf(representation): --trav-device cuda로 TravNet 추론을 GPU에서 한다 (TP-0058) <a class="tp tp-doing" href="#todo" data-tp="TP-0058" title="진행 중 · TP-0022 후속: TravNet 추론 속도 — 매 스텝 전체 지도(161x321)를 CPU로 추론, 로봇 주변 창만 갱신하거나 GPU·TensorRT로 · PR #322(열림)">▶ TP-0058</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #321</span> [auto] slope_crossfall 보행자 근접 통과는 새 seed에서 재현되지 않는다 (TP-0180) <a class="tp tp-done" href="#todo" data-tp="TP-0180" title="완료 · TP-0079 후속: slope_crossfall 보행자 근접 통과 확인 — DAgger 뒤 0.2 m 미만이 3 → 7건(A만 6 : B만 2, 잡음 바닥 2.0·3.3, ... · 이슈 #320(열림) · PR #321(열림)">✓ TP-0180</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #319</span> [auto] DAgger 뒤 보행자 최소 여유 감소는 잡음 바닥 안이다 (TP-0079) <a class="tp tp-done" href="#todo" data-tp="TP-0079" title="완료 · 기록에서 복원 · 이슈 #318(열림) · PR #319(열림)">✓ TP-0079</a> </li></ul><h3>최근 merge된 PR</h3><ul class='prs'><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #317</span> perf(joint_planner): --plan-device cuda로 계획 시간을 9–10 ms로 줄인다 (TP-0052) <a class="tp tp-done" href="#todo" data-tp="TP-0052" title="완료 · 기록에서 복원 · PR #317(merge됨)">✓ TP-0052</a> <span class="date">2026-12-11</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #316</span> feat(benchmark): joint_planner sample_steps 4·8·16 짝 비교 (TP-0174) <a class="tp tp-done" href="#todo" data-tp="TP-0174" title="완료 · TP-0157 후속: 조인트 플래너 sample_steps 4 → 8·16 — n=4는 n=64 크기의 80 %에서 멈춘다. 보행자 장면 충돌·최소 여유와 계획 시간(지금 1... · PR #316(merge됨)">✓ TP-0174</a> <span class="date">2026-12-11</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #315</span> test: CPU sqrt가 이미 정확하면 TP-0153 전제 검사를 건너뛴다 <a class="tp tp-done" href="#todo" data-tp="TP-0153" title="완료 · 기록에서 복원 · 이슈 #180(닫힘) · PR #182(merge됨) · PR #315(merge됨)">✓ TP-0153</a> <span class="date">2026-12-10</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #314</span> 리서치: 대기열 검토에서 미룬 선택 제안 여섯 가지 반영  <span class="date">2026-12-10</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #309</span> 리서치 월간 2026-11: EGT, BEV-Diffusion, PlanNudge, WayTrace, ROAM, DR2-MPPI, 예측 오차로 조인 MPC, Planner·Controller 짝 대조, Failure-Boundary Profiles, 단일 보드 깊이  <span class="date">2026-12-10</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #307</span> TP-0037 사건 기반 보행자 다섯 종: 정면·가로막기에서 부딪히고, 등급화 벌점은 충돌을 줄이지만 지형 치명이 는다 <a class="tp tp-done" href="#todo" data-tp="TP-0037" title="완료 · 기록에서 복원 · 이슈 #304(닫힘) · PR #307(merge됨)">✓ TP-0037</a> <span class="date">2026-12-10</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #306</span> TP-0081 L0 충실도 옵션을 하나씩 켠 표: 바퀴 지연이 가장 크고, plant 전체에서는 MPPI가 절반 속도로 묶여 가려진다 <a class="tp tp-done" href="#todo" data-tp="TP-0081" title="완료 · 기록에서 복원 · 이슈 #303(닫힘) · PR #306(merge됨)">✓ TP-0081</a> <span class="date">2026-12-10</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #305</span> TP-0171 plant에서는 지연을 예측해도 치명이 줄지 않는다(mppi_plant_lag_delay, 기본값 아님) <a class="tp tp-done" href="#todo" data-tp="TP-0171" title="완료 · TP-0170 후속: mppi_delay를 plant(--plant)와 함께 — 지연 예측을 LagSlipSwerveModel의 지연된 twist로 넘기고(지금은 마지막 명령... · 이슈 #302(닫힘) · PR #305(merge됨)">✓ TP-0171</a> <span class="date">2026-12-10</span></li></ul><p class="note">GitHub 인덱스 갱신: 2026-12-11 20:12 KST · <code>python3 automation/gh_index.py</code></p></div>
+</table><h3>열린 PR</h3><ul class='prs'><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #324</span> [auto] Planner D 시간 참조로 NMPC·확률 제약 MPPI를 평가한다 — 1층 세 스택 12/12 (TP-0121) <a class="tp tp-done" href="#todo" data-tp="TP-0121" title="완료 · 기록에서 복원 · 이슈 #323(열림) · PR #324(열림)">✓ TP-0121</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #321</span> [auto] slope_crossfall 보행자 근접 통과는 새 seed에서 재현되지 않는다 (TP-0180) <a class="tp tp-done" href="#todo" data-tp="TP-0180" title="완료 · TP-0079 후속: slope_crossfall 보행자 근접 통과 확인 — DAgger 뒤 0.2 m 미만이 3 → 7건(A만 6 : B만 2, 잡음 바닥 2.0·3.3, ... · 이슈 #320(열림) · PR #321(열림)">✓ TP-0180</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #319</span> [auto] DAgger 뒤 보행자 최소 여유 감소는 잡음 바닥 안이다 (TP-0079) <a class="tp tp-done" href="#todo" data-tp="TP-0079" title="완료 · 기록에서 복원 · 이슈 #318(열림) · PR #319(열림)">✓ TP-0079</a> </li></ul><h3>최근 merge된 PR</h3><ul class='prs'><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #322</span> perf(representation): --trav-device cuda로 TravNet 추론을 GPU에서 한다 (TP-0058) <a class="tp tp-doing" href="#todo" data-tp="TP-0058" title="진행 중 · TP-0022 후속: TravNet 추론 속도 — 매 스텝 전체 지도(161x321)를 CPU로 추론, 로봇 주변 창만 갱신하거나 GPU·TensorRT로 · PR #322(merge됨)">▶ TP-0058</a> <span class="date">2026-12-13</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #317</span> perf(joint_planner): --plan-device cuda로 계획 시간을 9–10 ms로 줄인다 (TP-0052) <a class="tp tp-done" href="#todo" data-tp="TP-0052" title="완료 · 기록에서 복원 · PR #317(merge됨)">✓ TP-0052</a> <span class="date">2026-12-11</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #316</span> feat(benchmark): joint_planner sample_steps 4·8·16 짝 비교 (TP-0174) <a class="tp tp-done" href="#todo" data-tp="TP-0174" title="완료 · TP-0157 후속: 조인트 플래너 sample_steps 4 → 8·16 — n=4는 n=64 크기의 80 %에서 멈춘다. 보행자 장면 충돌·최소 여유와 계획 시간(지금 1... · PR #316(merge됨)">✓ TP-0174</a> <span class="date">2026-12-11</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #315</span> test: CPU sqrt가 이미 정확하면 TP-0153 전제 검사를 건너뛴다 <a class="tp tp-done" href="#todo" data-tp="TP-0153" title="완료 · 기록에서 복원 · 이슈 #180(닫힘) · PR #182(merge됨) · PR #315(merge됨)">✓ TP-0153</a> <span class="date">2026-12-10</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #314</span> 리서치: 대기열 검토에서 미룬 선택 제안 여섯 가지 반영  <span class="date">2026-12-10</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #309</span> 리서치 월간 2026-11: EGT, BEV-Diffusion, PlanNudge, WayTrace, ROAM, DR2-MPPI, 예측 오차로 조인 MPC, Planner·Controller 짝 대조, Failure-Boundary Profiles, 단일 보드 깊이  <span class="date">2026-12-10</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #307</span> TP-0037 사건 기반 보행자 다섯 종: 정면·가로막기에서 부딪히고, 등급화 벌점은 충돌을 줄이지만 지형 치명이 는다 <a class="tp tp-done" href="#todo" data-tp="TP-0037" title="완료 · 기록에서 복원 · 이슈 #304(닫힘) · PR #307(merge됨)">✓ TP-0037</a> <span class="date">2026-12-10</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #306</span> TP-0081 L0 충실도 옵션을 하나씩 켠 표: 바퀴 지연이 가장 크고, plant 전체에서는 MPPI가 절반 속도로 묶여 가려진다 <a class="tp tp-done" href="#todo" data-tp="TP-0081" title="완료 · 기록에서 복원 · 이슈 #303(닫힘) · PR #306(merge됨)">✓ TP-0081</a> <span class="date">2026-12-10</span></li></ul><p class="note">GitHub 인덱스 갱신: 2026-12-14 08:40 KST · <code>python3 automation/gh_index.py</code></p></div>
 <div class="card md"><h2>작업 환경</h2><details><summary>체크포인트, 가상환경, 그림·인덱스 재생성</summary><ul>
 <li><strong>브랜치.</strong> 두 PC 모두 main에서 이어간다.</li>
 <li><strong>체크포인트.</strong> <code>checkpoints/</code>는 git에 없다. 릴리스에서 받는다.
@@ -1661,7 +1661,7 @@ LiDAR 링 사이가 비어 로봇 주변 3 m 안의 10–12%가 미관측으로 
 <p class="note">● 이슈, ⇄ PR(보라 merge됨, 초록 열림, 회색 닫힘). 그림이 붙은 항목은 결과 그림을 함께 보여 준다. 제목 안의 TP 번호는 상태 칩이다.</p>
 <h3 class="status-h status-doing">진행 중 <span class="count">1</span></h3>
 <ul class="todo-list">
-<li class="todo-item" id="todo-TP-0058"><label><input type="checkbox" disabled > <span class="id">TP-0058</span> <span class="badge prio">P3</span> <span class="badge phase">P2</span> <span class="badge owner owner-claude">claude</span> <a class="tp tp-done" href="#todo" data-tp="TP-0022" title="완료 · 기록에서 복원 · 이슈 #22(닫힘) · PR #27(merge됨)">✓ TP-0022 ◉</a> 후속: TravNet 추론 속도 — 매 스텝 전체 지도(161x321)를 CPU로 추론, 로봇 주변 창만 갱신하거나 GPU·TensorRT로 · <code class="branch">p2/tp0058-travnet-speed</code> <span class=gh-row><span class="private-ref gh gh-open gh-pr" title="PR #322 · 열림 · perf(representation): --trav-device cuda로 TravNet 추론을 GPU에서 한다 (TP-0058)">⇄ #322</span></span></label></li>
+<li class="todo-item" id="todo-TP-0058"><label><input type="checkbox" disabled > <span class="id">TP-0058</span> <span class="badge prio">P3</span> <span class="badge phase">P2</span> <span class="badge owner owner-claude">claude</span> <a class="tp tp-done" href="#todo" data-tp="TP-0022" title="완료 · 기록에서 복원 · 이슈 #22(닫힘) · PR #27(merge됨)">✓ TP-0022 ◉</a> 후속: TravNet 추론 속도 — 매 스텝 전체 지도(161x321)를 CPU로 추론, 로봇 주변 창만 갱신하거나 GPU·TensorRT로 · <code class="branch">p2/tp0058-travnet-speed</code> <span class=gh-row><span class="private-ref gh gh-merged gh-pr" title="PR #322 · merge됨 · perf(representation): --trav-device cuda로 TravNet 추론을 GPU에서 한다 (TP-0058)">⇄ #322</span></span></label></li>
 </ul>
 <h3 class="status-h status-today">오늘 <span class="count">0</span></h3>
 <p class="empty">없음</p>
@@ -4186,7 +4186,7 @@ $\rho$나 $\alpha$가 0.01 이상이고 관심 영역 안인 query를 남긴다.
 <td>잔차 GP 분산으로, plant 조건의 짝 비교</td>
 </tr>
 </tbody>
-</table></div></div><div class="docpanel subpanel" id="sub-research-d-1" role="tabpanel" aria-labelledby="subbtn-research-d-1"><p class="note">▶ 이 문서를 슬라이드로: <a href="slides/research-perception/">슬라이드 보기</a> (412장) · <a href="slides/research-perception/research-perception.pptx" download>PPTX 내려받기</a>(글자·표 편집 가능) · 발표 덱: <a href="slides/talk-legged/">travplan 챕터 발표 — 휴머노이드·4족 보행 내비게이션</a> (47장, <a href="slides/talk-legged/talk-legged.pptx" download>PPTX</a>) · 발표 덱: <a href="slides/talk-perception/">travplan 챕터 발표 — 인식</a> (49장, <a href="slides/talk-perception/talk-perception.pptx" download>PPTX</a>)</p>
+</table></div></div><div class="docpanel subpanel" id="sub-research-d-1" role="tabpanel" aria-labelledby="subbtn-research-d-1"><p class="note">▶ 이 문서를 슬라이드로: <a href="slides/research-perception/">슬라이드 보기</a> (413장) · <a href="slides/research-perception/research-perception.pptx" download>PPTX 내려받기</a>(글자·표 편집 가능) · 발표 덱: <a href="slides/talk-legged/">travplan 챕터 발표 — 휴머노이드·4족 보행 내비게이션</a> (47장, <a href="slides/talk-legged/talk-legged.pptx" download>PPTX</a>) · 발표 덱: <a href="slides/talk-perception/">travplan 챕터 발표 — 인식</a> (49장, <a href="slides/talk-perception/talk-perception.pptx" download>PPTX</a>)</p>
 <nav class="subtabs" role="tablist" data-group="research-d1"><button role="tab" id="subbtn-research-d1-0" aria-controls="sub-research-d1-0" aria-selected="true" tabindex="0" data-sub="research-d1-0" class="active">개요</button><button role="tab" id="subbtn-research-d1-1" aria-controls="sub-research-d1-1" aria-selected="false" tabindex="-1" data-sub="research-d1-1">지형 지도·Occupancy</button><button role="tab" id="subbtn-research-d1-2" aria-controls="sub-research-d1-2" aria-selected="false" tabindex="-1" data-sub="research-d1-2">작업 기록</button><button role="tab" id="subbtn-research-d1-3" aria-controls="sub-research-d1-3" aria-selected="false" tabindex="-1" data-sub="research-d1-3">Traversability</button><button role="tab" id="subbtn-research-d1-4" aria-controls="sub-research-d1-4" aria-selected="false" tabindex="-1" data-sub="research-d1-4">시각 기반 모델</button><button role="tab" id="subbtn-research-d1-5" aria-controls="sub-research-d1-5" aria-selected="false" tabindex="-1" data-sub="research-d1-5">동적 장애물</button><button role="tab" id="subbtn-research-d1-6" aria-controls="sub-research-d1-6" aria-selected="false" tabindex="-1" data-sub="research-d1-6">예측·World model</button><button role="tab" id="subbtn-research-d1-7" aria-controls="sub-research-d1-7" aria-selected="false" tabindex="-1" data-sub="research-d1-7">보행 로봇</button><button role="tab" id="subbtn-research-d1-8" aria-controls="sub-research-d1-8" aria-selected="false" tabindex="-1" data-sub="research-d1-8">최근 연구 비교</button></nav><div class="card md subpanel active" id="sub-research-d1-0" role="tabpanel" aria-labelledby="subbtn-research-d1-0"><!-- doc: 인식 | 1 -->
 <h1>인식 — 지형·장애물을 TravMap으로 (§A)</h1>
 <p><strong>인식은 센서 관측을 TravMap[8,H,W]과 동적 장애물 목록으로 바꾸는 일이다.</strong> 이 문서는 여덟 탭으로 나뉜다. 네 탭(지형 지도, traversability, 시각 기반 모델, 동적 장애물)은 travplan 파이프라인에 직접 들어가고,
@@ -8877,6 +8877,52 @@ SHARE 0.5의 충돌 다섯 중 넷은 사라지지만, 다른 두 에피소드�
 <li><strong>얼어붙음은 드물다.</strong> 한 구간의 첫 자세 둘레 0.3 m에 10 s 넘게 머문 에피소드(<code>max_dwell_s</code>, A.13.30)는 <code>guidance</code> 정면 팔의 3건뿐이다.</li>
 <li><strong>판정.</strong> 평가 시나리오를 더한 작업이라 사건 자체는 Controller 게이트의 대상이 아니다. 정면·가로막기 사건은 두 스택 모두 잡음을 넘는 충돌을 만들어, 보행자 회피를 가르는 시험으로 쓸 수 있다(R-F-009 2층).
   등급화 벌점은 충돌을 68건에서 9건으로 줄이지만 치명이 0에서 14건으로 늘어, 안전 규칙상 기본값으로 채택하지 않는다. 보행자 충돌과 지형 치명을 어떻게 맞바꿀지는 plant의 <code>mppi_plant_lag_pg</code> 결정(A.13.25)과 함께 사용자가 정한다.</li>
+</ul>
+<h3>A.13.33 TP-0058 — TravNet을 GPU에서 돌리면 한 번에 17 ms가 0.8 ms가 된다(선택)</h3>
+<p><strong>한 줄로.</strong> <mark>잔차 TravNet을 GPU에서 돌리면 지도 전체(161 × 321칸)를 한 번 추론하는 시간이 CPU 17 ms에서 0.8 ms로 준다.</mark>
+선택 항목(<code>--trav-device cuda</code>)이고 기본값은 CPU 그대로다. GPU 결과는 CPU와 1e-6 안에서 같지만 비트 단위로 같지는 않아, <code>--device cuda</code>(A.13.20)와 따로 둔다.</p>
+<ul>
+<li><strong>왜.</strong> <code>--trav-ckpt</code>를 켜면 벤치마크가 매 스텝 지도 전체를 TravNet으로 다시 추론한다.
+  <code>guidance+mppi</code>, random_mix·bumps_potholes seed 0, <code>--threads 2</code>의 실행 시간이 12.8 s에서 16.8 s로 늘었다. 늘어난 4 s는 대부분 TravNet 추론이다.</li>
+<li><strong>바꾼 것.</strong></li>
+<li><code>run_benchmark.py --trav-device {cpu,cuda}</code>(기본 cpu)가 TravNet을 올릴 장치를 고른다. CUDA나 <code>--trav-ckpt</code>가 없으면 오류로 멈춘다.</li>
+<li><code>ResidualTraversability</code>가 결과를 부른 쪽의 장치로 돌려준다(전에는 늘 CPU). 기하 추정기와 같은 약속이다.</li>
+<li>GPU에서는 TF32를 끄고 추론한다. 켜 두면 σ가 CPU와 약 1e-3 달라지고, 끄면 1e-6 안이다(실제 체크포인트, 무작위 지형).</li>
+<li><strong>속도.</strong> 같은 두 에피소드의 실행 시간이다(한 번씩 차례로 잼).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>설정</th>
+<th>실행 시간</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TravNet 없음</td>
+<td>12.8 s</td>
+</tr>
+<tr>
+<td>TravNet, CPU</td>
+<td>16.8 s</td>
+</tr>
+<tr>
+<td>TravNet, <code>--trav-device cuda</code></td>
+<td>13.2 s</td>
+</tr>
+<tr>
+<td>TravNet, <code>--device cuda --trav-device cuda</code></td>
+<td>5.2 s</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>1층 스모크.</strong> <code>guidance+mppi --trav-ckpt</code>, 정적 레벨 0, seed 0–2다.</li>
+<li>기본(CPU)은 12 에피소드가 main과 성공·도달 시각·최대 pitch·GT cost까지 모두 같다.</li>
+<li><code>--trav-device cuda</code>는 12/12, 최대 pitch 7.6°, GT cost 평균 0.018로 기준을 지킨다. 그러나 12 에피소드 모두 도달 시각이나 pitch가 CPU와 조금씩 다르다.
+    1e-6 아래의 지도 차이만으로 궤적이 갈린다. 그래서 CPU 실행과 짝 비교할 때는 이 옵션을 쓰지 않는다.</li>
+<li><strong>테스트.</strong> <code>tests/test_self_supervised.py</code>는 GPU 지도가 CPU 지도와 1e-6 안인지, 결과가 부른 쪽 장치에 있는지 본다. TF32를 켜면 이 검사가 실패한다.</li>
+<li><strong>남은 것.</strong> 로봇 주변 창만 다시 추론하는 CPU 쪽 줄이기와 Orin의 TensorRT는 하지 않았다. 지금 TravNet은 선택 항목이라 벤치마크 시간에만 듣는다.</li>
 </ul></div><div class="card md subpanel" id="sub-research-d1-3" role="tabpanel" aria-labelledby="subbtn-research-d1-3" data-math="97"><h3>A.10 Traversability 추정: 사람 라벨 없이, 불확실성과 함께</h3>
 <p><mark><strong>traversability 추정은 "이 땅을 이 로봇이 지나갈 수 있는가"를 비용으로 바꾸는 일이다.</strong></mark> travplan은 지금 기하
 특징(경사·턱·거칠기)으로 비용을 계산하고, TP-0010에서 이를 로봇이 몸으로 느낀 경험으로 학습하는 TravNet으로 바꾸려 한다.
