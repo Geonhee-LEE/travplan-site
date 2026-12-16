@@ -2130,3 +2130,108 @@ slope_crossfall은 네 팔 모두 30/30이다.
 - **curb_ramp.** `mppi_ccgp`는 26/30에서 26/30이다. TP-0118 뒤 확률 제약 MPPI의 plant curb_ramp 실패가 2에서 7로 늘었던 것(TP-0127, `mppi_cc`·`mppi_ccgp`, seed 0–11)은 이 GP·이 설정의 `mppi_ccgp`에서는 보이지 않았다. `mppi_cc`는 다시 돌리지 않았다.
 - **남은 것.** `mppi_ccgpm` random_mix s6은 `guidance_c`에서도 오프셋 셋 모두 시간 초과다. 경로가 지도 가장자리를 따르고 계획은 모델 안에서 나아가는 폐루프 멈춤이다(TP-0182).
 - **기본값.** 확률 제약 스택은 선택 스택이라 기본 스택은 바뀌지 않는다. `mppi_ccgp`·`mppi_ccgpm`을 쓸 때는 `guidance_c`와 짝짓기를 권한다.
+
+### M.3.31 지연을 아는 rollout에 GP 분산 튜브를 얹으면 Planner D와는 도달이 늘지만, 배포 스택에서는 치명이 하나 생긴다 (TP-0181)
+
+**한 줄로.** `mppi_ccgp`의 GP 분산 튜브를 `mppi_plant_lag`의 지연 rollout에 얹었다(`mppi_plant_lag_ccgp`). ==이 스택은 plant 2층 짝 비교에서 guidance·guidance_c·planner_d와 짝지으면 치명이 0이지만, 배포 스택 planner_df와 짝지으면 1건이다.==
+`mppi_plant_lag`는 네 Planner 모두 치명 0이다. 그래서 안전 규칙에 따라 `mppi_plant_lag_ccgp`를 기본값으로 쓰지 않는다.
+plant를 모르는 `mppi_ccgp`는 같은 조건에서 치명이 `guidance` 7건, `planner_d` 1건이다.
+도달은 Planner에 따라 갈린다. `planner_d`와 짝지으면 118/120으로 `mppi_plant_lag`(111/120)보다 두 잡음 바닥 밖으로 낫다.
+`guidance`와 짝지으면 112/120으로 `mppi_plant_lag`(115/120)보다 두 바닥 밖으로 나쁘다. `guidance_c`와는 117/120 대 116/120으로 한 에피소드 차이다. `planner_df`와는 113/120으로 `mppi_plant_lag`(116/120)보다 두 바닥 밖으로(큰 바닥보다 0.3) 나쁘다.
+제어 시간은 스모크에서 11.1–13.2 ms에서 19.6–21.9 ms로 는다. 선택 스택이라 기본 스택은 바뀌지 않는다.
+
+- **무엇을 바꿨나.** `scripts/run_benchmark.py`에 스택 `mppi_plant_lag_ccgp`를 더했다. `ChanceMPPIController`의 rollout 모델을 `LagSlipSwerveModel(slip=False)`(`mppi_plant_lag`와 같은 지연 모델)로 준다.
+  확률 제약 항, 잔차 GP, 온라인 갱신은 `mppi_ccgp`와 같다. `mppi_ccgp`의 빠른 rollout(`FastSwerveModel`)은 지연을 모르므로 끈다. 최적화기와 기존 스택은 건드리지 않았다.
+  튜브는 지연에 맞추지 않았다. 위치는 지연 rollout에서 오지만, GP 입력의 "직전 twist"와 횡오차 항의 속도는 `mppi_ccgp`처럼 명령에서 온다. 온라인 GP의 목표값(실현 twist − 명령)에는 rollout이 이미 모델링한 지연도 들어 있어, 분산이 지연을 한 번 더 셀 수 있다. 실현된 twist로 바꾸는 것은 따로 재야 한다.
+- **설정.** plant(`--plant`), 레벨 0, 정적, L0 인식, 4 지형 × seed 0–9 × `--rng-offset 0 1000 2000`(팔마다 120 에피소드)이다. 원자료와 명령은 `results/tp0181/README.md`에 있다.
+- **치명의 출발점.** TP-0121의 plant 한 판(seed 0–2)에서 치명이 `planner_d+mppi_ccgp` bumps s1(9.9 s)과 `guidance+mppi_ccgp` curb_ramp s2에서 났고, 튜브 없는 `guidance+mppi`도 curb_ramp s0에서 하나 났다. 모두 plant를 모르는 rollout이다.
+
+| 팔 | 도달 | 치명 | 시간 초과 | curb_ramp | bumps | random_mix | slope | 도달 시각 평균 (도달한 에피소드) | rms jerk 평균 (도달한 에피소드) |
+|---|---|---|---|---|---|---|---|---|---|
+| `guidance+mppi_ccgp` | 112/120 | 7 | 1 | 29/30 | 24/30 | 29/30 | 30/30 | 32.8 s | 3.08 |
+| `guidance+mppi_plant_lag` | 115/120 | 0 | 5 | 30/30 | 27/30 | 28/30 | 30/30 | 32.3 s | 3.15 |
+| `guidance+mppi_plant_lag_ccgp` | 112/120 | 0 | 8 | 30/30 | 25/30 | 27/30 | 30/30 | 31.9 s | 3.16 |
+| `guidance_c+mppi_plant_lag` | 116/120 | 0 | 4 | 29/30 | 30/30 | 27/30 | 30/30 | 31.3 s | 3.16 |
+| `guidance_c+mppi_plant_lag_ccgp` | 117/120 | 0 | 3 | 30/30 | 30/30 | 27/30 | 30/30 | 31.6 s | 3.14 |
+| `planner_d+mppi_ccgp` | 110/120 | 1 | 9 | 23/30 | 28/30 | 29/30 | 30/30 | 32.6 s | 3.20 |
+| `planner_d+mppi_plant_lag` | 111/120 | 0 | 9 | 24/30 | 27/30 | 30/30 | 30/30 | 28.1 s | 3.47 |
+| `planner_d+mppi_plant_lag_ccgp` | **118/120** | 0 | 2 | 29/30 | 29/30 | 30/30 | 30/30 | 29.4 s | 3.47 |
+| `planner_df+mppi_plant_lag` | 116/120 | 0 | 4 | 30/30 | 26/30 | 30/30 | 30/30 | 29.0 s | 3.37 |
+| `planner_df+mppi_plant_lag_ccgp` | 113/120 | **1** | 6 | 27/30 | 27/30 | 29/30 | 30/30 | 28.9 s | 3.37 |
+
+짝 비교(CLAUDE.md 2층, `scripts/paired_success.py`)는 아래와 같다. A는 기준, B는 `mppi_plant_lag_ccgp`다.
+
+| Planner | A | A만 도달 : B만 도달 | 잡음 바닥 (A · B) | 판정 |
+|---|---|---|---|---|
+| `planner_d` | `mppi_plant_lag` | 1 : 8 (p = 0.039) | 2.7 · 1.3 | B가 두 바닥 밖으로 낫다 |
+| `planner_d` | `mppi_ccgp` | 1 : 9 (p = 0.022) | 4.7 · 1.3 | B가 두 바닥 밖으로 낫다 |
+| `planner_df` | `mppi_plant_lag` | 4 : 1 (p = 0.375) | 0.7 · 2.7 | A가 두 바닥 밖으로(큰 바닥보다 0.3) 낫다, B 치명 1 |
+| `guidance` | `mppi_plant_lag` | 3 : 0 (p = 0.25) | 0.7 · 1.3 | A가 두 바닥 밖으로 낫다 |
+| `guidance` | `mppi_ccgp` | 5 : 5 (p = 1) | 2.7 · 1.3 | 차이 없음 |
+| `guidance_c` | `mppi_plant_lag` | 0 : 1 (p = 1) | 0.7 · 0.0 | 한 에피소드(오프셋 1000 curb_ramp s9)라 이득으로 적지 않는다 |
+
+- **Planner D의 이득.** B만 도달한 8개는 `mppi_plant_lag`의 시간 초과다. curb_ramp 6개(s0, s4 두 판, s5 두 판, s6)와 bumps s6 두 판이다. A만 도달한 1개는 B의 curb_ramp s7(오프셋 1000) 시간 초과다.
+  둘 다 도달한 110쌍에서 도달 시각 차의 평균은 +0.14 s, rms jerk 차는 +0.009다. `mppi_ccgp`와 견주면 둘 다 도달한 109쌍에서 4.41 s 빨리 도달한다.
+- **Guidance의 손해.** A만 도달한 3개는 B의 시간 초과다. 두 개는 오프셋 1000(bumps s6·s8), 하나는 오프셋 2000(random_mix s6)에서 났다.
+  차이 3은 잡음 바닥(0.7 · 1.3)을 조금 넘는다. random_mix s6은 A도 세 판 중 둘에서 시간 초과다(TP-0182).
+  bumps s3은 `guidance+mppi_plant_lag`와 `guidance+mppi_plant_lag_ccgp` 모두 세 판 모두 시간 초과다. `guidance+mppi_ccgp`는 그 장면에서 세 판 모두 치명이다. `mppi_ccgp`와 `mppi_plant_lag_ccgp`의 차이는 rollout 모델뿐이므로 지연을 아는 rollout이 치명을 멈춤으로 바꾼 것으로 본다(가설, 에피소드를 다시 보지는 않았다).
+- **guidance_c.** 튜브를 얹은 팔에서 `guidance`를 `guidance_c`로 바꾸면 짝 0 : 5(p = 0.063, 잡음 바닥 1.3 · 0.0)로 bumps 시간 초과 다섯이 풀린다. M.3.29에서 튜브가 Guidance 경로의 좁은 여유에 걸린 것과 같은 방향이다.
+  random_mix s6은 `guidance_c`의 두 팔 모두 세 판 시간 초과로 남는다(TP-0182).
+- **안전 규칙.** 치명은 `guidance`·`guidance_c`·`planner_d`에서 `mppi_plant_lag`와 같은 0이다. `planner_df`에서는 0에서 1로 는다(오프셋 2000 curb_ramp s6).
+  `mppi_ccgp` 대비로는 8건이 0이 된다(`planner_df+mppi_ccgp`는 재지 않았다).
+- **M.3.29와의 차이.** `guidance+mppi_ccgp`는 M.3.29에서 110/120(치명 9), 여기서 112/120(치명 7)이다. 같은 설정의 재실행이고, 두 실행을 짝지으면 1 : 3으로 잡음 바닥(4.7 · 2.7) 안이다.
+- **1층 스모크.** plant 없이 정적·레벨 0·seed 0–2에서 `guidance`·`planner_d`와 짝지은 `mppi_plant_lag_ccgp`는 둘 다 12/12, 최대 pitch 7.7°·7.9°, GT cost 평균 0.018, 계획 시간 0·6.4 ms다.
+  `mppi_plant_lag`의 제어 시간 13.2·11.1 ms가 21.9·19.6 ms가 된다(프로세스 4개를 함께 돌린 값). 2층 판들은 18·6·8개를 함께 돌려 제어 시간이 부하 중 값이라 쓰지 않는다.
+- **배포 스택(`planner_df`).** 같은 조건에서 `planner_df+mppi_plant_lag`는 116/120(치명 0, 시간 초과 4), `planner_df+mppi_plant_lag_ccgp`는 113/120(치명 1, 시간 초과 6)이다.
+  짝은 A(`mppi_plant_lag`)만 도달 4 : B만 도달 1(p = 0.375)이고 잡음 바닥은 0.7 · 2.7이다. 차이 3이 두 바닥을 넘으므로 B가 나쁘다. 다만 큰 쪽 바닥을 0.3 넘는 데 그친다.
+  A만 도달한 4개는 B의 실패다. 오프셋 1000의 curb_ramp s1·s9 시간 초과, 오프셋 2000의 curb_ramp s6 치명(18.9 s), 오프셋 0의 random_mix s6 시간 초과다. A는 curb_ramp s6을 세 판 모두 도달했다.
+  B만 도달한 1개는 오프셋 1000의 bumps s6이다. `planner_d`에서 본 이득(1 : 8)은 폴백을 켠 스택에서 나타나지 않는다. `planner_df+mppi_plant_lag`가 이미 116/120이라 풀 시간 초과가 적다.
+  1층 스모크는 둘 다 12/12, 최대 pitch 7.7°, GT cost 평균 0.021·0.020, 계획 6.9·7.0 ms, 제어 11.8·21.5 ms다(프로세스 8개를 함께 돌린 값).
+- **기본값.** 바꾸지 않는다. plant 배포 스택은 그대로 `planner_df+mppi_plant_lag`다. `planner_df`와 짝지은 튜브 팔은 치명이 늘어 안전 규칙에 걸린다.
+
+### M.3.32 plant curb_ramp에서 확률 제약 MPPI의 치명은 여유 경로 탓이 아니고, 지연을 아는 rollout이 없앤다 (TP-0127)
+
+**한 줄로.** ==TP-0118에서 본 "여유 경로를 쓰면 확률 제약 MPPI의 plant curb_ramp 실패가 2에서 7로 는다"는 지금 코드에서 재현되지 않는다.==
+`mppi_cc`는 `guidance`와 `guidance_c` 어느 쪽과 짝지어도 curb_ramp 36 에피소드 가운데 8–9개가 치명이다(짝 5 : 6, 잡음 바닥 안).
+같은 확률 제약을 지연 rollout에 얹은 `mppi_plant_lag_cc`는 두 경로 모두 치명이 0이고 35/36, 36/36에 도달한다. 두 팔의 차이는 rollout 모델뿐이다.
+그래서 curb_ramp 치명의 원인은 경로의 여유가 아니라 plant의 지연을 모르는 rollout으로 본다.
+
+- **설정.** plant(`--plant`), 레벨 0, 정적, L0 인식, curb_ramp × seed 0–11 × `--rng-offset 0 1000 2000`(팔마다 36 에피소드)이다. TP-0118이 쓴 seed 0–11에 오프셋 셋을 더했다.
+  원자료와 명령은 `results/tp0127/README.md`에 있다.
+- **새 스택.** `mppi_plant_lag_cc`는 `mppi_cc`(GP 없는 고정 여유 확률 제약)의 rollout 모델을 `LagSlipSwerveModel(slip=False)`로 바꾼 것이다. M.3.31의 `mppi_plant_lag_ccgp`에서 GP만 뺐다.
+
+| 팔 | 도달 | 치명 | 시간 초과 | 판마다 도달 (오프셋 0 · 1000 · 2000) |
+|---|---|---|---|---|
+| `guidance+mppi_cc` | 27/36 | 9 | 0 | 9 · 7 · 11 |
+| `guidance_c+mppi_cc` | 28/36 | 8 | 0 | 10 · 8 · 10 |
+| `guidance+mppi_plant_lag_cc` | 35/36 | 0 | 1 | 12 · 11 · 12 |
+| `guidance_c+mppi_plant_lag_cc` | **36/36** | 0 | 0 | 12 · 12 · 12 |
+| `guidance+mppi_ccgp` | 33/36 | 1 | 2 | 12 · 11 · 10 |
+| `guidance_c+mppi_ccgp` | 34/36 | 2 | 0 | 12 · 12 · 10 |
+
+짝 비교(CLAUDE.md 2층, `scripts/paired_success.py`)는 아래와 같다.
+
+| 비교 (A → B) | A만 도달 : B만 도달 | 잡음 바닥 (A · B) | 판정 |
+|---|---|---|---|
+| `mppi_cc`: `guidance` → `guidance_c` | 5 : 6 (p = 1) | 4.7 · 4.7 | 바닥 안, 차이 없음 |
+| `mppi_ccgp`: `guidance` → `guidance_c` | 1 : 2 (p = 1) | 1.3 · 1.3 | 바닥 안, 차이 없음 |
+| `mppi_plant_lag_cc`: `guidance` → `guidance_c` | 0 : 1 (p = 1) | 0.7 · 0.0 | 한 에피소드라 차이로 적지 않는다 |
+| `guidance`: `mppi_cc` → `mppi_plant_lag_cc` | 1 : 9 (p = 0.021) | 4.7 · 0.7 | B가 두 바닥 밖으로 낫다 |
+| `guidance_c`: `mppi_cc` → `mppi_plant_lag_cc` | 0 : 8 (p = 0.0078) | 4.7 · 0.0 | B가 두 바닥 밖으로 낫다 |
+
+- **TP-0118과의 차이.** TP-0118은 오프셋 0 한 판에서 두 확률 제약 스택(`mppi_cc`·`mppi_ccgp`)의 실패 합이 2에서 7로 늘었다.
+  이번 오프셋 0에서는 그 합이 `guidance` 3(`mppi_cc` 3, `mppi_ccgp` 0), `guidance_c` 2(`mppi_cc` 2, `mppi_ccgp` 0)다.
+  기준 팔 자체도 움직였다. TP-0118에서 `guidance+mppi_cc`는 11/12(s11 치명)였는데 지금 오프셋 0에서는 9/12(s1·s8·s11 치명)다. `guidance_c+mppi_cc`는 8/12(s0·s7·s8 치명, s5 시간 초과)에서 10/12가 되었다.
+  실패 위치 경계(TP-0119)는 TP-0118보다 먼저 들어갔으므로 이 차이의 원인이 아니다. TP-0118 뒤의 어느 변경이 차이를 만들었는지는 가르지 않았다(`mppi_ccgp`에는 M.3.29의 GP 파일 주의도 걸린다).
+  한 판에서 본 2에서 7로의 증가는 지금 세 판으로 재면 여유 경로 탓으로 보이지 않는다.
+- **치명이 나는 곳.** `mppi_cc`·`mppi_ccgp` 치명 20건의 끝 위치는 y ≈ 2.15–2.18 m가 10건, y ≈ 3.24–3.40 m가 10건이다(`results/tp0127/lethal_ends.md`).
+  y ≈ 2.16 m는 M.3.17이 램프 입구로 적은 곳이다. `travplan/sim/terrain.py`에서 램프는 y 1.8–3.0 m, 연석은 y = 3.0 m이므로 y ≈ 3.24–3.40 m는 램프를 올라선 직후의 보도 쪽이다.
+  두 경로 모두 두 곳에서 난다.
+- **안전 규칙.** `mppi_plant_lag_cc`는 두 경로 모두 치명이 0이다. `mppi_cc`의 17건이 0이 된다. 시간 초과는 `guidance`의 오프셋 1000 s5 한 건이다.
+- **확률 제약 없는 지연 rollout.** M.3.31의 `mppi_plant_lag`(확률 제약 없음)도 curb_ramp에서 `guidance`·`guidance_c` 모두 치명이 0이다(seed 0–9 × 오프셋 3, `results/tp0181`). 치명을 없앤 것은 지연 rollout 쪽이라는 해석과 맞는다.
+- **1층 스모크.** plant 없이 정적·레벨 0·seed 0–2에서 `guidance`·`guidance_c`·`planner_d`와 짝지은 `mppi_plant_lag_cc`는 모두 12/12다.
+  최대 pitch는 7.8°·7.9°·7.7°, GT cost 평균은 0.016·0.019·0.018, 계획 시간은 0·0·6.7 ms다.
+  제어 시간 15.5–19.3 ms는 전체 `pytest`와 함께 돌린 부하 중 값이다.
+- **범위.** curb_ramp 한 지형만 쟀다. 네 지형에서 `mppi_plant_lag_cc`를 `mppi_plant_lag`·`mppi_plant_lag_ccgp`와 견주는 것과 배포 스택 `planner_df`와의 짝은 재지 않았다.
+  M.3.31에서 GP 튜브 판이 `planner_df`와 치명 하나를 낸 것을 보면, 기본값 후보로 삼으려면 그 짝을 먼저 재야 한다.
+- **기본값.** 바꾸지 않는다. TP-0118의 증가는 재현되지 않고, 남은 치명은 지연 rollout이 없앤다. 그래서 TP-0127을 닫는다.
