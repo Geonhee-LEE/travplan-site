@@ -1507,7 +1507,7 @@ QP가 실패(status ≠ 0)한 풀이는 없었다.
 
 **다음.** 튜브를 기본값으로 켜지 않는다. 남은 질문은 두 가지다. 먼 노드의 폭을 보정하는 일(재계획 피드백을 넣은 닫힌 루프 튜브)과, 분산의 원천을 GP 하나에서 예측 모델 계층(TP-0124의 동역학·학습 층)으로 넓히는 일이다.
 여유를 0.15에서 0.10–0.125로 줄이면 plant에서 두 건 늘지만(44 → 46/48), 보행자·최소 여유와 함께 따져야 해 여기서 기본값을 바꾸지는 않는다.
-TODO의 TP-0069 제목(σ로 Planner D rollout·선택기의 여유 키우기)과 여기서 한 것(M.3.2의 3단계, MPC 제약 조이기)이 다르다. Planner D 쪽은 TP-0121에서 다룬다.
+TODO의 TP-0069 제목(σ로 Planner D rollout·선택기의 여유 키우기)과 여기서 한 것(M.3.2의 3단계, MPC 제약 조이기)이 다르다. Planner D 쪽은 TP-0121로 미뤘지만, TP-0121(M.3.28)은 σ를 다루지 않았다.
 
 ### M.3.19 GP 평균을 MPPI rollout에 넣으면 램프의 치명 실패가 사라지고, GP 경로는 두 배 빨라졌다 (TP-0120)
 
@@ -1995,6 +1995,44 @@ NMPC가 plant를 다루려면 다음 후보는 지연 상태 모델이다(TP-012
 - **판정(CLAUDE.md 2층, 짝 비교).** `mppi_plant_lag_delay`의 도달 차이(7 : 8)는 잡음 바닥 안이다. 치명이 4건에서 7건으로 늘고, 지연이 없을 때는 0에서 8건으로 는다. 안전 규칙에 따라 기본값으로 채택하지 않고 선택 항목으로 남긴다.
   plant 배포 스택의 Controller는 그대로 `mppi_plant_lag`다. 이 Controller가 지연에서 남기는 치명 4건(curb_ramp)은 아직 막는 방법이 없다.
   `mppi_delay`를 기본 스택에 넣을지의 사용자 결정은 이상 로봇 조건(plant 없음)에만 걸린다.
+
+### M.3.28 Planner D 시간 참조로도 NMPC·확률 제약 MPPI는 1층 스모크를 모두 통과한다 (TP-0121)
+
+**한 줄로.** ==Planner D의 시간 인덱스 궤적을 NMPC 두 종과 확률 제약 MPPI로 따라가도 1층 스모크(레벨 0, 정적, L0, seed 0–2)가 세 스택 모두 12/12다.== 세 Controller는 `mpc`·`mpc_gp`·`mppi_ccgp`다.
+최대 pitch 10.7° 이하, GT cost 0.035 이하라 1층 기준표의 목표를 만족한다. 치명은 0으로 Guidance 기준과 같다.
+계획 시간은 26판을 동시에 돌린 부하 중 스택 평균이 모두 14 ms 아래라 Fail 선(20 ms) 안이다. 이 값은 목표(10 ms 미만)보다 크고, 부하 없는 측정은 남아 있지 않아 목표는 확인하지 못했다.
+보행자 3명과 스워브 plant는 2층 조건이라 한 판의 차이를 판정에 쓰지 않는다. 두 조건 모두 Guidance와의 차이는 짝 0–2개로 잡음 바닥 안이다.
+
+- **설정.** 4 지형 × seed 0–2(12 에피소드)를 세 조건(정적, `--pedestrians 3`, `--plant`)에서 돌렸다. Planner D는 기본 체크포인트 `planner_d.pt`다.
+  GP 스택(`mpc_gp`, `mppi_ccgp`)은 이 PC에서 다시 맞춘 GP(`residual_sgp_wide_refit.pt`)를 쓴다. 원본 GP 확인은 TP-0144의 일이다.
+  기준은 같은 Controller의 `guidance+…`다. plant에서는 배포 Controller `mppi_plant_lag`도 함께 돌렸다. 원자료와 명령은 `results/tp0121/`다.
+- **시간 참조 모드.** Planner D는 `PlanResult.times`를 낸다. NMPC는 그 궤적을 스테이지 시각에서 샘플해 기준점으로 쓴다(`MPCController._targets`). Guidance 경로는 호 길이로 다시 나눠 `v_des`로 걷는다.
+  MPPI와 같은 의미의 참조라서 두 갈래를 같은 Planner로 비교할 수 있다.
+- **계획 시간.** 26판을 동시에 돌렸으므로 표의 계획 시간(9.7–13.8 ms)은 부하 중 값이다. 부하 없이 다시 잰 기록은 `results/tp0121/`에 없다.
+
+| 조건 | Controller | Guidance 도달 (치명) | Planner D 도달 (치명) | 짝 G만 : D만 | Planner D 도달 시각 | Planner D GT cost | Planner D 최대 pitch |
+|---|---|---|---|---|---|---|---|
+| 정적 (1층) | `mpc` | 12/12 (0) | **12/12 (0)** | 0 : 0 | 14.3 s | 0.031 | 7.7° |
+| 정적 (1층) | `mpc_gp` | 11/12 (0) | **12/12 (0)** | 0 : 1 | 15.6 s | 0.035 | 10.7° |
+| 정적 (1층) | `mppi_ccgp` | 12/12 (0) | **12/12 (0)** | 0 : 0 | 16.0 s | 0.018 | 7.9° |
+| 정적 (1층) | `mppi` (참고) | 12/12 (0) | 12/12 (0) | 0 : 0 | 15.9 s | 0.019 | 7.5° |
+| 보행자 3명 | `mpc` · `mpc_gp` · `mppi_ccgp` · `mppi` | 12/12 넷 (충돌 0) | 12/12 넷 (충돌 0) | 0 : 0 넷 | 16.9–19.8 s | 0.016–0.035 | 7.9° 이하 |
+| plant | `mpc` | 10/12 (0) | 10/12 (0) | 2 : 2 | 22.2 s | 0.052 | 10.6° |
+| plant | `mpc_gp` | 9/12 (0) | 11/12 (0) | 0 : 2 | 23.1 s | 0.054 | 9.8° |
+| plant | `mppi_ccgp` | 11/12 (1) | 11/12 (1) | 1 : 1 | 33.6 s | 0.031 | 7.8° |
+| plant | `mppi` | 11/12 (1) | 12/12 (0) | 0 : 1 | 32.0 s | 0.021 | 7.8° |
+| plant | `mppi_plant_lag` (배포) | 12/12 (0) | 12/12 (0) | 0 : 0 | 28.1 s | 0.020 | 8.0° |
+
+- **NMPC의 실패는 모두 시간 초과다.** plant에서 Planner D 쪽은 curb_ramp s1, slope_crossfall s2(`mpc`), bumps_potholes s1(`mpc_gp`)이다. Guidance 쪽도 curb_ramp와 bumps s1에서 시간 초과로 진다.
+  정적의 `guidance+mpc_gp` bumps s1 시간 초과(rms jerk 14.0)는 Guidance 기준의 실패라 Planner D 판정에 들지 않는다.
+- **plant의 치명은 plant를 모르는 MPPI에서만 난다.** `planner_d+mppi_ccgp`는 bumps s1에서 9.9 s에 치명이고, `guidance+mppi_ccgp`(curb_ramp s2)와 `guidance+mppi`(curb_ramp s0)도 하나씩이다.
+  rollout이 plant의 지연을 모르는 TP-0149의 기전으로 본다(가설). 같은 seed에서 `mppi_plant_lag`는 두 Planner 모두 12/12, 치명 0이다. 그래서 plant 배포 Controller는 그대로 `mppi_plant_lag`다.
+- **Planner D 참조에서 NMPC의 흔들림이 줄어든 에피소드가 많다(한 판).** 에피소드마다 짝지으면 `planner_d+mpc`의 rms jerk가 Guidance 쪽보다 낮은 에피소드가 정적 10/12, 보행자 10/12다. `mpc_gp`는 둘 다 12/12다.
+  평균은 정적 `mpc` 6.74 → 5.16, 보행자 6.97 → 5.21이다. plant에서는 반대로 4/12다. 한 판이라 TP-0123(MPC 승차감)의 참고로만 적는다.
+- **판정.** 1층(정적)은 세 스택 모두 Pass다. 도달 12/12, pitch 10.7° 이하, GT cost 0.035 이하이고 치명은 늘지 않았다.
+  계획 시간은 부하 중에도 Fail 선 안이지만, 10 ms 목표는 확인하지 못했다. 보행자와 plant는 한 판이라 "잡음 바닥 안"이다.
+  기본 스택은 바꾸지 않는다. 연구 지표는 `planner_d+mppi`, 배포 스택은 `planner_df+mppi`(plant에서 `planner_df+mppi_plant_lag`) 그대로다.
+  M.3.17이 이 TP로 미룬 `guidance_c`(여유 경로) 기본값 전환은 다루지 않았다. Playground JS와 함께 바꿀 일로 남는다.
 
 ### M.3.29 GP 확률 제약 MPPI가 bumps에서 멈춘 장면은 Guidance 경로가 실패 경계 4 cm 옆을 지난다 — `guidance_c`와 짝지으면 풀린다 (TP-0132)
 
