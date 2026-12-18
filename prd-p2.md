@@ -235,7 +235,7 @@ SidewalkBench는 코드가 공개되면(현재 "coming soon") 평가 틀째로 �
 
 ### R-F-012 (설계) sim-to-real 예측력
 
-실물 로봇이 생기기 전에 측정 방법을 먼저 정한다(TP-0043). 실물 측정 자체는 P5다.
+실물 로봇이 생기기 전에 측정 방법을 먼저 정한다(TP-0043). 실물 측정 자체는 P5다. 정한 방법은 `docs/design-sim2real-protocol.md`에 있다.
 - **SRCC.** 스택 4개 이상(guidance+mppi, planner_d+mppi, learned+mppi, +tracker 조합)을 같은 실외 코스에서 시뮬과 실물로 돌린다. 지표(성공,
   도달 시간, 개입)마다 시뮬·실물 값의 Pearson 상관을 잰다(Kadian 등, RA-L 2020). 상관이 낮으면 시뮬 허점을 찾아 고친다.
 - **첫 주행 보정.** body twist 명령과 실제 속도, 모듈 조향각, 지연을 기록할 항목을 정한다. 이 기록으로 `SwerveLimits`와 모듈 파라미터를 맞춘다.

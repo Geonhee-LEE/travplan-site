@@ -205,9 +205,9 @@ footer { max-width: 1000px; margin: 0 auto; padding: 0 16px 40px; color: var(--m
   nav.subtabs button { min-height: 32px; }
 }
 </style>
-<header data-generated="2026-12-17 16:25 KST">
+<header data-generated="2026-12-18 12:37 KST">
   <h1>travplan 대시보드</h1>
-  <div class="meta" data-site-meta><a href="index.html">← travplan 홈</a> · 갱신 2026-12-17 16:25 KST</div>
+  <div class="meta" data-site-meta><a href="index.html">← travplan 홈</a> · 갱신 2026-12-18 12:37 KST</div>
 </header>
 <nav class="tabs" role="tablist" aria-label="대시보드 탭"><button role="tab" id="tabbtn-state" aria-controls="tab-state" aria-selected="true" tabindex="0" data-tab="state" class="active">진행 현황</button><button role="tab" id="tabbtn-todo" aria-controls="tab-todo" aria-selected="false" tabindex="-1" data-tab="todo">TODO</button><button role="tab" id="tabbtn-prd" aria-controls="tab-prd" aria-selected="false" tabindex="-1" data-tab="prd">PRD</button><button role="tab" id="tabbtn-arch" aria-controls="tab-arch" aria-selected="false" tabindex="-1" data-tab="arch">아키텍처 · 기능 설명</button><button role="tab" id="tabbtn-research" aria-controls="tab-research" aria-selected="false" tabindex="-1" data-tab="research">리서치</button><button role="tab" id="tabbtn-design" aria-controls="tab-design" aria-selected="false" tabindex="-1" data-tab="design">설계 · PoC</button><button role="tab" id="tabbtn-sim" aria-controls="tab-sim" aria-selected="false" tabindex="-1" data-tab="sim">시뮬레이션 ▶</button></nav>
 <main>
@@ -216,8 +216,8 @@ footer { max-width: 1000px; margin: 0 auto; padding: 0 16px 40px; color: var(--m
 <div class="kpi"><div class="kpi-label">TODO 완료</div><div class="kpi-val">20/71</div><div class="progress-bar"><div class="progress-fill" style="width:28%"></div></div></div>
 <div class="kpi"><div class="kpi-label">진행 중·오늘</div><div class="kpi-val">8</div></div>
 <div class="kpi"><div class="kpi-label">사용자 실행 대기</div><div class="kpi-val">5</div></div>
-<div class="kpi"><div class="kpi-label">열린 PR</div><div class="kpi-val">33</div></div>
-<div class="kpi"><div class="kpi-label">최근 7일 merge</div><div class="kpi-val">28</div></div>
+<div class="kpi"><div class="kpi-label">열린 PR</div><div class="kpi-val">32</div></div>
+<div class="kpi"><div class="kpi-label">최근 7일 merge</div><div class="kpi-val">11</div></div>
 </div>
 <div class="card md"><h2>현재 병목</h2><p><mark>스워브 plant에서 치명은 거의 사라졌지만(4/360), 레벨 3의 3분의 1이 시간 초과로 끝난다. 특히 레벨 3 경사로는 거의 지나가지 못한다.</mark></p>
 <ul>
@@ -771,7 +771,7 @@ cost가 <code>max_slope_rad</code> 0.26에서 포화해 구조적으로 지배�
   <a class="tp tp-done" href="#todo" data-tp="TP-0119" title="완료 · 기록에서 복원 · PR #117(merge됨)">✓ TP-0119 ◉</a>(확률 제약 0선), <a class="tp tp-done" href="#todo" data-tp="TP-0122" title="완료 · 기록에서 복원 · PR #118(merge됨)">✓ TP-0122 ◉</a>(MPC 명령), <a class="tp tp-done" href="#todo" data-tp="TP-0117" title="완료 · 기록에서 복원 · PR #118(merge됨)">✓ TP-0117 ◉</a>(MPC 여유 행), <a class="tp tp-done" href="#todo" data-tp="TP-0118" title="완료 · 기록에서 복원 · PR #119(merge됨)">✓ TP-0118 ◉</a>(Guidance 여유), <a class="tp tp-done" href="#todo" data-tp="TP-0069" title="완료 · 기록에서 복원 · PR #120(merge됨)">✓ TP-0069 ◉</a>(MPC 분산 튜브, 효과 없음), <a class="tp tp-done" href="#todo" data-tp="TP-0120" title="완료 · 기록에서 복원 · PR #121(merge됨)">✓ TP-0120 ◉</a>(MPPI GP 고속화·GP 평균 rollout),
   <a class="tp tp-done" href="#todo" data-tp="TP-0130" title="완료 · 기록에서 복원 · PR #134(merge됨) · PR #137(merge됨)">✓ TP-0130 ◉</a>(MPOT 검토 0단계, 만들지 않음)도 완료. 다음은 <a class="tp tp-done" href="#todo" data-tp="TP-0131" title="완료 · 기록에서 복원 · 이슈 #132(닫힘) · PR #152(merge됨) · PR #161(merge됨)">✓ TP-0131 ◉</a>(접힌 참조의 진행 항), <a class="tp tp-done" href="#todo" data-tp="TP-0132" title="완료 · 기록에서 복원 · 이슈 #133(열림) · PR #325(merge됨)">✓ TP-0132</a>(GP 확률 제약 스택의 멈춤 원인), <a class="tp tp-backlog" href="#todo" data-tp="TP-0123" title="백로그 · TP-0122 후속: MPC 승차감 — 다음 노드 명령으로 rms jerk가 두 배(정적 6.7, MPPI 4.4). 첫 스테이지 Δu 비용(w_du)은 jerk를 줄이지만 ... · 이슈 #123(열림)">TP-0123</a>(MPC jerk), <a class="tp tp-done" href="#todo" data-tp="TP-0127" title="완료 · 기록에서 복원 · 이슈 #124(열림) · PR #358(merge됨) · PR #359(merge됨) · PR #360(merge됨)">✓ TP-0127</a>(램프 입구의 확률 제약 MPPI), <a class="tp tp-done" href="#todo" data-tp="TP-0181" title="완료 · TP-0121 후속: plant에서 확률 제약 MPPI는 plant를 모르는 rollout이라 치명이 난다(planner_d+mppi_ccgp bumps s1 9.9 s, g... · PR #356(merge됨) · PR #357(merge됨) · PR #360(merge됨)">✓ TP-0181</a>(plant를 아는 확률 제약 MPPI). <a class="tp tp-done" href="#todo" data-tp="TP-0121" title="완료 · 기록에서 복원 · 이슈 #323(닫힘) · PR #324(merge됨)">✓ TP-0121</a>(Planner D 조합)은 완료했다. 1층 세 스택 12/12다(M.3.28).
   예측 모델 계층(2026-10-01 사용자 요청): <a class="tp tp-backlog" href="#todo" data-tp="TP-0124" title="백로그 · Controller 모델 계층(사용자 요청 2026-10-01): MPC·MPPI의 예측 모델을 기구학(SwerveModel) → 동역학(모듈 지연·슬립 plant의 배치 모... · 이슈 #122(열림)">TP-0124</a>(기구학·동역학·학습 모델을 한 프로토콜로), <a class="tp tp-backlog" href="#todo" data-tp="TP-0125" title="백로그 · 메쉬 기반 forward 샘플링 시뮬레이터: 로봇 메쉬(차체·바퀴 접지점)를 2.5D 고도 지도 위에 놓고 샘플마다 접지 높이·자세(pitch·roll)·차체 하부 간섭·전복... · 이슈 #122(열림)">TP-0125</a>(로봇 메쉬 기반 forward 샘플링 시뮬레이터), <a class="tp tp-doing" href="#todo" data-tp="TP-0126" title="진행 중 · 학습 forward dynamics 모델(FDM): 지역 고도 패치·상태 이력·명령 열 → 미래 위치·실패 확률(LSTM). 메쉬 시뮬레이터로 자기 지도 데이터를 만들고, M... · 이슈 #122(열림)">▶ TP-0126</a>(학습 forward dynamics 모델). 근거는 MPC 문서 M.1.3.</li>
-<li>낮은 우선순위: <a class="tp tp-backlog" href="#todo" data-tp="TP-0041" title="백로그 · (조사·PoC) URBAN-SIM·UrbanVerse 장면 활용성: 에셋 라이선스, Isaac Sim 5.x 요구, RTX 5080 실행 (P2 R-F-011)">TP-0041</a>, <a class="tp tp-backlog" href="#todo" data-tp="TP-0042" title="백로그 · Isaac Lab 3.0 정식판(2026-10 말 목표) 뒤 kit-less 경로(Newton·OVPhysX)로 Planner D 학습 루프 이식 검토">TP-0042</a>, <a class="tp tp-doing" href="#todo" data-tp="TP-0043" title="진행 중 · sim-to-real 예측력 프로토콜 문서: 스택·실외 코스·지표·SRCC 판정 기준, 첫 주행 보정 기록 항목 (P2 R-F-012) · PR #361(열림)">▶ TP-0043</a>, <a class="tp tp-backlog" href="#todo" data-tp="TP-0007" title="백로그 · LiDAR 프로파일(Velodyne_VLS128 등) 조회가 &#x27;not found&#x27; 경고를 냄 — Isaac Sim 6.0에서 omni.sensors.nv.common 데이터 ...">TP-0007</a>, <a class="tp tp-backlog" href="#todo" data-tp="TP-0014" title="백로그 · (연구) CBF-QP/OcclusionCBF류 안전필터를 OSQP 등 오픈소스 QP로 대체 가능한지 조사 (Gurobi 상용 라이선스 회피)">TP-0014</a>.</li>
+<li>낮은 우선순위: <a class="tp tp-backlog" href="#todo" data-tp="TP-0041" title="백로그 · (조사·PoC) URBAN-SIM·UrbanVerse 장면 활용성: 에셋 라이선스, Isaac Sim 5.x 요구, RTX 5080 실행 (P2 R-F-011)">TP-0041</a>, <a class="tp tp-backlog" href="#todo" data-tp="TP-0042" title="백로그 · Isaac Lab 3.0 정식판(2026-10 말 목표) 뒤 kit-less 경로(Newton·OVPhysX)로 Planner D 학습 루프 이식 검토">TP-0042</a>, <a class="tp tp-doing" href="#todo" data-tp="TP-0043" title="진행 중 · sim-to-real 예측력 프로토콜 문서: 스택·실외 코스·지표·SRCC 판정 기준, 첫 주행 보정 기록 항목 (P2 R-F-012) · PR #361(merge됨)">▶ TP-0043</a>, <a class="tp tp-backlog" href="#todo" data-tp="TP-0007" title="백로그 · LiDAR 프로파일(Velodyne_VLS128 등) 조회가 &#x27;not found&#x27; 경고를 냄 — Isaac Sim 6.0에서 omni.sensors.nv.common 데이터 ...">TP-0007</a>, <a class="tp tp-backlog" href="#todo" data-tp="TP-0014" title="백로그 · (연구) CBF-QP/OcclusionCBF류 안전필터를 OSQP 등 오픈소스 QP로 대체 가능한지 조사 (Gurobi 상용 라이선스 회피)">TP-0014</a>.</li>
 </ul></div>
 <div class="card md"><h2>사용자 실행 대기</h2><p><strong>사용자 결정(2026-10-03, 이슈 #157).</strong> 정리한 일곱 개에 답을 받았다. 무엇을 골랐고 어디서 진행하는지 적는다.</p>
 <table>
@@ -1635,7 +1635,7 @@ LiDAR 링 사이가 비어 로봇 주변 3 m 안의 10–12%가 미관측으로 
 <td>1층 세 스택 12/12, 보행자·plant 잡음 바닥 안. 코드 변경 없음(문서·결과). 검토 대기</td>
 </tr>
 </tbody>
-</table><h3>열린 PR</h3><ul class='prs'><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #361</span> docs(sim2real): sim-to-real 예측력 프로토콜 설계 (TP-0043) <a class="tp tp-doing" href="#todo" data-tp="TP-0043" title="진행 중 · sim-to-real 예측력 프로토콜 문서: 스택·실외 코스·지표·SRCC 판정 기준, 첫 주행 보정 기록 항목 (P2 R-F-012) · PR #361(열림)">▶ TP-0043</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #355</span> docs(planner): Go2 기존 FDM의 흔들린 명령 오차 (TP-0185) <a class="tp tp-doing" href="#todo" data-tp="TP-0185" title="진행 중 · TP-0126 2단계: Go2 정책으로 시간 상관 무작위 명령 데이터를 Isaac Lab 3.0에서 모으고, Roth 외 RSS 2025 구조를 작게 다시 만든 FDM을 학습... · PR #328(열림) · PR #355(열림)">▶ TP-0185</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #354</span> docs(planner): G1 기구학 팔 1번·3번 갱신 재실행 (TP-0188) <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #353</span> docs(planner): B2-W 기구학 팔 재실행과 섞음 FDM의 넘어짐 (TP-0187) <a class="tp tp-doing" href="#todo" data-tp="TP-0187" title="진행 중 · TP-0126 B2-W: Unitree 원본 기술 파일(unitree_ros의 B2W URDF)로 바퀴-다리 로봇을 Isaac Lab 3.0 + Newton에 들이고 보행·주... · PR #331(열림) · PR #332(열림) · PR #333(열림) · PR #352(열림) · PR #353(열림)">▶ TP-0187</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #352</span> docs(planner): 흔들린 명령을 섞은 B2-W FDM 폐루프 (TP-0187) <a class="tp tp-doing" href="#todo" data-tp="TP-0187" title="진행 중 · TP-0126 B2-W: Unitree 원본 기술 파일(unitree_ros의 B2W URDF)로 바퀴-다리 로봇을 Isaac Lab 3.0 + Newton에 들이고 보행·주... · PR #331(열림) · PR #332(열림) · PR #333(열림) · PR #352(열림) · PR #353(열림)">▶ TP-0187</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #351</span> docs(planner): 1번 갱신 섞음 G1 FDM 학습 seed 1·2 (TP-0188) <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #350</span> docs(planner): 흔들린 명령을 섞은 G1 FDM, 1번 갱신에서도 기구학과 바닥 안 (TP-0188) <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #349</span> feat(fdm): MPPI 넘어짐 확률 비용 항, 넘어짐 짝 비교, 평균 경로 진단 (TP-0188) <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #348</span> feat(fdm): G1 FDM을 MPPI 표본 같은 흔들린 명령으로도 학습 (TP-0188) <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #347</span> docs(planner): G1 FDM 팔에 3번 갱신과 앞쪽 여유 시험 (TP-0188) <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #346</span> feat(isaaclab): 평균 경로에 가장 가까운 표본 실행 시험, G1 FDM 팔 충돌 세 배 (TP-0188) <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #345</span> feat(isaaclab): G1 FDM MPPI가 더 부딪히는 원인과 3번 갱신 개선, FDM 학습·시험 절차 (TP-0188) <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #344</span> feat(automation): PR merge 전담 에이전트 pr-merger를 더한다 by Geonhee Lee  </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #343</span> feat(isaaclab): G1 FDM 팔에서 부딪히는 표본을 거른 개입 시험 (TP-0188) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #342</span> feat(isaaclab): G1 FDM 팔의 비용 안전 여유 0.25 m 개입 시험 (TP-0188) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #341</span> feat(isaaclab): G1 정책의 멈춤·돌기 응답과 두 모델 예측 (TP-0188) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #340</span> feat(isaaclab): warm start 없이 뽑은 표본으로 G1 FDM 갇힘 진단 (TP-0188) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #339</span> feat(isaaclab): 같은 MPPI 표본을 두 모델로 잰 G1 갇힘 진단 (TP-0188) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #338</span> feat(isaaclab): 기둥 벌점을 침투 깊이로 바꾼 개입 시험 (TP-0188) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #337</span> feat(isaaclab): G1 FDM MPPI 충돌 직전 진단 (TP-0188) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #336</span> feat(isaaclab): G1 FDM MPPI 폐루프 짝 비교 (TP-0188) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #335</span> docs(planner): G1 FDM 데이터·학습과 세 로봇 비교 (TP-0188) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #334</span> feat(isaaclab): G1 거친 지형 정책 학습·평가 (TP-0188) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #333</span> feat(isaaclab): B2-W FDM MPPI 폐루프 짝 비교 (TP-0187) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0187" title="진행 중 · TP-0126 B2-W: Unitree 원본 기술 파일(unitree_ros의 B2W URDF)로 바퀴-다리 로봇을 Isaac Lab 3.0 + Newton에 들이고 보행·주... · PR #331(열림) · PR #332(열림) · PR #333(열림) · PR #352(열림) · PR #353(열림)">▶ TP-0187</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #332</span> feat(fdm): B2-W FDM 데이터·학습 (TP-0187) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0187" title="진행 중 · TP-0126 B2-W: Unitree 원본 기술 파일(unitree_ros의 B2W URDF)로 바퀴-다리 로봇을 Isaac Lab 3.0 + Newton에 들이고 보행·주... · PR #331(열림) · PR #332(열림) · PR #333(열림) · PR #352(열림) · PR #353(열림)">▶ TP-0187</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #331</span> feat(isaaclab): B2-W 거친 지형 속도 추종 정책 학습·평가 (TP-0187) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0187" title="진행 중 · TP-0126 B2-W: Unitree 원본 기술 파일(unitree_ros의 B2W URDF)로 바퀴-다리 로봇을 Isaac Lab 3.0 + Newton에 들이고 보행·주... · PR #331(열림) · PR #332(열림) · PR #333(열림) · PR #352(열림) · PR #353(열림)">▶ TP-0187</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #330</span> feat(fdm): MPPI 난수를 바꿔 세 번 재도 좁은 통로의 FDM 우세가 남는다 (TP-0186) <a class="tp tp-doing" href="#todo" data-tp="TP-0186" title="진행 중 · TP-0126 3단계: Isaac Lab 안에서 FDM+MPPI 대 기구학 모델+MPPI를 같은 장면에서 짝 비교(도달·넘어짐·충돌), 그 뒤 B2-W(unitree_ros ... · PR #329(열림) · PR #330(열림)">▶ TP-0186</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #329</span> feat(fdm): FDM rollout MPPI가 Go2 좁은 통로 통과를 125에서 176으로 늘린다 (TP-0186) <a class="tp tp-doing" href="#todo" data-tp="TP-0186" title="진행 중 · TP-0126 3단계: Isaac Lab 안에서 FDM+MPPI 대 기구학 모델+MPPI를 같은 장면에서 짝 비교(도달·넘어짐·충돌), 그 뒤 B2-W(unitree_ros ... · PR #329(열림) · PR #330(열림)">▶ TP-0186</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #328</span> feat(fdm): Go2 FDM이 4 s 위치 오차를 명령 적분보다 41 % 줄인다 (TP-0185) <a class="tp tp-doing" href="#todo" data-tp="TP-0185" title="진행 중 · TP-0126 2단계: Go2 정책으로 시간 상관 무작위 명령 데이터를 Isaac Lab 3.0에서 모으고, Roth 외 RSS 2025 구조를 작게 다시 만든 FDM을 학습... · PR #328(열림) · PR #355(열림)">▶ TP-0185</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #327</span> docs(planner): Isaac Lab 3.0 + Newton Go2 보행 정책 학습·평가 (TP-0184) <a class="tp tp-doing" href="#todo" data-tp="TP-0184" title="진행 중 · TP-0126 1단계(사용자 결정 2026-12-14): Isaac Lab 3.0 + Newton을 설치하고 Unitree Go2 거친 지형 속도 추종 정책을 학습한다 — 명... · PR #327(열림)">▶ TP-0184</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #326</span> docs(mpc): 좁은 통로 앞 확률 제약 MPPI 멈춤은 출발 미루기다 (TP-0182) <a class="tp tp-doing" href="#todo" data-tp="TP-0182" title="진행 중 · TP-0132 후속: plant random_mix s6에서 mppi_ccgpm은 guidance_c로도 오프셋 셋 모두 시간 초과 — 경로가 지도 가장자리(바깥 행, 확률 ... · PR #326(열림)">▶ TP-0182</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #321</span> [auto] slope_crossfall 보행자 근접 통과는 새 seed에서 재현되지 않는다 (TP-0180) <a class="tp tp-done" href="#todo" data-tp="TP-0180" title="완료 · TP-0079 후속: slope_crossfall 보행자 근접 통과 확인 — DAgger 뒤 0.2 m 미만이 3 → 7건(A만 6 : B만 2, 잡음 바닥 2.0·3.3, ... · 이슈 #320(열림) · PR #321(열림)">✓ TP-0180</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #319</span> [auto] DAgger 뒤 보행자 최소 여유 감소는 잡음 바닥 안이다 (TP-0079) <a class="tp tp-done" href="#todo" data-tp="TP-0079" title="완료 · 기록에서 복원 · 이슈 #318(열림) · PR #319(열림)">✓ TP-0079</a> </li></ul><h3>최근 merge된 PR</h3><ul class='prs'><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #360</span> docs(slides): MPC 슬라이드를 다시 만들어 M.3.31–M.3.33을 싣는다 (TP-0181, TP-0127) <a class="tp tp-done" href="#todo" data-tp="TP-0127" title="완료 · 기록에서 복원 · 이슈 #124(열림) · PR #358(merge됨) · PR #359(merge됨) · PR #360(merge됨)">✓ TP-0127</a> <a class="tp tp-done" href="#todo" data-tp="TP-0181" title="완료 · TP-0121 후속: plant에서 확률 제약 MPPI는 plant를 모르는 rollout이라 치명이 난다(planner_d+mppi_ccgp bumps s1 9.9 s, g... · PR #356(merge됨) · PR #357(merge됨) · PR #360(merge됨)">✓ TP-0181</a> <span class="date">2026-12-16</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #359</span> docs(mpc): mppi_plant_lag_cc 네 지형 plant 짝 비교 — planner_d 치명 1, 기본값 아님 (TP-0127) <a class="tp tp-done" href="#todo" data-tp="TP-0127" title="완료 · 기록에서 복원 · 이슈 #124(열림) · PR #358(merge됨) · PR #359(merge됨) · PR #360(merge됨)">✓ TP-0127</a> <span class="date">2026-12-16</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #358</span> feat(benchmark): mppi_plant_lag_cc — plant curb_ramp 치명은 지연 모르는 rollout 탓, 17건에서 0건 (TP-0127) <a class="tp tp-done" href="#todo" data-tp="TP-0127" title="완료 · 기록에서 복원 · 이슈 #124(열림) · PR #358(merge됨) · PR #359(merge됨) · PR #360(merge됨)">✓ TP-0127</a> <span class="date">2026-12-16</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #357</span> docs(mpc): 배포 스택 planner_df에서 튜브 MPPI는 치명 1, 도달 113/120(기준 116/120) — 기본값 아님 (TP-0181) <a class="tp tp-done" href="#todo" data-tp="TP-0181" title="완료 · TP-0121 후속: plant에서 확률 제약 MPPI는 plant를 모르는 rollout이라 치명이 난다(planner_d+mppi_ccgp bumps s1 9.9 s, g... · PR #356(merge됨) · PR #357(merge됨) · PR #360(merge됨)">✓ TP-0181</a> <span class="date">2026-12-16</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #356</span> feat(benchmark): 지연 rollout에 GP 튜브를 얹은 mppi_plant_lag_ccgp — plant 치명 0, planner_d 118/120 (TP-0181) <a class="tp tp-done" href="#todo" data-tp="TP-0181" title="완료 · TP-0121 후속: plant에서 확률 제약 MPPI는 plant를 모르는 rollout이라 치명이 난다(planner_d+mppi_ccgp bumps s1 9.9 s, g... · PR #356(merge됨) · PR #357(merge됨) · PR #360(merge됨)">✓ TP-0181</a> <span class="date">2026-12-16</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #324</span> [auto] Planner D 시간 참조로 NMPC·확률 제약 MPPI를 평가한다 — 1층 세 스택 12/12 (TP-0121) <a class="tp tp-done" href="#todo" data-tp="TP-0121" title="완료 · 기록에서 복원 · 이슈 #323(닫힘) · PR #324(merge됨)">✓ TP-0121</a> <span class="date">2026-12-16</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #325</span> docs(mpc): GP 확률 제약 MPPI가 bumps에서 멈춘 장면은 경로 여유 4 cm, guidance_c로 푼다 (TP-0132) <a class="tp tp-done" href="#todo" data-tp="TP-0132" title="완료 · 기록에서 복원 · 이슈 #133(열림) · PR #325(merge됨)">✓ TP-0132</a> <span class="date">2026-12-14</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #322</span> perf(representation): --trav-device cuda로 TravNet 추론을 GPU에서 한다 (TP-0058) <a class="tp tp-done" href="#todo" data-tp="TP-0058" title="완료 · 기록에서 복원 · PR #322(merge됨)">✓ TP-0058</a> <span class="date">2026-12-13</span></li></ul><p class="note">GitHub 인덱스 갱신: 2026-12-17 16:25 KST · <code>python3 automation/gh_index.py</code></p></div>
+</table><h3>열린 PR</h3><ul class='prs'><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #355</span> docs(planner): Go2 기존 FDM의 흔들린 명령 오차 (TP-0185) <a class="tp tp-doing" href="#todo" data-tp="TP-0185" title="진행 중 · TP-0126 2단계: Go2 정책으로 시간 상관 무작위 명령 데이터를 Isaac Lab 3.0에서 모으고, Roth 외 RSS 2025 구조를 작게 다시 만든 FDM을 학습... · PR #328(열림) · PR #355(열림)">▶ TP-0185</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #354</span> docs(planner): G1 기구학 팔 1번·3번 갱신 재실행 (TP-0188) <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #353</span> docs(planner): B2-W 기구학 팔 재실행과 섞음 FDM의 넘어짐 (TP-0187) <a class="tp tp-doing" href="#todo" data-tp="TP-0187" title="진행 중 · TP-0126 B2-W: Unitree 원본 기술 파일(unitree_ros의 B2W URDF)로 바퀴-다리 로봇을 Isaac Lab 3.0 + Newton에 들이고 보행·주... · PR #331(열림) · PR #332(열림) · PR #333(열림) · PR #352(열림) · PR #353(열림)">▶ TP-0187</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #352</span> docs(planner): 흔들린 명령을 섞은 B2-W FDM 폐루프 (TP-0187) <a class="tp tp-doing" href="#todo" data-tp="TP-0187" title="진행 중 · TP-0126 B2-W: Unitree 원본 기술 파일(unitree_ros의 B2W URDF)로 바퀴-다리 로봇을 Isaac Lab 3.0 + Newton에 들이고 보행·주... · PR #331(열림) · PR #332(열림) · PR #333(열림) · PR #352(열림) · PR #353(열림)">▶ TP-0187</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #351</span> docs(planner): 1번 갱신 섞음 G1 FDM 학습 seed 1·2 (TP-0188) <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #350</span> docs(planner): 흔들린 명령을 섞은 G1 FDM, 1번 갱신에서도 기구학과 바닥 안 (TP-0188) <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #349</span> feat(fdm): MPPI 넘어짐 확률 비용 항, 넘어짐 짝 비교, 평균 경로 진단 (TP-0188) <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #348</span> feat(fdm): G1 FDM을 MPPI 표본 같은 흔들린 명령으로도 학습 (TP-0188) <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #347</span> docs(planner): G1 FDM 팔에 3번 갱신과 앞쪽 여유 시험 (TP-0188) <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #346</span> feat(isaaclab): 평균 경로에 가장 가까운 표본 실행 시험, G1 FDM 팔 충돌 세 배 (TP-0188) <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #345</span> feat(isaaclab): G1 FDM MPPI가 더 부딪히는 원인과 3번 갱신 개선, FDM 학습·시험 절차 (TP-0188) <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #344</span> feat(automation): PR merge 전담 에이전트 pr-merger를 더한다 by Geonhee Lee  </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #343</span> feat(isaaclab): G1 FDM 팔에서 부딪히는 표본을 거른 개입 시험 (TP-0188) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #342</span> feat(isaaclab): G1 FDM 팔의 비용 안전 여유 0.25 m 개입 시험 (TP-0188) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #341</span> feat(isaaclab): G1 정책의 멈춤·돌기 응답과 두 모델 예측 (TP-0188) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #340</span> feat(isaaclab): warm start 없이 뽑은 표본으로 G1 FDM 갇힘 진단 (TP-0188) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #339</span> feat(isaaclab): 같은 MPPI 표본을 두 모델로 잰 G1 갇힘 진단 (TP-0188) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #338</span> feat(isaaclab): 기둥 벌점을 침투 깊이로 바꾼 개입 시험 (TP-0188) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #337</span> feat(isaaclab): G1 FDM MPPI 충돌 직전 진단 (TP-0188) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #336</span> feat(isaaclab): G1 FDM MPPI 폐루프 짝 비교 (TP-0188) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #335</span> docs(planner): G1 FDM 데이터·학습과 세 로봇 비교 (TP-0188) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #334</span> feat(isaaclab): G1 거친 지형 정책 학습·평가 (TP-0188) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0188" title="진행 중 · TP-0126 G1: Isaac Lab 3.0의 G1 속도 추종 정책(TP-0175에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · PR #334(열림) · PR #335(열림) · PR #336(열림) · PR #337(열림) · PR #338(열림) · PR #339(열림) · PR #340(열림) · PR #341(열림) · PR #342(열림) · PR #343(열림) · PR #345(열림) · PR #346(열림) · PR #347(열림) · PR #348(열림) · PR #349(열림) · PR #350(열림) · PR #351(열림) · PR #354(열림)">▶ TP-0188</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #333</span> feat(isaaclab): B2-W FDM MPPI 폐루프 짝 비교 (TP-0187) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0187" title="진행 중 · TP-0126 B2-W: Unitree 원본 기술 파일(unitree_ros의 B2W URDF)로 바퀴-다리 로봇을 Isaac Lab 3.0 + Newton에 들이고 보행·주... · PR #331(열림) · PR #332(열림) · PR #333(열림) · PR #352(열림) · PR #353(열림)">▶ TP-0187</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #332</span> feat(fdm): B2-W FDM 데이터·학습 (TP-0187) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0187" title="진행 중 · TP-0126 B2-W: Unitree 원본 기술 파일(unitree_ros의 B2W URDF)로 바퀴-다리 로봇을 Isaac Lab 3.0 + Newton에 들이고 보행·주... · PR #331(열림) · PR #332(열림) · PR #333(열림) · PR #352(열림) · PR #353(열림)">▶ TP-0187</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #331</span> feat(isaaclab): B2-W 거친 지형 속도 추종 정책 학습·평가 (TP-0187) by Geonhee Lee <a class="tp tp-doing" href="#todo" data-tp="TP-0187" title="진행 중 · TP-0126 B2-W: Unitree 원본 기술 파일(unitree_ros의 B2W URDF)로 바퀴-다리 로봇을 Isaac Lab 3.0 + Newton에 들이고 보행·주... · PR #331(열림) · PR #332(열림) · PR #333(열림) · PR #352(열림) · PR #353(열림)">▶ TP-0187</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #330</span> feat(fdm): MPPI 난수를 바꿔 세 번 재도 좁은 통로의 FDM 우세가 남는다 (TP-0186) <a class="tp tp-doing" href="#todo" data-tp="TP-0186" title="진행 중 · TP-0126 3단계: Isaac Lab 안에서 FDM+MPPI 대 기구학 모델+MPPI를 같은 장면에서 짝 비교(도달·넘어짐·충돌), 그 뒤 B2-W(unitree_ros ... · PR #329(열림) · PR #330(열림)">▶ TP-0186</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #329</span> feat(fdm): FDM rollout MPPI가 Go2 좁은 통로 통과를 125에서 176으로 늘린다 (TP-0186) <a class="tp tp-doing" href="#todo" data-tp="TP-0186" title="진행 중 · TP-0126 3단계: Isaac Lab 안에서 FDM+MPPI 대 기구학 모델+MPPI를 같은 장면에서 짝 비교(도달·넘어짐·충돌), 그 뒤 B2-W(unitree_ros ... · PR #329(열림) · PR #330(열림)">▶ TP-0186</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #328</span> feat(fdm): Go2 FDM이 4 s 위치 오차를 명령 적분보다 41 % 줄인다 (TP-0185) <a class="tp tp-doing" href="#todo" data-tp="TP-0185" title="진행 중 · TP-0126 2단계: Go2 정책으로 시간 상관 무작위 명령 데이터를 Isaac Lab 3.0에서 모으고, Roth 외 RSS 2025 구조를 작게 다시 만든 FDM을 학습... · PR #328(열림) · PR #355(열림)">▶ TP-0185</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #327</span> docs(planner): Isaac Lab 3.0 + Newton Go2 보행 정책 학습·평가 (TP-0184) <a class="tp tp-doing" href="#todo" data-tp="TP-0184" title="진행 중 · TP-0126 1단계(사용자 결정 2026-12-14): Isaac Lab 3.0 + Newton을 설치하고 Unitree Go2 거친 지형 속도 추종 정책을 학습한다 — 명... · PR #327(열림)">▶ TP-0184</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #326</span> docs(mpc): 좁은 통로 앞 확률 제약 MPPI 멈춤은 출발 미루기다 (TP-0182) <a class="tp tp-doing" href="#todo" data-tp="TP-0182" title="진행 중 · TP-0132 후속: plant random_mix s6에서 mppi_ccgpm은 guidance_c로도 오프셋 셋 모두 시간 초과 — 경로가 지도 가장자리(바깥 행, 확률 ... · PR #326(열림)">▶ TP-0182</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #321</span> [auto] slope_crossfall 보행자 근접 통과는 새 seed에서 재현되지 않는다 (TP-0180) <a class="tp tp-done" href="#todo" data-tp="TP-0180" title="완료 · TP-0079 후속: slope_crossfall 보행자 근접 통과 확인 — DAgger 뒤 0.2 m 미만이 3 → 7건(A만 6 : B만 2, 잡음 바닥 2.0·3.3, ... · 이슈 #320(열림) · PR #321(열림)">✓ TP-0180</a> </li><li><span class="private-ref gh gh-open gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #319</span> [auto] DAgger 뒤 보행자 최소 여유 감소는 잡음 바닥 안이다 (TP-0079) <a class="tp tp-done" href="#todo" data-tp="TP-0079" title="완료 · 기록에서 복원 · 이슈 #318(열림) · PR #319(열림)">✓ TP-0079</a> </li></ul><h3>최근 merge된 PR</h3><ul class='prs'><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #361</span> docs(sim2real): sim-to-real 예측력 프로토콜 설계 (TP-0043) <a class="tp tp-doing" href="#todo" data-tp="TP-0043" title="진행 중 · sim-to-real 예측력 프로토콜 문서: 스택·실외 코스·지표·SRCC 판정 기준, 첫 주행 보정 기록 항목 (P2 R-F-012) · PR #361(merge됨)">▶ TP-0043</a> <span class="date">2026-12-18</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #360</span> docs(slides): MPC 슬라이드를 다시 만들어 M.3.31–M.3.33을 싣는다 (TP-0181, TP-0127) <a class="tp tp-done" href="#todo" data-tp="TP-0127" title="완료 · 기록에서 복원 · 이슈 #124(열림) · PR #358(merge됨) · PR #359(merge됨) · PR #360(merge됨)">✓ TP-0127</a> <a class="tp tp-done" href="#todo" data-tp="TP-0181" title="완료 · TP-0121 후속: plant에서 확률 제약 MPPI는 plant를 모르는 rollout이라 치명이 난다(planner_d+mppi_ccgp bumps s1 9.9 s, g... · PR #356(merge됨) · PR #357(merge됨) · PR #360(merge됨)">✓ TP-0181</a> <span class="date">2026-12-16</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #359</span> docs(mpc): mppi_plant_lag_cc 네 지형 plant 짝 비교 — planner_d 치명 1, 기본값 아님 (TP-0127) <a class="tp tp-done" href="#todo" data-tp="TP-0127" title="완료 · 기록에서 복원 · 이슈 #124(열림) · PR #358(merge됨) · PR #359(merge됨) · PR #360(merge됨)">✓ TP-0127</a> <span class="date">2026-12-16</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #358</span> feat(benchmark): mppi_plant_lag_cc — plant curb_ramp 치명은 지연 모르는 rollout 탓, 17건에서 0건 (TP-0127) <a class="tp tp-done" href="#todo" data-tp="TP-0127" title="완료 · 기록에서 복원 · 이슈 #124(열림) · PR #358(merge됨) · PR #359(merge됨) · PR #360(merge됨)">✓ TP-0127</a> <span class="date">2026-12-16</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #357</span> docs(mpc): 배포 스택 planner_df에서 튜브 MPPI는 치명 1, 도달 113/120(기준 116/120) — 기본값 아님 (TP-0181) <a class="tp tp-done" href="#todo" data-tp="TP-0181" title="완료 · TP-0121 후속: plant에서 확률 제약 MPPI는 plant를 모르는 rollout이라 치명이 난다(planner_d+mppi_ccgp bumps s1 9.9 s, g... · PR #356(merge됨) · PR #357(merge됨) · PR #360(merge됨)">✓ TP-0181</a> <span class="date">2026-12-16</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #356</span> feat(benchmark): 지연 rollout에 GP 튜브를 얹은 mppi_plant_lag_ccgp — plant 치명 0, planner_d 118/120 (TP-0181) <a class="tp tp-done" href="#todo" data-tp="TP-0181" title="완료 · TP-0121 후속: plant에서 확률 제약 MPPI는 plant를 모르는 rollout이라 치명이 난다(planner_d+mppi_ccgp bumps s1 9.9 s, g... · PR #356(merge됨) · PR #357(merge됨) · PR #360(merge됨)">✓ TP-0181</a> <span class="date">2026-12-16</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #324</span> [auto] Planner D 시간 참조로 NMPC·확률 제약 MPPI를 평가한다 — 1층 세 스택 12/12 (TP-0121) <a class="tp tp-done" href="#todo" data-tp="TP-0121" title="완료 · 기록에서 복원 · 이슈 #323(닫힘) · PR #324(merge됨)">✓ TP-0121</a> <span class="date">2026-12-16</span></li><li><span class="private-ref gh gh-merged gh-pr" title="비공개 연구 저장소 링크라 공개 사이트에서는 글자로 둔다">⇄ #325</span> docs(mpc): GP 확률 제약 MPPI가 bumps에서 멈춘 장면은 경로 여유 4 cm, guidance_c로 푼다 (TP-0132) <a class="tp tp-done" href="#todo" data-tp="TP-0132" title="완료 · 기록에서 복원 · 이슈 #133(열림) · PR #325(merge됨)">✓ TP-0132</a> <span class="date">2026-12-14</span></li></ul><p class="note">GitHub 인덱스 갱신: 2026-12-18 12:37 KST · <code>python3 automation/gh_index.py</code></p></div>
 <div class="card md"><h2>작업 환경</h2><details><summary>체크포인트, 가상환경, 그림·인덱스 재생성</summary><ul>
 <li><strong>브랜치.</strong> 두 PC 모두 main에서 이어간다.</li>
 <li><strong>체크포인트.</strong> <code>checkpoints/</code>는 git에 없다. 릴리스에서 받는다.
@@ -1668,7 +1668,7 @@ LiDAR 링 사이가 비어 로봇 주변 3 m 안의 10–12%가 미관측으로 
 <li class="todo-item" id="todo-TP-0186"><label><input type="checkbox" disabled > <span class="id">TP-0186</span> <span class="badge prio">P2</span> <span class="badge phase">P2</span> <span class="badge owner owner-claude">claude</span> <a class="tp tp-doing" href="#todo" data-tp="TP-0126" title="진행 중 · 학습 forward dynamics 모델(FDM): 지역 고도 패치·상태 이력·명령 열 → 미래 위치·실패 확률(LSTM). 메쉬 시뮬레이터로 자기 지도 데이터를 만들고, M... · 이슈 #122(열림)">▶ TP-0126</a> 3단계: Isaac Lab 안에서 FDM+MPPI 대 기구학 모델+MPPI를 같은 장면에서 짝 비교(도달·넘어짐·충돌), 그 뒤 B2-W(unitree_ros ... · <code class="branch">p2/tp0186-fdm-mppi-go2</code> <span class=gh-row><span class="private-ref gh gh-open gh-pr" title="PR #329 · 열림 · feat(fdm): FDM rollout MPPI가 Go2 좁은 통로 통과를 125에서 176으로 늘린다 (TP-0186)">⇄ #329</span><span class="private-ref gh gh-open gh-pr" title="PR #330 · 열림 · feat(fdm): MPPI 난수를 바꿔 세 번 재도 좁은 통로의 FDM 우세가 남는다 (TP-0186)">⇄ #330</span></span></label></li>
 <li class="todo-item" id="todo-TP-0187"><label><input type="checkbox" disabled > <span class="id">TP-0187</span> <span class="badge prio">P2</span> <span class="badge phase">P2</span> <span class="badge owner owner-claude">claude</span> <a class="tp tp-doing" href="#todo" data-tp="TP-0126" title="진행 중 · 학습 forward dynamics 모델(FDM): 지역 고도 패치·상태 이력·명령 열 → 미래 위치·실패 확률(LSTM). 메쉬 시뮬레이터로 자기 지도 데이터를 만들고, M... · 이슈 #122(열림)">▶ TP-0126</a> B2-W: Unitree 원본 기술 파일(unitree_ros의 B2W URDF)로 바퀴-다리 로봇을 Isaac Lab 3.0 + Newton에 들이고 보행·주... · <code class="branch">p2/tp0187-b2w</code> <span class=gh-row><span class="private-ref gh gh-open gh-pr" title="PR #331 · 열림 · feat(isaaclab): B2-W 거친 지형 속도 추종 정책 학습·평가 (TP-0187) by Geonhee Lee">⇄ #331</span><span class="private-ref gh gh-open gh-pr" title="PR #332 · 열림 · feat(fdm): B2-W FDM 데이터·학습 (TP-0187) by Geonhee Lee">⇄ #332</span><span class="private-ref gh gh-open gh-pr" title="PR #333 · 열림 · feat(isaaclab): B2-W FDM MPPI 폐루프 짝 비교 (TP-0187) by Geonhee Lee">⇄ #333</span><span class="private-ref gh gh-open gh-pr" title="PR #352 · 열림 · docs(planner): 흔들린 명령을 섞은 B2-W FDM 폐루프 (TP-0187)">⇄ #352</span><span class="private-ref gh gh-open gh-pr" title="PR #353 · 열림 · docs(planner): B2-W 기구학 팔 재실행과 섞음 FDM의 넘어짐 (TP-0187)">⇄ #353</span></span></label></li>
 <li class="todo-item" id="todo-TP-0188"><label><input type="checkbox" disabled > <span class="id">TP-0188</span> <span class="badge prio">P3</span> <span class="badge phase">P2</span> <span class="badge owner owner-claude">claude</span> <a class="tp tp-doing" href="#todo" data-tp="TP-0126" title="진행 중 · 학습 forward dynamics 모델(FDM): 지역 고도 패치·상태 이력·명령 열 → 미래 위치·실패 확률(LSTM). 메쉬 시뮬레이터로 자기 지도 데이터를 만들고, M... · 이슈 #122(열림)">▶ TP-0126</a> G1: Isaac Lab 3.0의 G1 속도 추종 정책(<a class="tp tp-done" href="#todo" data-tp="TP-0175" title="완료 · Watch Your Step FPM을 Isaac Lab 3.0 + Newton G1로 옮겨 전체 지도 기준선과 지형 12종 비교 · 이슈 #287(닫힘) · PR #288(merge됨)">✓ TP-0175</a>에서 써 본 경로)으로 같은 FDM 절차를 적용해 4족·바퀴-다리·휴머노이드의 예측 오차와 ... · <code class="branch">p2/tp0188-g1</code> <span class=gh-row><span class="private-ref gh gh-open gh-pr" title="PR #334 · 열림 · feat(isaaclab): G1 거친 지형 정책 학습·평가 (TP-0188) by Geonhee Lee">⇄ #334</span><span class="private-ref gh gh-open gh-pr" title="PR #335 · 열림 · docs(planner): G1 FDM 데이터·학습과 세 로봇 비교 (TP-0188) by Geonhee Lee">⇄ #335</span><span class="private-ref gh gh-open gh-pr" title="PR #336 · 열림 · feat(isaaclab): G1 FDM MPPI 폐루프 짝 비교 (TP-0188) by Geonhee Lee">⇄ #336</span><span class="private-ref gh gh-open gh-pr" title="PR #337 · 열림 · feat(isaaclab): G1 FDM MPPI 충돌 직전 진단 (TP-0188) by Geonhee Lee">⇄ #337</span><span class="private-ref gh gh-open gh-pr" title="PR #338 · 열림 · feat(isaaclab): 기둥 벌점을 침투 깊이로 바꾼 개입 시험 (TP-0188) by Geonhee Lee">⇄ #338</span><span class="private-ref gh gh-open gh-pr" title="PR #339 · 열림 · feat(isaaclab): 같은 MPPI 표본을 두 모델로 잰 G1 갇힘 진단 (TP-0188) by Geonhee Lee">⇄ #339</span><span class="private-ref gh gh-open gh-pr" title="PR #340 · 열림 · feat(isaaclab): warm start 없이 뽑은 표본으로 G1 FDM 갇힘 진단 (TP-0188) by Geonhee Lee">⇄ #340</span><span class="private-ref gh gh-open gh-pr" title="PR #341 · 열림 · feat(isaaclab): G1 정책의 멈춤·돌기 응답과 두 모델 예측 (TP-0188) by Geonhee Lee">⇄ #341</span><span class="private-ref gh gh-open gh-pr" title="PR #342 · 열림 · feat(isaaclab): G1 FDM 팔의 비용 안전 여유 0.25 m 개입 시험 (TP-0188) by Geonhee Lee">⇄ #342</span><span class="private-ref gh gh-open gh-pr" title="PR #343 · 열림 · feat(isaaclab): G1 FDM 팔에서 부딪히는 표본을 거른 개입 시험 (TP-0188) by Geonhee Lee">⇄ #343</span><span class="private-ref gh gh-open gh-pr" title="PR #345 · 열림 · feat(isaaclab): G1 FDM MPPI가 더 부딪히는 원인과 3번 갱신 개선, FDM 학습·시험 절차 (TP-0188)">⇄ #345</span><span class="private-ref gh gh-open gh-pr" title="PR #346 · 열림 · feat(isaaclab): 평균 경로에 가장 가까운 표본 실행 시험, G1 FDM 팔 충돌 세 배 (TP-0188)">⇄ #346</span><span class="private-ref gh gh-open gh-pr" title="PR #347 · 열림 · docs(planner): G1 FDM 팔에 3번 갱신과 앞쪽 여유 시험 (TP-0188)">⇄ #347</span><span class="private-ref gh gh-open gh-pr" title="PR #348 · 열림 · feat(fdm): G1 FDM을 MPPI 표본 같은 흔들린 명령으로도 학습 (TP-0188)">⇄ #348</span><span class="private-ref gh gh-open gh-pr" title="PR #349 · 열림 · feat(fdm): MPPI 넘어짐 확률 비용 항, 넘어짐 짝 비교, 평균 경로 진단 (TP-0188)">⇄ #349</span><span class="private-ref gh gh-open gh-pr" title="PR #350 · 열림 · docs(planner): 흔들린 명령을 섞은 G1 FDM, 1번 갱신에서도 기구학과 바닥 안 (TP-0188)">⇄ #350</span><span class="private-ref gh gh-open gh-pr" title="PR #351 · 열림 · docs(planner): 1번 갱신 섞음 G1 FDM 학습 seed 1·2 (TP-0188)">⇄ #351</span><span class="private-ref gh gh-open gh-pr" title="PR #354 · 열림 · docs(planner): G1 기구학 팔 1번·3번 갱신 재실행 (TP-0188)">⇄ #354</span></span></label></li>
-<li class="todo-item" id="todo-TP-0043"><label><input type="checkbox" disabled > <span class="id">TP-0043</span> <span class="badge prio">P3</span> <span class="badge phase">P2</span> <span class="badge owner owner-claude">claude</span> sim-to-real 예측력 프로토콜 문서: 스택·실외 코스·지표·SRCC 판정 기준, 첫 주행 보정 기록 항목 (P2 R-F-012) · <code class="branch">p2/tp0043-sim2real-protocol</code> <span class=gh-row><span class="private-ref gh gh-open gh-pr" title="PR #361 · 열림 · docs(sim2real): sim-to-real 예측력 프로토콜 설계 (TP-0043)">⇄ #361</span></span></label></li>
+<li class="todo-item" id="todo-TP-0043"><label><input type="checkbox" disabled > <span class="id">TP-0043</span> <span class="badge prio">P3</span> <span class="badge phase">P2</span> <span class="badge owner owner-claude">claude</span> sim-to-real 예측력 프로토콜 문서: 스택·실외 코스·지표·SRCC 판정 기준, 첫 주행 보정 기록 항목 (P2 R-F-012) · <code class="branch">p2/tp0043-sim2real-protocol</code> <span class=gh-row><span class="private-ref gh gh-merged gh-pr" title="PR #361 · merge됨 · docs(sim2real): sim-to-real 예측력 프로토콜 설계 (TP-0043)">⇄ #361</span></span></label></li>
 </ul>
 <h3 class="status-h status-today">오늘 <span class="count">0</span></h3>
 <p class="empty">없음</p>
@@ -2305,7 +2305,7 @@ plant 전체(112·113)가 바퀴 지연만보다 나은 데에는 슬립이 걸�
 </ol>
 <p>SidewalkBench는 코드가 공개되면(현재 "coming soon") 평가 틀째로 쓸 수 있는지 다시 본다.</p>
 <h3>R-F-012 (설계) sim-to-real 예측력</h3>
-<p>실물 로봇이 생기기 전에 측정 방법을 먼저 정한다(<a class="tp tp-doing" href="#todo" data-tp="TP-0043" title="진행 중 · sim-to-real 예측력 프로토콜 문서: 스택·실외 코스·지표·SRCC 판정 기준, 첫 주행 보정 기록 항목 (P2 R-F-012) · PR #361(열림)">▶ TP-0043</a>). 실물 측정 자체는 P5다.</p>
+<p>실물 로봇이 생기기 전에 측정 방법을 먼저 정한다(<a class="tp tp-doing" href="#todo" data-tp="TP-0043" title="진행 중 · sim-to-real 예측력 프로토콜 문서: 스택·실외 코스·지표·SRCC 판정 기준, 첫 주행 보정 기록 항목 (P2 R-F-012) · PR #361(merge됨)">▶ TP-0043</a>). 실물 측정 자체는 P5다. 정한 방법은 <code>docs/design-sim2real-protocol.md</code>에 있다.</p>
 <ul>
 <li><strong>SRCC.</strong> 스택 4개 이상(guidance+mppi, planner_d+mppi, learned+mppi, +tracker 조합)을 같은 실외 코스에서 시뮬과 실물로 돌린다. 지표(성공,
   도달 시간, 개입)마다 시뮬·실물 값의 Pearson 상관을 잰다(Kadian 등, RA-L 2020). 상관이 낮으면 시뮬 허점을 찾아 고친다.</li>
@@ -42690,7 +42690,7 @@ CVPR 2019 챌린지 설정의 성공률 SRCC는 0.18이었다. 원인은 <strong
 (robot_localization)를 판정자로 두고, 그 추정 오차의 분포를 시뮬과 실물 사이 Wasserstein 거리로 비교했다.</p>
 <p><strong>travplan에 주는 의미.</strong> 실물이 생기면 <strong>스택 여러 개</strong>(guidance+mppi, planner_d+mppi, learned+mppi, +tracker 조합)를 같은 코스에서 시뮬과
 실물로 돌려 SRCC를 잰다. SRCC가 낮으면 시뮬의 허점을 찾아 고친다. TravMap도 판정자 방식으로 잴 수 있다. 같은 장소의 시뮬 LiDAR와 실물
-LiDAR로 만든 TravMap 비용을 참값과 비교해, 두 오차 분포의 거리를 본다.</p>
+LiDAR로 만든 TravMap 비용을 참값과 비교해, 두 오차 분포의 거리를 본다. 측정 절차(스택, 코스, 반복 수, 판정 기준, 첫 주행 보정 기록)는 <code>docs/design-sim2real-protocol.md</code>(TP-0043)에 정했다.</p>
 <details>
 <summary>자세히: SRCC와 판정자 기반 격차 지표</summary>
 <p><strong>SRCC.</strong> 방법 $i$의 시뮬 성능 $s_i$와 실물 성능 $r_i$(성공률, SPL 등)의 짝 $n$개에 대한 표본 Pearson 상관이다.</p>
@@ -66905,6 +66905,294 @@ $v t + v^2 / (2a) + m \le d_{\text{det}}$을 만족해야 한다. $a$ = 1.0 m/s�
 </tr>
 </tbody>
 </table></div>
+<div class="card md"><h1>TP-0043 설계: sim-to-real 예측력 프로토콜</h1>
+<p><strong>요약.</strong> 실물 로봇이 생기면 같은 실외 코스에서 스택 여섯 개를 시뮬과 실물로 돌린다. 그리고 시뮬의 순위가 실물의 순위를 맞히는지 잰다.
+<mark>판정의 중심은 성공률의 Spearman 순위 상관이고, 기준은 정확한 순열 검정의 단측 p ≤ 0.05다.</mark> 스택 여섯 개라면 ρ ≥ 0.829(순위 차 제곱합 6 이하)에 해당한다.
+Pearson 상관(SRCC, Kadian 등)은 함께 적되, 스택 수가 적으면 값 하나가 크게 흔들리므로 순위 상관과 bootstrap 구간으로 읽는다.
+첫 주행에서는 스워브 plant의 파라미터(<code>PlantConfig</code>)와 지연 설정을 맞출 기록을 먼저 남긴다. 보정이 끝난 plant로 시뮬을 돌려야 비교가 공정하다.</p>
+<p><code>docs/prd-p2.md</code> R-F-012의 설계다. 실물 측정 자체는 P5다(<code>docs/ARCHITECTURE.md</code>). SRCC의 배경과 선행 연구는 <code>docs/research-simulation.md</code> S.6.4에 있다.
+이 문서는 측정 방법만 정한다. 판정 기준의 숫자는 제안이고, 실물 측정 전에 사용자가 확정한다.
+R-F-012와 달라진 두 가지도 제안이다. Pearson 대신 Spearman을 판정의 중심에 두었고, 스택 목록에서 <code>learned+mppi</code>를 빼고 지금 쓰는 스택으로 바꾸었다.</p>
+<h2>1. 무엇을 재는가</h2>
+<p>질문은 하나다. <strong>시뮬에서 더 나은 스택이 실물에서도 더 나은가.</strong> 시뮬의 절대 성공률이 실물과 같을 필요는 없다.
+스택을 고르는 근거가 시뮬 벤치마크이므로, 시뮬이 순위를 맞히면 벤치마크는 쓸모가 있다. 순위를 못 맞히면 시뮬의 허점을 찾아 고친다(S.6.5).</p>
+<p>선행 연구가 보인 함정은 둘이다.</p>
+<ul>
+<li>Habitat에서는 충돌 때 벽을 따라 미끄러지는 시뮬 동작 하나 때문에 성공률 상관이 0.18이었다. 미끄러짐을 끄는 등 몇 가지를 바꾸자 0.844가 되었다(Kadian 등, S.6.4).</li>
+<li>1/10 축척 차량의 Planner·Controller 짝 대조에서는 횡추종과 부드러움 지표의 순위가 옮겨 갔다. 임무 시간 같은 종방향 지표와 Planner 효과는 옮겨 가지 않았다. 두 환경에 남긴 차이는 종방향 응답이었다(S.6.4).</li>
+</ul>
+<p>travplan의 L0에도 같은 종류의 낙관이 있다(S.6.5). 바퀴 지연이 그 예다. 지연을 모르는 MPPI는 plant에서 치명이 크게 늘었다(TP-0149).</p>
+<h2>2. 스택</h2>
+<p>스택은 시뮬에서 성적이 넓게 벌어지도록 고른다. 시뮬에서 비슷한 스택만 고르면 실물 잡음이 순위를 정하고, 상관은 무엇도 말해 주지 못한다.
+아래 표의 마지막 열은 지금 아는 수치다. 행마다 측정 조건(인식, 레벨, Planner)이 달라 서로 비교할 수 없고, 실제 코스에서 성적이 벌어진다는 근거도 아니다.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>스택</th>
+<th>왜 넣나</th>
+<th>시뮬에서 이미 아는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>planner_df+mppi_plant_lag</code></td>
+<td>배포 스택</td>
+<td>plant 기본 스택이다(TP-0150)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>planner_d+mppi_plant_lag</code></td>
+<td>연구 지표(Planner D 단독)</td>
+<td>plant 레벨 0에서 111/120, 배포 스택은 116/120이다(TP-0181)</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>guidance+mppi_plant_lag</code></td>
+<td>비학습 Planner 기준</td>
+<td>학습 Planner의 이득을 실물에서 확인한다</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>guidance+mppi</code></td>
+<td>지연을 모르는 rollout</td>
+<td>Controller <code>mppi</code>는 권장 L1 레벨 3 plant에서 Planner 셋을 합쳐 221/360, 치명 55건이다(TP-0149)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>guidance+mpc</code></td>
+<td>NMPC 갈래</td>
+<td>Controller <code>mpc</code>는 같은 조건에서 222/360, 치명 34건이다(TP-0152)</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>planner_d+tracker</code></td>
+<td>pure pursuit, 지형 회피 없음</td>
+<td>P0 운동학 벤치마크(4 시나리오 × 3 seed)에서 6/12였다</td>
+</tr>
+</tbody>
+</table>
+<p>1–3은 시뮬에서 서로 가깝다. 이 셋의 순위는 실물에서도 가를 수 없을 수 있다. 4–6은 그보다 나쁠 것으로 기대하지만, 레벨이 낮은 코스에서는 차이가 작을 수 있다.
+그래서 실물 전에 시뮬 쌍둥이에서 먼저 확인한다(5절의 사전 점검). 판정은 여섯 개 전체의 순위로 하고, 1–3 사이의 순위는 따로 적기만 한다.</p>
+<h2>3. 코스</h2>
+<p>시뮬 시나리오 넷(<code>sim/terrain.py</code>의 <code>SCENARIOS</code>)에 대응하는 실제 장소를 고른다. 장소마다 출발점과 목표를 바닥에 표시한다.</p>
+<table>
+<thead>
+<tr>
+<th>시뮬 시나리오</th>
+<th>실제 장소의 조건</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>curb_ramp</code></td>
+<td>연석과 연석 경사로가 있는 보도. 연석 높이와 경사로 폭을 잰다(시뮬 레벨 0은 0.15 m, 1.8 m)</td>
+</tr>
+<tr>
+<td><code>bumps_potholes</code></td>
+<td>과속 방지턱(시뮬 5 cm), 패인 곳(반지름 0.35 m, 깊이 0.12 m), 화분 같은 높은 물체(0.5 m)가 있는 보도</td>
+</tr>
+<tr>
+<td><code>slope_crossfall</code></td>
+<td>곧장 넘으면 경사·roll 한계를 넘는 둔덕(시뮬 높이 0.9 m)과 완만한 우회로, 횡단 경사(시뮬 레벨 0은 0.5 %)가 있는 곳</td>
+</tr>
+<tr>
+<td><code>random_mix</code></td>
+<td>상자 같은 고정 장애물(시뮬 0.4 m), 낮은 턱(3–15 cm), 완만한 언덕이 섞인 보도</td>
+</tr>
+</tbody>
+</table>
+<p><strong>시뮬 쌍둥이.</strong> 각 장소를 LiDAR로 스캔해 높이장을 만들고, 같은 출발점과 목표로 시뮬 지형을 만든다.
+<code>Terrain</code>은 높이장, 격자 정보, 출발점, 목표만 받으므로 담을 수는 있다. 하지만 스캔한 높이장을 읽어 들이는 함수는 아직 없다. 실물 측정 전에 따로 만든다.
+손으로 만든 네 시나리오와 쌍둥이 지형의 성적을 둘 다 적는다. 둘이 크게 다르면 시나리오 설계가 실제 장소를 대표하지 못한다는 뜻이다.</p>
+<h2>4. 지표와 실패 판정</h2>
+<p>에피소드마다 시뮬과 같은 지표를 남긴다(<code>eval/metrics.py</code>). 실물에서 잴 수 없는 것은 대응하는 기록으로 바꾼다.</p>
+<table>
+<thead>
+<tr>
+<th>지표</th>
+<th>시뮬</th>
+<th>실물</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>성공</td>
+<td>목표 0.3 m 안, 60 s 안</td>
+<td>같다. 위치는 외부 참값(RTK GNSS 또는 토털 스테이션)으로 잰다</td>
+</tr>
+<tr>
+<td>치명 실패(<code>lethal</code>)</td>
+<td>참 지도 비용 0.95 이상의 칸에 듦. 정적 장애물에 닿는 것도 여기 든다</td>
+<td>바퀴가 연석 아래로 빠짐, 보도를 벗어남, 정적 장애물에 닿음. 운용자가 멈춘 순간과 위치를 적는다</td>
+</tr>
+<tr>
+<td>전복 위험(<code>tip</code>)</td>
+<td>roll 0.30 rad 또는 pitch 0.35 rad 초과</td>
+<td>필터한 자세 추정의 roll·pitch가 같은 한계를 넘음</td>
+</tr>
+<tr>
+<td>충돌</td>
+<td>발자국과 보행자가 겹침</td>
+<td>사람이나 움직이는 물체와 접촉. 운용자 판정과 범퍼 신호</td>
+</tr>
+<tr>
+<td>시간 초과</td>
+<td>60 s</td>
+<td>같다</td>
+</tr>
+<tr>
+<td>개입</td>
+<td>없음</td>
+<td>운용자가 비상 정지나 수동 조종으로 끊은 횟수와 이유</td>
+</tr>
+<tr>
+<td>도달 시각, 경로 길이</td>
+<td>기록</td>
+<td>외부 참값 궤적에서 계산</td>
+</tr>
+<tr>
+<td>rms jerk, 최대 pitch</td>
+<td>기록</td>
+<td>jerk는 실제 body 속도에서, pitch는 필터한 자세 추정에서 계산</td>
+</tr>
+</tbody>
+</table>
+<p>개입은 실패로 센다. 이유(곧 부딪힘, 연석에서 빠질 것 같음, 사람 접근 등)를 함께 적어 시뮬의 실패 종류와 짝짓는다.
+안전을 위해 운용자는 언제든 끊을 수 있으므로, 실물의 치명 실패 수는 "끊지 않았다면 치명이었을 것"까지 포함한 상한으로 읽는다.</p>
+<h2>5. 반복 수와 실물 비교</h2>
+<p><strong>시뮬 조건.</strong> 판정에 쓰는 시뮬 값은 한 조건으로 고정한다. 쌍둥이 지형, 7절로 보정한 plant, 권장 L1 인식, 보행자 없음, seed 0–9 × <code>--rng-offset 0 1000 2000</code>이다.
+권장 L1을 쓰는 것은 실물도 LiDAR 지도로 달리기 때문이다. 손으로 만든 네 시나리오의 성적은 참고로만 적는다.
+쌍둥이 지형은 seed와 무관하게 같다. 그래서 여기서 seed는 지형을 바꾸지 않고 잡음만 바꾼다.
+seed가 바꾸는 잡음은 LiDAR·스테레오 측정 잡음, plant 슬립 잡음, 7절로 켠 지연 단계와 위치 추정 드리프트, Planner·Controller의 난수다(Planner·Controller는 seed + <code>--rng-offset</code>으로 시드한다).
+<code>--rng-offset</code>은 Planner·Controller의 난수만 바꾼다. 지금의 2층 비교에서는 seed가 지형까지 바꾸므로, 여기와는 다른 조건이다.</p>
+<p><strong>사전 점검(시뮬 쌍둥이).</strong> 실물 벤치마크 주행 전에 위 조건으로 여섯 스택을 모두 돈다.
+가장 좋은 스택과 가장 나쁜 스택의 성공률 차이가 0.3보다 작으면, 실물 20회로는 순위를 가를 수 없다(아래 표준오차). 그때는 스택을 바꾸거나 더 어려운 코스를 고른다.
+0.3은 필요조건일 뿐이다. 실물 성공률이 0.9에서 0.6까지 고르게 놓이고 시뮬 순위가 정확히 맞는다고 두고 모의하면, 6절의 순위 기준을 통과할 확률은 약 0.6이다.
+같은 모의에서 0.9에서 0.4까지 놓여 차이가 0.5면 약 0.88이다(스택마다 20회, 2000번 반복에서 0.63·0.88, 20000번 반복에서 0.61·0.88).
+검정력은 성공률이 놓인 높이에 따라서도 달라진다. 이 모의는 스택을 서로 독립인 이항 시행으로 두었고, 블록이 만드는 상관은 넣지 않았다. 0.3과 0.5 가운데 무엇을 쓸지는 제안이다.</p>
+<p><strong>에피소드 수.</strong> 스택마다 코스 넷 × 5회, 모두 20회를 돈다. 여섯 스택이면 120회다.
+성공률이 0.8일 때 20회의 표준오차는 약 0.09이고, 두 스택이 서로 독립이라면 차이의 표준오차는 약 0.13이다. 아래 블록 설계로 짝지으면 이 값은 달라진다. 그래서 실물에서 두 스택이 다르다고 말하려면 성공률 차이가 0.25쯤은 되어야 한다.</p>
+<p><strong>블록 설계.</strong> 코스 하나의 반복 한 번을 블록으로 둔다(코스 넷 × 5회, 블록 20개). 블록 안에서 여섯 스택을 무작위 순서로 연달아 돈다.
+그러면 날씨, 노면, 배터리, 보행자 같은 조건을 블록 안의 스택이 함께 겪는다. 두 스택은 같은 블록의 결과끼리 짝짓는다.
+짝 비교는 한쪽만 성공한 블록 수와 정확한 부호 검정으로 한다. 실물에는 판이 하나뿐이므로 2층의 잡음 바닥(한 팔의 판 사이 뒤집힘)은 없다.
+같은 스택을 다시 돈 판의 뒤집힘은 성공률에 따라 달라진다. 성공 확률이 에피소드마다 같으면 두 판 사이 기댓값은 2p(1−p)n이고, 에피소드마다 다르면 그보다 작다. 그래서 한 스택에서 잰 값을 다른 스택의 바닥으로 쓰지 않는다.
+대신 스택마다 성공률의 이항 95 % 구간을 함께 적는다.</p>
+<h2>6. 판정 기준 (제안)</h2>
+<table>
+<thead>
+<tr>
+<th>판정</th>
+<th>기준</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>순위가 옮겨 간다</td>
+<td>성공률 Spearman ρ의 정확한 순열 검정에서 단측 p ≤ 0.05</td>
+<td>동점이 없을 때 스택 6개는 ρ ≥ 0.829(p = 0.029), 5개는 0.90, 4개는 1.0이다</td>
+</tr>
+<tr>
+<td>값이 함께 움직인다</td>
+<td>Pearson SRCC ≥ 0.8, bootstrap 95 % 구간을 함께 적음</td>
+<td>Kadian 등이 허점을 고친 뒤 얻은 0.844와 같은 수준이다</td>
+</tr>
+<tr>
+<td>배포 선택이 유지된다</td>
+<td>시뮬 1위 스택이 실물에서 1위이거나, 실물 1위와의 블록 짝 비교에서 차이가 없음(부호 검정 p &gt; 0.05)</td>
+<td>벤치마크로 고른 기본값이 실물에서 뒤집히지 않아야 한다. 블록 20개에서는 이 검정이 약해 대부분 통과하므로, 한쪽만 성공한 블록 수도 함께 적는다</td>
+</tr>
+<tr>
+<td>안전 순위가 맞다</td>
+<td>치명 실패와 개입 수의 Spearman ρ를 따로 적음</td>
+<td>성공률이 같아도 실패 종류가 다를 수 있다</td>
+</tr>
+</tbody>
+</table>
+<p>성공률이 같은 스택이 있으면 평균 순위를 주고, p는 그 순위를 그대로 순열해 계산한다. 그래서 동점이 있으면 위의 ρ 경계가 조금 달라진다.
+Pearson 상관이 단측 5 %에서 우연과 구별되는 경계는 스택 4개에서 0.90, 5개에서 0.81, 6개에서 0.73이다(t 분포).
+스택 수가 적으면 경계가 높고, 스택 하나가 상관을 크게 바꾼다. 그래서 Pearson 값은 판정의 보조로 쓴다.
+bootstrap 구간은 상관을 다시 계산해 만든다. 실물 쪽은 코스마다 그 코스의 블록 번호를 한 번 뽑아 여섯 스택에 함께 쓰고(코스별 층화), 시뮬 쪽도 코스마다 (seed, 오프셋) 번호를 한 번 뽑아 여섯 스택에 함께 쓴다. 시뮬도 스택끼리 같은 코스·seed·오프셋으로 짝지어 있기 때문이다.
+도달 시각과 rms jerk의 상관도 같은 표에 적는다. 1/10 축척 연구에서는 부드러움 지표는 옮겨 갔지만 임무 시간 같은 종방향 지표는 옮겨 가지 않았다. 여기서도 도달 시각은 갈릴 수 있다.</p>
+<p><strong>기준에 못 미치면.</strong> 순위가 어긋난 스택 짝을 골라 실패 장면을 시뮬 쌍둥이에서 다시 돌린다. 그리고 S.6.5 표의 가정을 하나씩 의심한다.
+가장 먼저 볼 것은 plant 보정이 맞는지, 인식(L0와 L1)의 차이인지, 보행자와 같은 동적 요소인지다.</p>
+<h2>7. 첫 주행 보정 기록</h2>
+<p>벤치마크 전에 하는 첫 주행에서 아래를 기록한다. 이 기록으로 <code>robot/plant.py</code>의 <code>PlantConfig</code>와 <code>robot/swerve.py</code>의 <code>SwerveLimits</code>, 벤치마크의 지연 옵션을 맞춘다.
+토픽 이름은 실물 소프트웨어에 맞추고, 모든 기록은 같은 시계로 시각을 단다.</p>
+<p><strong>기록 항목</strong></p>
+<ul>
+<li>body twist 명령(vx, vy, ωz)과 시각</li>
+<li>실제 body twist: 외부 참값 궤적, 바퀴 오도메트리, IMU</li>
+<li>모듈마다 조향각 명령과 측정값, 바퀴 속도 명령과 측정값</li>
+<li>단계별 시각: 센서 시각, 지도 갱신, 계획 완료, 명령 발행, 바퀴가 응답하기 시작한 시각</li>
+<li>지형: 지나간 칸의 경사와 거칠기(TravMap 채널), 노면 종류</li>
+<li>배터리 전압, 적재 무게</li>
+</ul>
+<p><strong>주행 시험과 맞출 파라미터</strong></p>
+<table>
+<thead>
+<tr>
+<th>시험</th>
+<th>맞출 파라미터</th>
+<th>시뮬 쪽 위치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>vx·vy·ωz 계단 명령, 크기 셋 × 3회</td>
+<td>1차 지연 시상수</td>
+<td><code>PlantConfig.actuator_lag_s</code>(지금 0.2 s)</td>
+</tr>
+<tr>
+<td>같은 계단의 최대 기울기</td>
+<td>축별 가속 한계</td>
+<td><code>SwerveLimits.a_max</code></td>
+</tr>
+<tr>
+<td>최고 속도까지 가속</td>
+<td>축별 속도 한계, 후진 한계</td>
+<td><code>SwerveLimits.v_max</code>, <code>v_min_x</code></td>
+</tr>
+<tr>
+<td>제자리에서 조향 뒤집기</td>
+<td>조향 속도, 조향 한계</td>
+<td><code>steer_rate_rad_s</code>(5.0), <code>steer_limit_rad</code>(56.2°)</td>
+</tr>
+<tr>
+<td>평지 직진</td>
+<td>바퀴 반지름, 최대 바퀴 속도</td>
+<td><code>wheel_radius_m</code>, <code>wheel_speed_max_rad_s</code></td>
+</tr>
+<tr>
+<td>경사로·거친 면 직진</td>
+<td>슬립 회귀 계수</td>
+<td><code>slip_slope</code>, <code>slip_rough</code>, <code>slip_max</code>, <code>slip_noise</code></td>
+</tr>
+<tr>
+<td>명령에서 응답까지의 지연</td>
+<td>단계별 지연</td>
+<td>벤치마크 <code>--latency</code></td>
+</tr>
+<tr>
+<td>직진·회전 중 위치 추정 오차</td>
+<td>위치 드리프트</td>
+<td>벤치마크 <code>--pose-drift</code></td>
+</tr>
+</tbody>
+</table>
+<p>슬립은 지연을 먼저 맞춘 뒤에 맞춘다. 지연이 남아 있으면 덜 간 거리가 슬립으로 잘못 잡힌다.
+지연을 뺀 실제 이동량이 명령보다 줄어든 비율을 지형 경사와 거칠기에 회귀한다. plant의 식이 <code>s = slip_slope·|경사| + slip_rough·|거칠기|</code>이기 때문이다.
+보정 전후의 plant로 같은 첫 주행 명령을 다시 먹여 1 s 위치 오차를 비교한다. 보정 뒤 오차가 줄지 않으면 plant 식 자체를 고쳐야 한다.</p>
+<h2>8. 이 문서가 여는 일</h2>
+<ul>
+<li>스캔 높이장을 <code>Terrain</code>으로 읽는 함수(3절). 실물 측정 전에 필요하다.</li>
+<li>실물 기록을 <code>metrics.csv</code>와 같은 열로 바꾸는 변환기. 코스를 <code>scenario</code>, 블록의 반복 번호를 <code>seed</code>에 넣으면 <code>scripts/paired_success.py</code>의 짝 비교(한쪽만 성공한 수, 부호 검정)를 한 판씩 쓸 수 있다. 판이 하나라 그 출력의 잡음 바닥은 비어 있다.</li>
+<li>보정 값을 벤치마크에 넣는 길(7절). 지금 <code>scripts/run_benchmark.py</code>는 plant를 <code>PlantConfig()</code> 기본값으로 만들고, <code>mppi_plant_lag</code>의 rollout 모델(<code>LagSlipSwerveModel</code>)과 <code>mpc_lag</code>도 같은 기본값을 따로 읽는다.
+  <code>SwerveLimits</code>도 쓰는 곳마다 기본값이다. 보정 값을 한 곳에서 받아 plant와 Controller에 함께 넘겨야 둘의 지연이 어긋나지 않는다.</li>
+<li>판정 기준 숫자(6절)의 사용자 확정.</li>
+</ul></div>
 <div class="card md"><h1>설계: Playground·사이트 UX 개선 계획(taekyung.me 데모 참조)</h1>
 <p><strong>요약.</strong> taekyung.me의 데모에서 travplan이 가져올 것은 겉모습이 아니라 실험을 건네고, 나란히 비교하고, 되짚는 도구다.
 <mark>가장 먼저 할 것은 설정 전체를 담아 그대로 재현되는 Playground 링크와, 완료 TP가 잘려 나가지 않는 진행 원장이다.</mark>

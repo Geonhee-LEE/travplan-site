@@ -1155,7 +1155,7 @@ CVPR 2019 챌린지 설정의 성공률 SRCC는 0.18이었다. 원인은 **충�
 
 **travplan에 주는 의미.** 실물이 생기면 **스택 여러 개**(guidance+mppi, planner_d+mppi, learned+mppi, +tracker 조합)를 같은 코스에서 시뮬과
 실물로 돌려 SRCC를 잰다. SRCC가 낮으면 시뮬의 허점을 찾아 고친다. TravMap도 판정자 방식으로 잴 수 있다. 같은 장소의 시뮬 LiDAR와 실물
-LiDAR로 만든 TravMap 비용을 참값과 비교해, 두 오차 분포의 거리를 본다.
+LiDAR로 만든 TravMap 비용을 참값과 비교해, 두 오차 분포의 거리를 본다. 측정 절차(스택, 코스, 반복 수, 판정 기준, 첫 주행 보정 기록)는 `docs/design-sim2real-protocol.md`(TP-0043)에 정했다.
 
 <details markdown="1">
 <summary>자세히: SRCC와 판정자 기반 격차 지표</summary>
