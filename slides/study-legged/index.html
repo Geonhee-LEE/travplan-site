@@ -255,17 +255,17 @@ section.t.divider h2 { font-size:80px; }
 <aside>이 덱은 휴머노이드와 4족 로봇의 내비게이션을 처음 공부하는 사람을 위한 개념 덱이다. 다리 로봇은 바퀴 로봇보다 아래 층이 훨씬 복잡해서, "위 층이 무엇을 넘기고 아래 층이 그것을 해낼 수 있는가"라는 질문이 분명하게 드러난다. 2025–2026 연구들을 이 두 질문으로 정리한다.</aside>
 </section>
 <section id="agenda" class="t">
-<div class="head"><p class="kicker">순서</p><h2>경계, 지형, 전신, 긴 작업의 네 갈래로 간다</h2></div>
+<div class="head"><p class="kicker">순서</p><h2>기초 개념을 다진 뒤 경계·지형·전신·긴 작업으로 간다</h2></div>
 <table style="font-size:29px">
 <tr><th>장</th><th>주제</th><th>답하는 질문</th></tr>
-<tr><td>0</td><td>시작</td><td>보행의 기초는? 분야마다 어떤 방식이 대세인가?</td></tr>
+<tr><td>0</td><td>기초 개념</td><td>몸은 어떻게 서고 걷나? 보행 정책은 무엇을 보고 무엇을 내나? 분야마다 어떤 방식이 대세인가?</td></tr>
 <tr><td>1</td><td>층 사이의 경계</td><td>내비 층은 보행 층에 무엇을 넘기나? 경계를 내리면?</td></tr>
 <tr><td>2</td><td>지형을 보는 보행</td><td>어디를 볼지는 어떻게 정하나? teacher–student 증류란?</td></tr>
 <tr><td>3</td><td>전신 제어와 투영</td><td>사람 동작을 어떻게 로봇에, 지형에 맞추나? 출력은 어떻게 고치나?</td></tr>
 <tr><td>4</td><td>장시간 자율</td><td>긴 작업은 왜 어렵고, 층을 어떻게 쌓나?</td></tr>
 <tr><td>5</td><td>정리</td><td>비교표, 공통점, 장단점, 공부 순서</td></tr>
 </table>
-<aside>다리 로봇 연구는 양이 많고 빠르게 바뀐다. 개별 논문을 외우기보다, 각 연구가 층 사이의 경계를 어디에 두었는지, 아래 층의 실행 가능성을 어떻게 맞췄는지를 보면 비교가 쉬워진다. 이 덱은 그 두 질문을 따라간다.</aside>
+<aside>0장은 다리 로봇의 기초를 한 장씩 본다. 몸과 균형, 제어와 학습, 추정의 순서다. 다리 로봇 연구는 양이 많고 빠르게 바뀐다. 개별 논문을 외우기보다, 각 연구가 층 사이의 경계를 어디에 두었는지, 아래 층의 실행 가능성을 어떻게 맞췄는지를 보면 비교가 쉬워진다. 이 덱은 그 두 질문을 따라간다.</aside>
 </section>
 <section id="course" class="t">
 <div class="head"><p class="kicker">0 · 커리큘럼 7/7</p><h2>마지막 덱: 앞의 여섯 덱을 한 로봇에 모은다</h2></div>
@@ -275,17 +275,109 @@ section.t.divider h2 { font-size:80px; }
 </div>
 <aside>마지막 덱이다. 다리 로봇은 인식의 높이 지도, 제어의 층 구조, 강화학습의 PPO와 증류, 시뮬레이션의 도메인 랜덤화를 모두 쓴다. 그래서 앞의 여섯 덱을 본 뒤에 보면 각 연구가 어느 층을 바꿨는지 쉽게 읽힌다. 이 덱의 질문, 즉 층을 어디서 나누고 학습한 출력을 어떻게 실행 가능하게 만드느냐는 앞의 덱 전체를 다시 보는 틀이 되기도 한다. 일곱 덱 전체의 순서와 10주 계획은 로드맵 덱에 있다.</aside>
 </section>
-<section id="prereq" class="t">
-<div class="head"><p class="kicker">0 · 배경지식</p><h2>지지 영역, proprioception, 강화학습, 모방이면 이 덱을 따라올 수 있다</h2></div>
-<figure><img src="img/support.webp" style="height:300px"><figcaption>위에서 본 발과 지지 영역(support polygon, 초록), 무게중심의 투영(빨강 ×). 지지 영역이 좁을수록 움직임으로 균형을 잡아야 한다</figcaption></figure>
+<section id="bg-map" class="t">
+<div class="head"><p class="kicker">0 · 기초 · 지도</p><h2>기초 개념은 몸·균형·제어·학습·추정의 다섯 묶음이다</h2></div>
+<figure><img src="img/bgmap.webp" style="height:430px"><figcaption>다섯 묶음은 왼쪽에서 오른쪽으로 쌓인다. 아래 네 장은 이 개념들을 전제하고 바로 연구로 들어간다</figcaption></figure>
 <div class="grid2">
-<div class="card bl"><span class="tag bl">proprioception vs exteroception</span><p>관절각·IMU(몸 안)는 늘 믿을 만하고, 깊이·LiDAR(몸 밖)는 가려지고 잡음이 있다. 보행 정책은 둘을 섞는다.</p></div>
-<div class="card or"><span class="tag or">학습 보행</span><p>시뮬레이터 수천 개 병렬 환경에서 PPO로 관절 목표를 배우고, 도메인 랜덤화로 실물에 옮긴다.</p></div>
+<div class="card or"><span class="tag or">이 블록에서 새로 보는 것</span><p>기구학과 걸음새. 지지 영역, capture point, 마찰 원뿔. 모델 기반 보행 제어와 관절 PD. 보행 RL의 설정과 DAgger. 상태 추정과 발 디딜 곳.</p></div>
+<div class="card bl"><span class="tag bl">다른 덱에서 가져올 것</span><p>PPO는 5 강화학습 덱 2장, 도메인 랜덤화는 6 시뮬레이션 덱 3장, 높이 지도 융합은 1 인식 덱 1장, 이력으로 적응하는 RMA는 3 제어 덱 4장에 있다.</p></div>
 </div>
-<aside>다리 로봇은 땅에 닿은 발이 만드는 지지 영역 안에 무게중심을 두거나, 그렇지 못하면 다음 발을 제때 놓아 균형을 잡는다. 4족의 걷기(walk)는 다리 셋이 땅에 있어 멈춰도 서 있지만, trot이나 이족 보행은 지지 영역이 선분이나 발 하나라 움직임으로 균형을 잡는다. 그래서 다리 로봇의 아래 층은 바퀴보다 훨씬 복잡하고, 지금은 대부분 시뮬레이터에서 강화학습으로 배운다. 몸 안의 감각과 몸 밖의 감각을 어떻게 섞을지도 핵심 설계다.</aside>
+<aside>이 덱의 연구들은 다리 로봇의 기초를 안다고 보고 바로 층과 경계, 지형 보행, 전신 제어로 들어간다. 그래서 먼저 다섯 묶음의 기초를 짧게 훑는다. 몸은 떠 있는 몸통과 관절의 기구학, 그리고 걸음새다. 균형과 접촉은 지지 영역, capture point, 마찰 원뿔이다. 제어는 모델 기반 보행 제어와, 학습 정책 아래에서 도는 관절 PD다. 학습은 보행 RL의 관측, 행동, 보상과 DAgger다. 추정은 IMU와 디딘 발로 하는 위치 추정과 높이 지도다. 다른 덱에서 이미 다룬 PPO, 도메인 랜덤화, 높이 지도 융합, 이력 적응은 그 덱을 가리키기만 한다.</aside>
+</section>
+<section id="bg-body" class="t">
+<div class="head"><p class="kicker">0 · 기초 · 몸과 기구학</p><h2>몸통은 떠 있고, 다리로 땅을 밀어야만 움직인다</h2></div>
+<div class="math">$$q = (p,\ R,\ q_1, \dots, q_n), \qquad \dot p_{\mathrm{foot}} = J(q)\,\dot q, \qquad \tau = J(q)^\top f$$</div>
+<figure><img src="img/legik.webp" style="height:370px"><figcaption>(a) 평면 다리 하나의 역기구학: 같은 발 위치에 해가 둘이고, 닿지 않는 곳에는 해가 없다 (b) 같은 힘을 버틸 때 웅크릴수록 무릎 토크가 커진다</figcaption></figure>
+<div class="grid3">
+<div class="card bl"><span class="tag bl">떠 있는 몸통</span><p>몸통의 6자유도에는 모터가 없다. 4족은 흔히 관절이 12개다. 몸통은 발로 땅을 밀어서만 움직인다.</p></div>
+<div class="card gr"><span class="tag gr">FK와 IK</span><p>FK는 관절각에서 발 위치를, IK는 그 반대를 구한다. IK는 해가 둘이거나(무릎 방향) 없을 수 있다.</p></div>
+<div class="card or"><span class="tag or">야코비안</span><p>J는 관절 속도를 발 속도로, 그 전치는 발의 힘 f를 관절 토크로 바꾼다. 그래서 자세가 토크를 정한다.</p></div>
+</div>
+<aside>다리 로봇의 상태는 몸통의 위치와 자세 여섯 개에 관절각을 더한 것이다. 몸통에 직접 힘을 주는 모터는 없고, 몸통은 발이 땅을 미는 반작용으로 움직인다. 바퀴 로봇도 땅과의 마찰로 움직이지만, 바퀴는 접촉이 늘 이어지고 구름 구속이 있어 몸통 속도를 바로 명령하듯 다룰 수 있다. 다리는 접촉이 끊겨 언제 어디를 디딜지 정해야 하고, 그것이 제어의 핵심이다. 다리 하나의 기구학은 관절각과 발 위치를 잇는다. 발 위치에서 관절각을 구하는 역기구학은 해가 둘일 수 있다. 무릎을 앞으로 굽히느냐 뒤로 굽히느냐다. 야코비안은 속도를 잇고, 그 전치는 힘을 토크로 바꾼다. 오른쪽 그림처럼 같은 무게를 버텨도 웅크릴수록 무릎 토크가 커진다. 힘이 고관절을 지나도록 발을 놓으면 고관절 토크는 0이다.</aside>
+</section>
+<section id="bg-gait" class="t">
+<div class="head"><p class="kicker">0 · 기초 · 걸음새</p><h2>걸음새는 다리마다 디디고 드는 시간표다</h2></div>
+<figure><img src="img/gait.webp" style="height:410px"><figcaption>4족의 네 걸음새. 파랑은 디딤, 빈칸은 흔듦이고 아래 줄은 땅에 닿은 다리 수다. 바운드는 β가 0.5보다 작아 네 발이 모두 뜨는 구간이 있다</figcaption></figure>
+<div class="grid3">
+<div class="card bl"><span class="tag bl">디딤과 흔듦</span><p>디딘 다리는 몸을 받치고 밀고, 흔드는 다리는 다음 자리로 간다. β는 한 주기에서 디딤의 비율이다.</p></div>
+<div class="card gr"><span class="tag gr">정적과 동적</span><p>정적 걸음에는 β ≥ 0.75가 필요하다. 다리를 하나씩 들고 무게중심을 남은 삼각형 안에 두면 멈춰도 선다.</p></div>
+<div class="card or"><span class="tag or">학습 정책에서는</span><p>보상(발 공중 시간, 에너지)에서 걸음새가 저절로 생긴다. 주기 신호를 관측에 넣어 지정하기도 한다.</p></div>
+</div>
+<aside>걸음새는 각 다리가 언제 땅을 딛고 언제 드는지를 정한 시간표다. 그림의 네 걸음새는 다리 사이의 위상만 다르다. 평보(walk)는 한 번에 다리 하나만 들어 늘 셋이 땅에 있다. 무게중심을 그 셋이 만든 삼각형 안에 두면 언제 멈춰도 넘어지지 않는다. 디딤 비율 0.75 이상은 정적 걸음의 필요조건일 뿐이다. 대각 쌍을 함께 들면 비율이 같아도 다리 둘만 남는다. 속보는 대각선 두 다리가 함께 움직이고, 측대보는 같은 쪽 두 다리가, 바운드는 앞다리 둘과 뒷다리 둘이 함께 움직인다. 디딤 비율이 작아질수록 빠르게 갈 수 있지만, 땅에 있는 다리가 적어 움직임으로 균형을 잡아야 한다. 고전 제어는 걸음새 일정을 먼저 정하고 그 위에서 힘을 계획한다. 학습 정책은 보상에서 걸음새가 저절로 생기는 경우가 많다.</aside>
+</section>
+<section id="prereq" class="t">
+<div class="head"><p class="kicker">0 · 기초 · 지지 영역</p><h2>무게중심이 지지 영역 안에 있으면 멈춰도 선다</h2></div>
+<figure><img src="img/support.webp" style="height:380px"><figcaption>위에서 본 발과 지지 영역(support polygon, 초록), 무게중심의 투영(빨강 ×). 지지 영역이 좁을수록 움직임으로 균형을 잡아야 한다</figcaption></figure>
+<div class="grid2">
+<div class="card gr"><span class="tag gr">정적 안정</span><p>무게중심의 투영이 디딘 발들이 만든 다각형 안에 있다. 천천히 걸으면 언제 멈춰도 넘어지지 않는다.</p></div>
+<div class="card or"><span class="tag or">동적 안정</span><p>지지 영역이 선분이나 발 하나면 무게중심은 곧 밖으로 나간다. 다음 발을 제때 놓아 넘어짐을 이어서 막는다. 다음 장의 capture point가 그 자리를 정한다.</p></div>
+</div>
+<aside>다리 로봇은 땅에 닿은 발이 만드는 지지 영역 안에 무게중심을 두거나, 그렇지 못하면 다음 발을 제때 놓아 균형을 잡는다. 4족의 평보(walk)는 다리 셋이 땅에 있고 무게중심을 그 삼각형 안에 두어 멈춰도 서 있지만, 속보나 이족 보행은 지지 영역이 선분이나 발 하나라 움직임으로 균형을 잡는다. 이것이 정적 안정과 동적 안정의 차이다. 빠른 보행은 거의 모두 동적 안정이다. 그래서 다음 장에서 발을 어디에 놓아야 멈출 수 있는지를 본다.</aside>
+</section>
+<section id="bg-balance" class="t">
+<div class="head"><p class="kicker">0 · 기초 · 균형</p><h2>멈출 수 없으면 capture point에 발을 놓아 균형을 잡는다</h2></div>
+<div class="math">$$\ddot x = \omega^2 (x - p), \qquad \omega = \sqrt{g / z_0}, \qquad \xi = x + \dot x / \omega$$</div>
+<figure><img src="img/lipm.webp" style="height:350px"><figcaption>(a) 같은 처음 상태에서 발을 놓는 곳 p만 바꾼 선형 역진자 (b) 무게중심 높이를 일정하게 둔 발 하나 위의 몸</figcaption></figure>
+<div class="grid3">
+<div class="card bl"><span class="tag bl">선형 역진자(LIPM)</span><p>무게중심 높이 \(z_0\)를 일정하게 두면 몸은 발에서 멀어지는 쪽으로 지수적으로 가속한다.</p></div>
+<div class="card gr"><span class="tag gr">capture point ξ</span><p>그 자리에 디디면 발 바로 위에서 멈춘다. 짧게 디디면 앞으로, 멀리 디디면 뒤로 간다(그림 a).</p></div>
+<div class="card or"><span class="tag or">ZMP</span><p>접촉 힘의 합이 수평 모멘트를 내지 않는 땅 위의 점이다. 늘 지지 영역 안에 있다.</p></div>
+</div>
+<div class="foot" data-foot><p>Kajita 외, 3D Linear Inverted Pendulum Mode (IROS 2001) · Pratt 외, Capture Point (Humanoids 2006) · Vukobratović·Borovac, Zero-moment point (IJHR 2004)</p></div>
+<aside>동적으로 걷는 로봇은 늘 넘어지는 중이다. 무게중심 높이를 일정하게 두면 발 하나 위의 몸은 선형 역진자가 되고, 발에서 멀어질수록 더 빨리 멀어진다. capture point는 지금 위치에서 속도를 ω로 나눈 만큼 앞선 곳이고, 그 자리에 발을 놓으면 몸이 발 위에서 멈춘다. 그보다 짧게 놓으면 계속 앞으로 넘어가 다음 발이 또 필요하고, 멀리 놓으면 뒤로 돌아온다. 밀려도 넘어지지 않으려면 capture point로 발을 옮기면 된다. ZMP는 고전 휴머노이드 보행의 기준이다. 발바닥이 땅을 미는 힘의 중심이라고 보면 되고, 지지 영역 밖으로는 나갈 수 없다. 학습 정책은 이 식을 직접 쓰지 않지만, 정책이 하는 일을 이해하는 데 이 그림이 기준이 된다.</aside>
+</section>
+<section id="bg-contact" class="t">
+<div class="head"><p class="kicker">0 · 기초 · 접촉</p><h2>발은 밀기만 하고, 마찰 원뿔 밖으로는 미끄러진다</h2></div>
+<div class="math">$$f_n \ge 0, \qquad \lVert f_t \rVert \le \mu\, f_n$$</div>
+<figure><img src="img/friction.webp" style="height:370px"><figcaption>(a) 같은 발의 힘이 마찰이 큰 바닥에서는 원뿔 안, 작은 바닥에서는 원뿔 밖이다 (b) 높이를 유지하며 모든 발이 마찰로만 밀면, 낼 수 있는 수평 가속은 μg다</figcaption></figure>
+<div class="grid3">
+<div class="card bl"><span class="tag bl">한 방향 접촉</span><p>발은 땅을 당기지 못해 수직 힘이 0 이상이다. 그래서 몸의 아래쪽 가속은 g를 넘지 못한다.</p></div>
+<div class="card gr"><span class="tag gr">마찰 원뿔</span><p>접선 힘은 수직 힘의 μ배까지다. QP에서는 원뿔을 네 면의 피라미드로 근사한다.</p></div>
+<div class="card or"><span class="tag or">그래서</span><p>미끄러운 바닥에서는 급가속을 못 한다. 경사에 서 있으려면 μ가 경사각의 tan 이상이어야 한다.</p></div>
+</div>
+<aside>다리 로봇이 쓸 수 있는 힘은 발과 땅 사이의 접촉 힘뿐이고, 이 힘에는 두 가지 한계가 있다. 첫째, 발은 밀기만 하고 당기지 못한다. 둘째, 옆으로 미는 힘은 마찰 계수 곱하기 수직 힘을 넘지 못하고, 넘으면 미끄러진다. 이 둘을 합친 것이 마찰 원뿔이다. 모델 기반 제어는 이 원뿔을 제약으로 넣고, 계산을 위해 피라미드로 근사한다. 학습 정책은 마찰을 넓게 랜덤화한 시뮬에서 배워 이 한계를 몸으로 익힌다. 오른쪽 그림처럼 마찰 계수가 작으면 낼 수 있는 가속도 작다. 젖은 바닥에서 천천히 걸어야 하는 이유다.</aside>
+</section>
+<section id="bg-mbc" class="t">
+<div class="head"><p class="kicker">0 · 기초 · 모델 기반 보행 제어</p><h2>모델 기반 보행은 몸통 MPC가 발 힘을, 전신 QP가 토크를 정한다</h2></div>
+<figure><img src="img/mbc.webp" style="height:360px"><figcaption>위: 모델 기반 보행 제어의 층. 아래: 학습 기반 보행. 학습 정책은 위 줄의 여러 상자를 신경망 하나로 바꾸고, 그 아래에 관절 PD만 남긴다</figcaption></figure>
+<div class="math">$$p_{\mathrm{foot}} = p_{\mathrm{hip}} + \tfrac{T_{st}}{2}\, v + k\,(v - v^{\mathrm{cmd}})$$</div>
+<div class="grid3">
+<div class="card bl"><span class="tag bl">발 위치와 몸통 MPC</span><p>발은 속도에 비례한 곳에 둔다(위 식). 발 힘은 몸을 강체 하나로 본 MPC가 마찰 원뿔 안에서 계획한다.</p></div>
+<div class="card or"><span class="tag or">전신 QP</span><p>발 힘과 몸통 가속을 지키는 관절 토크를 수백 Hz–1 kHz로 푼다. Cheetah 3에는 이 층이 없었다.</p></div>
+<div class="card gr"><span class="tag gr">학습 기반과 견주면</span><p>해석과 제약이 분명하고 학습이 필요 없다. 대신 모델과 접촉 일정이 맞아야 한다.</p></div>
+</div>
+<div class="foot" data-foot><p>Raibert, Legged Robots That Balance (1986) · Di Carlo 외, MIT Cheetah 3 convex MPC (IROS 2018): 지평 최대 0.5 s를 20–30 Hz로 풀었다</p></div>
+<aside>학습 보행 이전의 표준 구조다. 걸음새 일정이 어느 발이 언제 디딜지를 정하고, Raibert의 휴리스틱이 속도에 맞춰 발 놓을 곳을 정한다. 몸통 MPC는 몸 전체를 강체 하나로 단순화해, 마찰 원뿔 안에서 몸통을 원하는 대로 움직일 발 힘을 수십 Hz로 계획한다. 이 문제를 볼록 최적화로 만들어 빠르게 푼 것이 MIT Cheetah 3의 방식이다. Cheetah 3는 그 발 힘을 야코비안 전치로 바로 관절 토크로 바꿨다. 그 뒤의 연구들은 전신 QP를 더해, 발 힘과 몸통 가속을 지키는 관절 토크를 수백 Hz에서 1 kHz로 푼다. 학습 기반 보행은 위 줄의 여러 상자를 신경망 하나로 바꾸고, 관절 PD만 남긴다. 분야별 대세 장에서 4족이 모델 기반에서 RL로 옮겨 간 이유가 이 비교다.</aside>
+</section>
+<section id="bg-pd" class="t">
+<div class="head"><p class="kicker">0 · 기초 · 관절 PD</p><h2>정책은 토크가 아니라 관절 목표를 내고, PD가 토크로 바꾼다</h2></div>
+<div class="math">$$q^* = q_0 + s\,a, \qquad \tau = K_p (q^* - q) - K_d\, \dot q$$</div>
+<figure><img src="img/pd.webp" style="height:370px"><figcaption>(a) 부하를 버티는 관절의 계단 응답: Kp가 작으면 처지고, Kd가 모자라면 떤다 (b) 정책은 느린 주기로 목표만 바꾸고, PD가 그 계단을 매끄럽게 따라간다</figcaption></figure>
+<div class="grid3">
+<div class="card gr"><span class="tag gr">왜 관절 목표인가</span><p>a는 기본 자세 \(q_0\)에 더할 차이다. 빠른 PD가 관절을 붙잡아 주어, 정책은 수십 Hz로 목표만 바꾸면 된다.</p></div>
+<div class="card bl"><span class="tag bl">Kp와 Kd</span><p>Kp가 작으면 부하에 처지고(그림 a 점선), 크면 지연에 민감하다. Kd가 모자라면 떤다.</p></div>
+<div class="card or"><span class="tag or">시뮬과 실물의 틈</span><p>실제 모터는 PD 식과 다르게 움직인다. actuator network나 게인과 지연의 랜덤화로 메운다.</p></div>
+</div>
+<div class="foot" data-foot><p>Hwangbo 외, Learning agile and dynamic motor skills, arXiv:1901.08652</p></div>
+<aside>학습 보행 정책이 내는 것은 대부분 관절 목표다. 정확히는 기본 자세에 더할 차이에 배율을 곱한 것이다. 그 목표를 PD 제어기가 정책보다 빠른 주기로 따라가며 토크를 만든다. 이렇게 나누면 정책은 느린 주기로 큰 그림만 정하고, 빠른 안정화는 PD가 맡는다. 게인의 선택은 성격을 바꾼다. 왼쪽 그림처럼 Kp가 작으면 부하에 처지고, 그 처짐은 부하를 Kp로 나눈 만큼이다. 정책은 이 처짐까지 감안한 목표를 배운다. 실물의 모터는 마찰과 지연이 있어 이 식과 다르게 움직이는데, 이 차이가 시뮬과 실물의 틈의 큰 부분이다.</aside>
+</section>
+<section id="bg-rl" class="t">
+<div class="head"><p class="kicker">0 · 기초 · 보행 RL 설정</p><h2>보행 정책은 몸 상태와 속도 명령을 보고, 명령 추종에 보상받는다</h2></div>
+<div class="math">$$r_{\mathrm{track}} = \exp\!\left(-\lVert v^{\mathrm{cmd}}_{xy} - v_{xy} \rVert^2 / \sigma\right)$$</div>
+<table style="font-size:25px">
+<tr><th>항목</th><th>흔한 선택</th><th>메모</th></tr>
+<tr><td>관측</td><td>몸통 속도와 각속도, 중력 방향, 속도 명령, 관절 위치와 속도, 직전 행동, 높이 스캔</td><td>몸통 속도는 실물에서 추정값이라 빼고 이력으로 대신하기도 한다</td></tr>
+<tr><td>행동</td><td>관절 목표의 차이(4족은 12개)</td><td>앞 장의 PD가 토크로 바꾼다</td></tr>
+<tr><td>보상</td><td>속도 추종(위 식) + 토크, 관절 가속, 행동 변화, 충돌, 자세의 페널티와 발 공중 시간</td><td>추종 항이 주인공이고, 나머지가 움직임을 다듬는다</td></tr>
+<tr><td>종료</td><td>몸통이 땅에 닿음, 시간 초과</td><td>넘어지면 그 뒤의 보상을 잃는다</td></tr>
+<tr><td>커리큘럼</td><td>잘 걸은 로봇은 더 어려운 지형 칸으로 옮긴다</td><td>다음 장 영상의 계단 피라미드</td></tr>
+<tr><td>랜덤화</td><td>마찰, 질량, 밀기, 모터 세기, 관측 잡음</td><td>6 시뮬레이션 덱 3장</td></tr>
+</table>
+<div class="foot" data-foot><p>Rudin 외, Learning to Walk in Minutes, arXiv:2109.11978 (legged_gym)</p></div>
+<aside>보행 RL은 대부분 이 표의 설정을 공유한다. 정책은 몸 안 감각과 위 층이 준 속도 명령을 보고, 관절 목표를 낸다. 보상의 주인공은 명령한 속도를 얼마나 잘 따랐는지이고, 지수 함수라 오차가 작을수록 1에 가깝다. 나머지 항은 토크를 아끼고, 떨림을 줄이고, 몸통이 부딪히지 않게 움직임을 다듬는다. 넘어지면 에피소드를 끝내 그 뒤의 보상을 잃게 한다. 커리큘럼은 잘 걷는 로봇만 더 어려운 지형으로 보내, 로봇 수천 대의 분포가 저절로 난이도를 따라가게 한다. 이 설정에서 위 층과의 계약이 속도 명령이라는 점이 1장의 출발점이다.</aside>
 </section>
 <section id="prereq-v" class="t">
-<div class="head"><p class="kicker">0 · 배경지식 · 학습 보행</p><h2>GPU 한 장의 병렬 학습으로 보행 정책이 몇 분 만에 나온다</h2></div>
+<div class="head"><p class="kicker">0 · 기초 · 학습 보행</p><h2>GPU 한 장의 병렬 학습으로 보행 정책이 몇 분 만에 나온다</h2></div>
 <div class="cols">
 <figure class="video" style="flex:0 0 1102px"><a class="yt" href="https://www.youtube.com/watch?v=8sO7VS3q8d0"><img src="../../assets/yt/8sO7VS3q8d0.webp" alt="Learning to Walk in Minutes Using Massively Parallel Deep RL" style="height:620px"></a>
 <figcaption>▶ 영상 — 계단 피라미드와 장애물 칸 위에서 ANYmal 수천 대가 함께 걷는 법을 배우는 병렬 시뮬레이션 (Robotic Systems Lab, ETH Zürich)</figcaption></figure>
@@ -295,7 +387,40 @@ section.t.divider h2 { font-size:80px; }
 </div>
 </div>
 <div class="foot" data-foot><p>Rudin·Hoeller·Reist·Hutter, Learning to Walk in Minutes Using Massively Parallel Deep RL, CoRL 2021 — arXiv:2109.11978</p></div>
-<aside>앞 장의 "학습 보행" 카드를 영상으로 본다. 영상에서는 계단과 장애물 칸을 한 메시에 깔고 그 위에서 로봇 수천 대가 함께 배우는 장면을 본다. 논문은 20분 안에 배운 정책을 실물 ANYmal C에 올려 계단과 나무 블록 더미를 지났다. 이 설정이 Isaac Gym에서 Isaac Lab으로 이어졌고, 이 덱의 연구 대부분이 같은 절차로 학습한다.</aside>
+<aside>앞 장 표의 지형 커리큘럼(계단 피라미드)과, 그것을 돌리는 GPU 병렬 학습을 영상으로 본다. 영상에서는 계단과 장애물 칸을 한 메시에 깔고 그 위에서 로봇 수천 대가 함께 배우는 장면을 본다. 논문은 20분 안에 배운 정책을 실물 ANYmal C에 올려 계단과 나무 블록 더미를 지났다. 이 설정이 Isaac Gym에서 Isaac Lab으로 이어졌고, 이 덱의 연구 대부분이 같은 절차로 학습한다.</aside>
+</section>
+<section id="bg-dagger" class="t">
+<div class="head"><p class="kicker">0 · 기초 · DAgger</p><h2>DAgger는 학습자가 간 상태에서 전문가 라벨을 다시 받는다</h2></div>
+<figure><img src="img/dagger.webp" style="height:410px"><figcaption>1차원 장난감. 바람이 한쪽으로 밀고, 스텝 20–25에 돌풍이 분다. 깨끗한 시연에는 되돌아오는 행동이 없어, 행동 복제는 밀린 자리에 머문다</figcaption></figure>
+<div class="grid3">
+<div class="card or"><span class="tag or">행동 복제(BC)</span><p>시연을 지도학습으로 흉내 낸다. 시연 밖 상태의 행동은 배운 적이 없어, 한 번 벗어나면 실수가 쌓인다.</p></div>
+<div class="card gr"><span class="tag gr">DAgger</span><p>학습자가 간 상태마다 전문가에게 행동을 묻고, 데이터에 더해 다시 배운다.</p></div>
+<div class="card bl"><span class="tag bl">다리 로봇에서는</span><p>전문가는 시뮬의 정답을 보는 교사 정책이다. 2장의 증류와 PHP, 3장의 NEXUS가 이 방식이다.</p></div>
+</div>
+<div class="foot" data-foot><p>Ross 외, A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning, arXiv:1011.0686 (AISTATS 2011)</p></div>
+<aside>모방 학습의 가장 단순한 방법은 전문가의 상태와 행동 쌍을 지도학습으로 흉내 내는 것이다. 문제는 전문가가 실수를 하지 않아, 실수한 뒤의 상태에서 어떻게 해야 하는지가 데이터에 없다는 것이다. 그림의 돌풍처럼 학습자가 한 번 벗어나면, 그 상태에서의 행동은 배운 적이 없어 틀리고, 틀린 행동이 또 처음 보는 상태로 데려간다. DAgger는 학습자 정책을 실제로 돌리고, 그 정책이 간 상태에서 전문가에게 정답을 물어 데이터에 더한다. 원 논문은 행동 복제의 오차가 지평의 제곱으로 쌓일 수 있고, DAgger는 이를 선형으로 줄인다고 보였다. 다리 로봇에서는 시뮬의 정답을 보는 교사 정책이 전문가 역할을 하므로, 언제든 정답을 물을 수 있다. 2장의 증류가 거의 모두 이 방식이다.</aside>
+</section>
+<section id="bg-est" class="t">
+<div class="head"><p class="kicker">0 · 기초 · 상태 추정</p><h2>다리 로봇은 IMU와 디딘 발로 자기 위치를 추정한다</h2></div>
+<figure><img src="img/legodom.webp" style="height:400px"><figcaption>1차원 장난감: IMU 바이어스를 두 번 적분하면 오차가 시간 제곱으로 쌓이고, 디딘 발의 속도는 미끄러질 때 틀린다. 둘을 합치면 흐름이 줄지만, 미끄러진 만큼의 오차는 남는다</figcaption></figure>
+<div class="grid3">
+<div class="card bl"><span class="tag bl">몸 안 감각</span><p>IMU, 관절각, 관절 속도. 늘 쓸 수 있고 지연이 짧다. 보행 정책의 기본 관측이다.</p></div>
+<div class="card gr"><span class="tag gr">다리 기구학 + IMU</span><p>디딘 발 위치를 상태에 넣고, 기구학 측정을 IMU 예측과 EKF로 합친다. 위치와 yaw는 흐른다.</p></div>
+<div class="card or"><span class="tag or">몸 밖 감각</span><p>깊이와 LiDAR는 가려지고 잡음이 있지만 앞을 본다. 지도는 위치 추정 위에 쌓인다.</p></div>
+</div>
+<div class="foot" data-foot><p>Bloesch 외, State Estimation for Legged Robots: Consistent Fusion of Leg Kinematics and IMU (RSS 2012)</p></div>
+<aside>다리 로봇의 기본 위치 추정은 IMU와 다리 기구학을 합친다. IMU 가속을 두 번 적분하면 작은 바이어스도 시간 제곱으로 쌓인다. 대신 땅을 디딘 발은 움직이지 않는다고 볼 수 있다. Bloesch 등은 디딘 발의 위치를 상태에 넣고, 관절각으로 잰 발의 상대 위치를 측정으로 써서 IMU 예측과 EKF로 합쳤다. 그러면 짧은 시간에는 꽤 정확하다. 그림은 이를 속도만 합치는 1차원 장난감으로 줄인 것이다. 그러나 발이 미끄러지면 고정 가정이 깨지고, 그 오차는 되돌릴 근거가 없어 남는다. 전역 위치와 yaw도 몸 안 감각으로는 관측되지 않아 천천히 흐른다. 그래서 긴 거리 내비게이션은 LiDAR나 카메라의 SLAM을 더한다. 몸 밖 감각으로 쌓는 지형 지도도 이 추정 위에 서므로, 추정이 흐르면 지도도 흐른다.</aside>
+</section>
+<section id="bg-terrain" class="t">
+<div class="head"><p class="kicker">0 · 기초 · 지형</p><h2>지형은 로봇 중심의 높이 지도로 보고, 발 디딜 곳을 따로 따진다</h2></div>
+<figure><img src="img/foothold.webp" style="height:410px"><figcaption>(a) 계단·틈·거친 면이 있는 높이 지도와 정책이 보는 높이 스캔(점) (b) 모서리·틈·거친 면을 낮게 매긴 발 디딜 곳의 장난감 점수</figcaption></figure>
+<div class="grid3">
+<div class="card bl"><span class="tag bl">로봇 중심 높이 지도</span><p>로봇을 따라 움직이는 2.5D 격자다. 움직인 만큼 칸의 수평 불확실성을 키운다(1 인식 덱 1장).</p></div>
+<div class="card gr"><span class="tag gr">높이 스캔</span><p>정책은 몸 둘레 격자점의 높이만 본다(그림 a). Watch Your Step은 이를 디딜 곳 둘레로 줄인다.</p></div>
+<div class="card or"><span class="tag or">발 디딜 곳</span><p>바퀴는 칸을 지나갈지, 다리는 발 놓을 평평한 곳이 있는지를 따진다. 모서리와 틈은 피한다.</p></div>
+</div>
+<div class="foot" data-foot><p>Fankhauser 외, Probabilistic Terrain Mapping for Mobile Robots with Uncertain Localization (RA-L 2018)</p></div>
+<aside>다리 로봇은 지형을 대개 로봇 중심의 높이 지도로 본다. 지도가 로봇에 붙어 움직이므로, 로봇이 움직인 만큼 자세의 불확실성을 칸의 수평 분산에 더한다. yaw의 몫은 로봇에서 먼 칸일수록 크다. 학습 보행 정책은 이 지도 전체를 보지 않고 몸 둘레 격자점의 높이만 관측으로 받는 경우가 많다. 바퀴 로봇과 가장 다른 점은 무엇을 따지느냐다. 바퀴는 칸 단위로 지나갈 수 있는지를 본다. 다리는 계단처럼 높은 곳도 오를 수 있는 대신, 발 하나 놓을 작은 평평한 곳이 있는지가 중요하다. 그래서 계단 모서리나 틈 가장자리는 높이가 괜찮아도 피해야 한다. 오른쪽 점수는 이 생각을 보여 주는 장난감이다.</aside>
 </section>
 <section id="domains" class="t">
 <div class="head"><p class="kicker">0 · 분야별 대세</p><h2>4족과 휴머노이드는 RL이 대세, 바퀴 모바일 로봇은 고전 계획이 대세다</h2></div>
@@ -756,6 +881,7 @@ section.t.divider h2 { font-size:80px; }
 </div>
 <table style="font-size:24px">
 <tr><th>이 덱의 장</th><th>스스로 확인할 질문</th></tr>
+<tr><td>0 기초</td><td>멈출 수 없을 때 발을 어디에 놓나? 정책의 행동이 토크가 아니라 관절 목표인 까닭은?</td></tr>
 <tr><td>1 경계</td><td>경계를 내리면 무엇을 얻고 잃나? 속도 계약의 숨은 가정은?</td></tr>
 <tr><td>2 지형</td><td>teacher–student는 왜 RL 단독보다 쉬운가? 볼 곳을 고르면 왜 빨라지나?</td></tr>
 <tr><td>3 전신</td><td>사람 동작과 로봇 실행의 틈을 메우는 네 자리는?</td></tr>
@@ -797,6 +923,7 @@ section.t.divider h2 { font-size:80px; }
 <p><b>지형 보행</b> — Watch Your Step 2610.29612 · PHP 2602.15827 · LocoFormer 2509.23745 · GenLoco 2209.05309 · AdA 2301.07608 · AnyCar 2409.15783 · URMA 2409.06366</p>
 </div>
 <div class="stack">
+<p><b>0장 개념</b> — Kajita 외 (IROS 2001) · Pratt 외 (Humanoids 2006) · Vukobratović·Borovac (IJHR 2004) · Di Carlo 외 (IROS 2018) · DAgger 1011.0686 · Bloesch 외 (RSS 2012) · Fankhauser 외 (RA-L 2018)</p>
 <p><b>전신·투영</b> — PASSAGE 2609.18732 · NEXUS 2609.39000 · PADP (RA-L 2026) · CMP 2604.07457 · FIBER 2610.24675</p>
 <p><b>장시간</b> — Flexion Reflect v1.0 · Dyna DYNA-2.1 (둘 다 회사 발표)</p>
 <p><b>몸 적응</b> — Rapid Embodiment Adaptation 2608.01506 · PolyMorph 2610.19615 · COMPASS 2502.16372</p>
