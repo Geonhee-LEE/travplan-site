@@ -264,9 +264,9 @@ A.2·A.2b(지형 지도 계보), A.10.1–A.10.2(traversability 계보와 2026 S
 | MILER `E2E▸플래너` | 2026.09 | 시뮬 RL 정책 + trajectory alignment로 zero-shot 실주행 | B.4 | [논문](https://arxiv.org/abs/2609.20747) |
 | CORE Planner `E2E▸플래너` | 2026.06 | visibility graph + transformer + 메모리, 미지 환경 목표 도달 | B.4 | [논문](https://arxiv.org/abs/2606.29222) |
 | TANGO `E2E▸플래너` | 2026.09 | 전신 VLA 내비, 시뮬 supervision 파이프라인, G1 zero-shot | A.8 | [논문](https://arxiv.org/abs/2609.09158) |
-| RoM-Nav `E2E▸플래너` | 2026.09 · ICRA 2027 심사 중 | 축소 모델 kickstart 내비 정책 + 고정 보행 제어기 + Poisson 안전 필터, G1 다층 내비 | B.9, B.12.3 | [논문](https://arxiv.org/abs/2609.19272) · [프로젝트](https://wdc3iii.github.io/rom-nav/) · [코드](https://github.com/wdc3iii/rom-nav) · [영상](https://www.youtube.com/watch?v=l_YT4iP0W8Q) |
+| RoM-Nav `E2E▸플래너` | 2026.09 · ICRA 2027 심사 중 | 축소 모델 kickstart 내비 정책 + 고정 보행 제어기 + Poisson 안전 필터, G1 다층 내비 | B.9, B.12.3, R.20 | [논문](https://arxiv.org/abs/2609.19272) · [프로젝트](https://wdc3iii.github.io/rom-nav/) · [코드](https://github.com/wdc3iii/rom-nav) · [영상](https://www.youtube.com/watch?v=l_YT4iP0W8Q) |
 | ViNL | 2022.10 · ICRA 2023 | 따로 학습한 운동학 내비 정책과 시각 보행 정책을 속도 명령으로 zero-shot 연결 | B.9 | [논문](https://arxiv.org/abs/2210.14791) · [코드](https://github.com/SimarKareer/ViNL) |
-| Path-conditioned RL Local Planning `E2E▸플래너` | 2026.03 · IROS 2026 | 참조 경로를 관측으로만 쓰는 RL 로컬 플래너(ETH RSL) | B.9, B.14.3 | [논문](https://arxiv.org/abs/2603.13888) · [코드](https://github.com/leggedrobotics/sru-path-aware-rl) |
+| Path-conditioned RL Local Planning `E2E▸플래너` | 2026.03 · IROS 2026 | 참조 경로를 관측으로만 쓰는 RL 로컬 플래너(ETH RSL) | B.9, B.14.3, R.20 | [논문](https://arxiv.org/abs/2603.13888) · [코드](https://github.com/leggedrobotics/sru-path-aware-rl) |
 | 학습 전방 동역학 모델 FDM | 2025.04 · RSS 2025 | 높이 스캔·proprioception·명령열 → 앞 자세와 실패 확률, MPPI 채점, Orin 7 Hz (ETH RSL) | B.14.3 | [논문](https://arxiv.org/abs/2504.19322) · [코드](https://github.com/leggedrobotics/fdm) |
 | 바퀴·다리 로봇 도시 내비게이션 | 2024.05 · Science Robotics 9(89) 2024 | 전역 그래프 + 학습 내비 정책 + 학습 보행 정책 3층, 취리히·세비야 km 단위 (ETH RSL) | B.14.4 | [논문](https://arxiv.org/abs/2405.01792) · [프로젝트](https://junja94.github.io/learning_robust_autonomous_navigation_and_locomotion_for_wheeled_legged_robots/) |
 | Spatially-Enhanced Recurrent Memory for Long-Range Mapless Navigation via End-to-End Reinforcement Learning(SRU, 공간 강화 순환 유닛) | 2025.06 · IJRR 45(11) 2026(온라인 2025-12) | 원소별 곱으로 RNN에 공간 변환을 넣어 지도 없는 장거리 내비 (ETH RSL) | B.14.3 | [논문](https://arxiv.org/abs/2506.05997) · [프로젝트](https://michaelfyang.github.io/sru-project-website/) · [코드](https://github.com/leggedrobotics/sru-pytorch-spatial-learning) · [영상](https://www.youtube.com/watch?v=iG41e0yQIjg) |
@@ -303,7 +303,7 @@ A.2·A.2b(지형 지도 계보), A.10.1–A.10.2(traversability 계보와 2026 S
 | TRG-planner | 2025.01 · RA-L 2025, IROS 2025 oral | Traversal Risk Graph 위 안전·최단 경로, ICRA 2023 QRC 우승 팀 전역 플래너 | B.9 | [논문](https://arxiv.org/abs/2501.01806) · [프로젝트](https://trg-planner.github.io/) |
 | Risk-Aware Kinodynamic Planning (Planetary) | 2026.08 | AO-RRT + SCP, CVaR 위험으로 불확실한 지형 회피 | B.9 | [논문](https://arxiv.org/abs/2608.11175) |
 | Feasibility-Guided Planning | 2026.02 · ICRA 2026(arXiv 주석) | 보행 정책별 높이 지도 실행 가능성 8방향 텐서 → Dijkstra 비용, A1 실물 혼합 지형 70% | B.9 | [논문](https://arxiv.org/abs/2602.07932) |
-| Passage-Conditioned Navigation | 2026.11 | 바퀴-다리 로봇이 계단·턱 앞 0.7 m 관문에서 옆 어긋남·방향을 검사하고 벗어나면 재접근. 어긋났을 때 넘는 시간 4.2→11.3 s, 실물 270.9 m, 비학습, 코드는 보조 자료 | B.9, B.17 | [논문](https://arxiv.org/abs/2611.25788) |
+| Passage-Conditioned Navigation | 2026.11 | 바퀴-다리 로봇이 계단·턱 앞 0.7 m 관문에서 옆 어긋남·방향을 검사하고 벗어나면 재접근. 어긋났을 때 넘는 시간 4.2→11.3 s, 실물 270.9 m, 비학습, 코드는 보조 자료 | B.9, B.17, R.20 | [논문](https://arxiv.org/abs/2611.25788) |
 
 ### D.5 Planner — 생성형 궤적 (diffusion·flow) — Planner D 직접 참고
 
@@ -393,12 +393,12 @@ arXiv가 없어 DOI로 링크했다.
 | EMMA | 2024.10 · TMLR | 다중모달 LLM이 궤적·물체·도로를 텍스트로 출력 | B.11 | [논문](https://arxiv.org/abs/2410.23262) |
 | ChauffeurNet | 2018.12 | 모방 + 합성한 실패 상황 + 벌점, 3,000만 예시로도 순수 모방은 부족 | B.13 | [논문](https://arxiv.org/abs/1812.03079) |
 | PDM (Parting with Misconceptions) | 2023.06 · CoRL 2023 | 규칙 기반 IDM 후보 선택이 nuPlan 1위, 열린 루프 지표의 한계 | B.13 | [논문](https://arxiv.org/abs/2306.07962) · [코드](https://github.com/autonomousvision/tuplan_garage) |
-| RAD | 2025.02 · NeurIPS 2025 | 3DGS 환경의 대규모 강화학습, 충돌률 1/3 | B.13 | [논문](https://arxiv.org/abs/2502.13144) · [코드](https://github.com/hustvl/RAD) |
+| RAD | 2025.02 · NeurIPS 2025 | 3DGS 환경의 대규모 강화학습. 충돌률이 모방학습(IL) 기반 방법보다 3배 낮다(VADv2 0.270 대 0.089). 자체 비교에서는 IL만 0.229에서 RL과 IL 0.089 | B.13, R.20 | [논문](https://arxiv.org/abs/2502.13144) · [코드](https://github.com/hustvl/RAD) |
 | Scaling Laws of Motion Forecasting and Planning | 2025.06 | Waymo 50만 시간, 계산량 거듭제곱 법칙, 폐루프도 개선 | B.13 | [논문](https://arxiv.org/abs/2506.08228) |
 | Alpamayo-R1 | 2025.11 | 인과 사슬 추론 VLA 10B, 99 ms | B.13 | [논문](https://arxiv.org/abs/2511.00088) · [코드](https://github.com/NVlabs/alpamayo) |
 | NAVSIM v2 (pseudo-simulation) | CoRL 2025 | 3DGS 합성 관측의 2단계 평가, 폐루프와 강한 상관, 계산 1/6 | B.13 | [코드](https://github.com/autonomousvision/navsim) |
 | NoRD | 2026.02 · CVPR 2026 | 추론 주석 없는 주행 VLA, Dr. GRPO | B.13 | [논문](https://arxiv.org/abs/2602.21172) |
-| Post-Training in E2E Autonomous Driving | 2026.07 | RL·선호 최적화·GRPO·보상 설계로 본 후학습 서베이 | B.13 | [논문](https://arxiv.org/abs/2607.08072) |
+| Post-Training in E2E Autonomous Driving | 2026.07 | RL·선호 최적화·GRPO·보상 설계로 본 후학습 서베이 | B.13, R.20 | [논문](https://arxiv.org/abs/2607.08072) |
 | DriveZero | 2026.09 | 사람 궤적 없이 혼합 에이전트 폐루프 RL, nuPlan 93.57 | B.13 | [논문](https://arxiv.org/abs/2609.06055) |
 | VLA 이동 내비 벤치마크 | 2026.11 | GR00T N1.6·π0.5·OpenVLA-OFT·SmolVLA·ACT를 이동 내비에 미세 조정. RGB만으로 안전 과제 GR00T 8 %·π0.5 15 %, 숫자 명령 일반화 실패 (Nokia Bell Labs) | B.6b, B.17 | [논문](https://arxiv.org/abs/2611.38808) |
 | HumiAct | 2026.11 | LLM Planner → 공유 VLA 전신 동작 묶음 → BeyondMimic 추종기, 휴머노이드 이동·조작 | B.6b, B.17 | [논문](https://arxiv.org/abs/2611.37799) |
@@ -674,8 +674,9 @@ E.1(MPPI 계보), E.2(학습 동역학·적응 마일스톤), C.4(안전 필터 
 
 ### D.14 강화학습 (§R)
 
-강화학습 문서(R.0–R.19)에서 다룬 연구다. 강의 자료가 먼저 오고, 논문은 arXiv 첫 게재 순이다.
+강화학습 문서(R.0–R.20)에서 다룬 연구다. 강의 자료가 먼저 오고, 논문은 arXiv 첫 게재 순이다.
 기울기 없는 학습기 PolyStep은 MPOT와 함께 D.5b에 있다. MPPI(D.7b), BADGR(D.3b), GNM(D.4), Diffusion Policy(D.5b)는 각 절에 있다.
+R.20에서 다시 읽은 RAD와 E2E 주행 후학습 설문(D.5b), 경로 조건 RL 로컬 Planner와 RoM-Nav(D.4), 통로 조건 내비게이션(D.4b)도 각 절에 있다.
 
 | 이름 | 연·발표 | 요약 | 본문 | 링크 |
 |---|---|---|---|---|
@@ -780,6 +781,7 @@ E.1(MPPI 계보), E.2(학습 동역학·적응 마일스톤), C.4(안전 필터 
 | ArCHer | 2024.02 · ICML 2024 | 발화 단위 가치와 토큰 단위 정책 기울기의 계층 RL | R.10, R.15 | [논문](https://arxiv.org/abs/2402.19446) |
 | DPPO | 2024.09 · ICLR 2025 | denoising MDP를 환경 MDP에 넣어 확산 정책을 PPO로 미세조정 | R.13 | [논문](https://arxiv.org/abs/2409.00588) |
 | FQL | 2025.02 | flow 행동 복제 곁에 Q를 키우는 한 스텝 정책을 둔다 | R.10 | [논문](https://arxiv.org/abs/2502.02538) |
+| Gigaflow | 2025.02 · ICML 2025 | 사람 자료 없이 self-play 전이 1조 개로 배운 운전 정책이 CARLA·nuPlan·Waymax에서 zero-shot 최고 수준 | R.20 | [논문](https://arxiv.org/abs/2502.03349) |
 | ReinFlow | 2025.05 · NeurIPS 2025 | 학습 잡음으로 flow 정책의 가능도를 정확히 계산해 미세조정 | R.13, B.3 | [논문](https://arxiv.org/abs/2505.22094) · [코드](https://github.com/ReinFlow/ReinFlow) |
 | VideoMimic | 2025.05 · CoRL 2025 | 사람 영상을 따라 배운 휴머노이드 제어. 11 × 11 높이 지도와 목표 방향만 보는 G1 정책 하나가 계단·의자·연석을 고른다 | R.0, B.16.6, I.2 | [논문](https://arxiv.org/abs/2505.03729) · [코드](https://github.com/hongsukchoi/VideoMimic) |
 | DSRL | 2025.06 · CoRL 2025 | 확산·flow 정책의 잠재 잡음 공간에서 온라인 RL | R.10, R.19 | [논문](https://arxiv.org/abs/2506.15799) · [코드](https://github.com/ajwagen/dsrl) |
@@ -791,12 +793,25 @@ E.1(MPPI 계보), E.2(학습 동역학·적응 마일스톤), C.4(안전 필터 
 | π*0.6(RECAP) | 2025.11 | 이점을 조건으로 받는 정책으로 오프라인 RL에서 실물 경험과 교정까지 잇는다 | R.10, R.19 | [논문](https://arxiv.org/abs/2511.14759) · [소개](https://www.pi.website/blog/pistar06) |
 | FastSAC·FastTD3 휴머노이드 | 2025.12 | 대규모 병렬 off-policy로 G1·T1 보행을 RTX 4090 한 장에서 15분에 | R.15, R.19 | [논문](https://arxiv.org/abs/2512.01996) · [코드](https://github.com/amazon-far/holosoma) |
 | FPO++ | 2026.02 | 표본별 비율 자르기와 비대칭 신뢰 영역으로 flow 정책 기울기를 실물 휴머노이드까지 | R.13, R.19 | [논문](https://arxiv.org/abs/2602.02481) · [프로젝트](https://hongsukchoi.github.io/fpo-control) |
+| TRAIN(첫 판 TRANS) | 2026.02 | 보행(PPO)과 LiDAR 내비게이션(SAC)을 따로 배운 뒤 보행을 얼리고 내비게이션을 다시 배운다. Go2 | R.20 | [논문](https://arxiv.org/abs/2602.12724) · [프로젝트](https://tohoku-neurobotics.github.io/trance.github.io/) |
 | FINO | 2026.02 · ICLR 2026 | flow 입력 잡음과 엔트로피 유도 선택으로 오프라인에서 온라인으로 | R.10, R.19 | [논문](https://arxiv.org/abs/2602.18117) · [코드](https://github.com/CTID282/FINO) |
 | SimDist | 2026.03 · RSS 2026 | 시뮬에서 world model을 미리 배우고 실물에서는 동역학만 고쳐 MPPI로 계획 | R.9, R.19 | [논문](https://arxiv.org/abs/2603.15759) · [프로젝트·코드](https://sim-dist.github.io) |
 | VIA | 2026.05 · IROS 2026 | CVaR 제약 TD3와 학습 뒤 행동 도달 집합 검증 | R.13, R.19 | [논문](https://arxiv.org/abs/2605.14174) |
 | NavRL++ | 2026.05 | 깨끗한 사전학습 뒤 다섯 섭동으로 미세조정해 내비게이션 RL의 sim-to-real 틈을 줄인다 | R.15, R.19 | [논문](https://arxiv.org/abs/2605.15559) |
+| GuideWalk | 2026.06 | DWA와 보행 정책의 합성 교사를 DAgger로 증류하고 PPO와 행동 복제로 다듬은 휴머노이드 내비·보행 통합 정책. 장애물 내비게이션에서 교사를 넘는다 | R.20 | [논문](https://arxiv.org/abs/2606.10449) · [프로젝트](https://guide-walk.github.io/GuideWalk) |
+| Spiced self-play | 2026.06 · CoRL 2026 | 사람 자료 30분의 행동 복제 닻에 KL로 묶은 self-play PPO 주행 | R.20 | [논문](https://arxiv.org/abs/2606.19370) · [코드](https://github.com/Emerge-Lab/spiced_self_play) |
+| Gigapixel | 2026.06 | 벡터 교사 self-play, 상자 세계 카메라 학생의 self-play DAgger, 실제 영상에는 인식만 맞춘다 | R.20 | [논문](https://arxiv.org/abs/2606.19641) · [프로젝트](https://montrealrobotics.ca/gigapixel) |
+| Go2-W 장거리 주행 | 2026.06 | 다리 바퀴 로봇의 PPO 보행 정책 셋과 SAC 경로 추종 정책(배운 이동 모델 위), 지도 기반 위치 추정으로 쓰쿠바 챌린지 약 2.8 km 완주. 엉덩이 열을 보상으로 분산 | R.20, A.3b | [논문](https://arxiv.org/abs/2606.21387) |
+| CLEAR | 2026.07 | VLA waypoint의 잔차 정책을 CARLA에서 PPO 표본 1억 개로 배운다 | R.20 | [논문](https://arxiv.org/abs/2607.02841) |
+| What Emerges and What Breaks | 2026.08 | Gigaflow식 self-play를 GPU 한 장으로 재현하고 실패를 분석. 저자들은 위반의 원인을 보상 설계·평가 규칙의 어긋남으로 보고, 보상 해킹은 신호 위반의 16 % | R.20 | [논문](https://arxiv.org/abs/2608.30819) |
+| Go2-DrivoR | 2026.09 · IROS 2026 워크숍 | 자율주행 E2E Planner DrivoR를 사족 보도 내비게이션으로 옮긴 지도학습, 개루프 평가 | R.20 | [논문](https://arxiv.org/abs/2610.08812) |
 | Safe Score Matching | 2026.09 · NeurIPS 2026 | HJ 도달 가능성 critic으로 확산 정책의 점수 목표를 보상과 회복 두 갈래로 나눈다 | R.13, C | [논문](https://arxiv.org/abs/2609.33337) · [코드](https://github.com/byli888/safe-score-matching) |
 | QF3 | 2026.10 | replay 행동 가까운 차원에만 Q 기울기를 흘리는 off-policy flow RL | R.13, R.19 | [논문](https://arxiv.org/abs/2610.08789) · [프로젝트](https://qf3-rl.github.io/) |
+| E2DRL | 2026.10 | 미분 가능 시뮬(Warp)의 SAPO 회피 교사와 DAgger 깊이 학생. PPO보다 표본 4.2배 적고 시간 2.1배. Go2 | R.20 | [논문](https://arxiv.org/abs/2610.19627) |
+| Argus | 2026.11 | 래스터 카메라 self-play로 운전을 배우고, 실제 카메라에는 인코더만 래스터 쌍둥이에 맞춘다 | R.20 | [논문](https://arxiv.org/abs/2611.37876) · [프로젝트](https://valeoai.github.io/Argus) |
+| HU2NUT | 2026.12 | 얼린 보행 학생 위의 사람 인지 LiDAR 내비게이션 PPO. G1이 실제 사람 사이 목표 47개 | R.20 | [논문](https://arxiv.org/abs/2612.12609) · [프로젝트](https://tohoku-neurobotics.github.io/hu2nut.github.io/) |
+| Seeing Less Does Not Teach More | 2026.12 | 가린 관측의 self-play만으로는 숨은 충돌을 못 배우고, 유령 차 장면을 넣어야 준다 | R.20 | [논문](https://arxiv.org/abs/2612.30369) |
+| ConRobo-Nav | 2026.12 · ISARC 2026 | 사진측량 공사 현장에서 깊이 영상으로 속도 명령을 내는 PPO 내비게이션. 성공 76.5 % 대 67.0 %(시뮬) | R.20 | [논문](https://arxiv.org/abs/2612.33888) |
 
 ### D.15 딥러닝 (§L)
 
